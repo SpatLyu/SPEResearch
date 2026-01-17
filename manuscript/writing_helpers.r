@@ -1,0 +1,86 @@
+# figures: pdf -> png
+.pdf2png = \(pdfname,pngname,dpi = 300){
+  pdftools::pdf_convert(pdf = pdfname, filenames = pngname, dpi = dpi)
+}
+
+
+
+# references: doi -> bibtex
+doi2bib = \(doi,style = "nature"){
+  return(rcrossref::cr_cn(dois = doi, style = style, format = "bibtex"))
+}
+
+doi2bib("10.1098/rspl.1895.0041")           # pearson correlation
+doi2bib("10.1111/j.1467-842x.2004.00360.x") # partial correlation
+
+doi2bib("10.2307/1912791")            # granger test
+doi2bib("10.1111/pirs.12144")         # spatial-granger
+
+doi2bib("10.1016/j.physrep.2025.09.007") # information theory
+doi2bib("10.1103/PhysRevLett.85.461")    # transfer entropy
+doi2bib("10.1073/pnas.2423297122")       # Integrated Information Decomposition
+doi2bib("10.1103/PhysRevLett.95.244101") # Liang-Kleeman information flow 1
+doi2bib("10.1103/PhysRevE.78.031113")    # Liang-Kleeman information flow 2
+doi2bib("10.1103/PhysRevE.94.052201")    # Liang-Kleeman information flow 3
+
+doi2bib("10.1038/s41467-024-53373-4") # surd
+doi2bib("10.1038/s41467-023-39983-4") # gobi
+doi2bib("10.1073/pnas.1819449116")    # pattern causality 1
+doi2bib("10.1073/pnas.1918269117")    # pattern causality 2
+
+doi2bib("10.1111/pirs.12144")         # sem
+doi2bib("10.1177/089443939100900106") # pc
+doi2bib("10.1126/sciadv.aau4996")     # pcmci
+doi2bib("10.1126/sciadv.adu6464")     # kocmi
+
+doi2bib("10.1002/9780470316726")        # stochastic simulation
+doi2bib("10.1063/1.1568692")            # spatial logistic map
+doi2bib("10.1103/physreva.45.3403")     # false nearest neighbour
+doi2bib("10.1371/journal.pone.0044633") # delayed mutual information
+doi2bib("10.1038/344734a0")             # simplex projection
+
+doi2bib("10.1103/physreve.54.6708")     # generalized embedding theorem1
+doi2bib("10.1371/journal.pone.0018295") # generalized embedding theorem2
+doi2bib("10.1007/978-3-319-58184-2")    # generalized embedding theorem3
+doi2bib("10.1103/PhysRevLett.119.098301") # separability of edm
+doi2bib("10.1080/02664763.2020.1720625")  # convergence of edm
+
+doi2bib("10.1126/science.1227079")    # ccm
+doi2bib("10.1038/s41467-020-16238-0") # pcm
+doi2bib("10.1016/j.fmre.2023.01.007") # cmc
+doi2bib("10.1093/bib/bbad281")        # cme
+doi2bib("10.1038/srep07464")          # cms
+doi2bib("10.1038/s41467-023-41619-6") # gccm
+doi2bib("10.1890/14-1479.1")          # multispatialccm
+
+doi2bib("10.1080/13658816.2025.2581207") # gpc
+
+doi2bib("10.2139/ssrn.2637764")       # sdid
+doi2bib("10.1177/0160017619869781")   # srdd
+
+doi2bib("10.1038/s41467-019-10105-3") # review1 
+doi2bib("10.1038/s43017-023-00431-y") # review2
+doi2bib("10.1038/s43588-020-00005-8") # quasi-experiments in data science
+doi2bib("10.1038/s43588-025-00814-9") # decision-making need causal reasoning
+doi2bib("10.1111/ele.70053")          # causal inference in ecological research
+doi2bib("10.1111/ele.70192")          # climate change attribution in ecology
+
+doi2bib("10.1038/nmeth.3587")           # association, correlation and causation
+doi2bib("10.1111/gean.12312")           # spatial causality review
+doi2bib("10.1016/j.spasta.2022.100621") # causal inference in spatial statistics
+doi2bib("10.1016/j.scib.2021.10.002")   # temporally or spatially
+
+doi2bib("10.1103/revmodphys.56.365")    # environmental lapse rate
+doi2bib("10.1126/science.1082750")      # climate influence NPP
+doi2bib("10.1038/s41562-025-02208-3")   # infrastructure access and health
+doi2bib("10.1038/s41586-023-06522-6")   # contribution of wildfire to PM2.5 trends
+doi2bib("10.1038/s41586-025-09837-8")   # protected area management
+
+# references for word process software etc.
+rcrossref::cr_cn(dois = c("10.1016/j.physrep.2025.09.007",
+                          "10.1007/978-3-319-58184-2",
+                          "10.1073/pnas.1819449116",
+                          "10.1073/pnas.1918269117",
+                          "10.1080/13658816.2025.2581207"),
+                          style = "elsevier-harvard",
+                          format = "text")
