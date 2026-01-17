@@ -13,10 +13,14 @@ doi2bib = \(doi,style = "nature"){
 doi2bib("10.1098/rspl.1895.0041")           # pearson correlation
 doi2bib("10.1111/j.1467-842x.2004.00360.x") # partial correlation
 
+doi2bib("10.2307/2332142") # moran index
+
 doi2bib("10.2307/1912791")            # granger test
 doi2bib("10.1111/pirs.12144")         # spatial-granger
 
 doi2bib("10.1016/j.physrep.2025.09.007") # information theory
+doi2bib("10.1016/j.envsoft.2021.105149") # spatentropy r package
+doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # shannon entropy
 doi2bib("10.1103/PhysRevLett.85.461")    # transfer entropy
 doi2bib("10.1073/pnas.2423297122")       # Integrated Information Decomposition
 doi2bib("10.1103/PhysRevLett.95.244101") # Liang-Kleeman information flow 1
