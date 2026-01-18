@@ -93,3 +93,25 @@ plot3D::scatter3D(
   bty = "b", axes = FALSE
 )
 dev.off()
+
+# --- pattern spaces ---
+
+GenSymbolicPatterns = \(v){
+  if (all(!is.na(v))) {
+    res = ifelse(v > 0,
+                 rep(3,length(v)),
+                 ifelse(v < 0, rep(1,length(v)), rep(2,length(v))))
+    return(paste0(res,collapse = ""))
+  } else {
+    return(NA)
+  }
+}
+
+Px = apply(Sx[,c(1,4,9)], 1, GenSymbolicPatterns)
+Py = apply(Sy[,c(1,4,9)], 1, GenSymbolicPatterns)
+Pz = apply(Sz[,c(1,4,9)], 1, GenSymbolicPatterns)
+
+p = cu
+
+terra::values(p) = cbind(Px,Py,Pz)
+terra::plot(p)
