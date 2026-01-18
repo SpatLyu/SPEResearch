@@ -2,31 +2,31 @@
 
 schematic_dir = "./schematics/"
 
-cu = terra::rast(paste0(schematic_dir, "cu.tif"))
+obs = terra::rast(paste0(schematic_dir, "obs.tif"))
 
 png(filename = paste0(schematic_dir, "x.png"), 
     width = 800, height = 800, res = 150, bg = "white")
-terra::plot(cu[[1]], axes = FALSE, legend = FALSE, box = TRUE, border = "grey40",
+terra::plot(obs[["x"]], axes = FALSE, legend = FALSE, box = TRUE, border = "grey40",
             col = colorRampPalette(c("white", "firebrick"))(150))
 dev.off()
 
 png(filename = paste0(schematic_dir, "y.png"), 
     width = 800, height = 800, res = 150, bg = "white")
-terra::plot(cu[[2]], axes = FALSE, legend = FALSE, box = TRUE,
+terra::plot(obs[["y"]], axes = FALSE, legend = FALSE, box = TRUE,
             col = colorRampPalette(c("white", "steelblue"))(150))
 dev.off()
 
 png(filename = paste0(schematic_dir, "z.png"), 
     width = 800, height = 800, res = 150, bg = "white")
-terra::plot(cu[[3]], axes = FALSE, legend = FALSE, box = TRUE,
+terra::plot(obs[["z"]], axes = FALSE, legend = FALSE, box = TRUE,
             col = colorRampPalette(c("white", "forestgreen"))(150))
 dev.off()
 
 # --- reconstructed attractors ---
 
-Mx = spEDM::embedded(cu,"cu",E = 10,tau = 1)
-My = spEDM::embedded(cu,"industry",E = 10,tau = 1)
-Mz = spEDM::embedded(cu,"ntl",E = 10,tau = 1)
+Mx = spEDM::embedded(obs,"x",E = 10,tau = 1)
+My = spEDM::embedded(obs,"y",E = 10,tau = 1)
+Mz = spEDM::embedded(obs,"z",E = 10,tau = 1)
 
 png(filename = paste0(schematic_dir, "Mx.png"), 
     width = 800, height = 800, res = 150, bg = "white")
@@ -111,7 +111,7 @@ Px = apply(Sx[,c(1,4,9)], 1, GenSymbolicPatterns)
 Py = apply(Sy[,c(1,4,9)], 1, GenSymbolicPatterns)
 Pz = apply(Sz[,c(1,4,9)], 1, GenSymbolicPatterns)
 
-p = cu
+ps = obs
 
 terra::values(p) = cbind(Px,Py,Pz)
 terra::plot(p)
