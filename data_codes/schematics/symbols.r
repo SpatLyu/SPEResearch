@@ -128,3 +128,32 @@ terra::values(ps[[1]]) = Px
 terra::values(ps[[2]]) = Py
 terra::values(ps[[3]]) = Pz
 terra::plot(ps)
+
+obsp = tibble::tibble(x = Px,
+                      y = Py,
+                      z = Pz) |> 
+  tidyr::pivot_longer(
+    cols = c(x, y, z),
+    names_to = "var",
+    values_to = "pattern"
+  ) |> 
+  dplyr::group_by(var,pattern) |> 
+  dplyr::summarise(count = dplyr::n()) |> 
+  dplyr::ungroup() |> 
+  dplyr::mutate(
+    pattern = forcats::fct_relevel(pattern, 
+        c("11", "12", "13", "21", "22", "23", "31", "32", "33")),
+    pattern_arrow = dplyr::case_match(
+      pattern,
+      "11" ~ "↘↘",
+      "12" ~ "↘→",
+      "13" ~ "↘↗",
+      "21" ~ "→↘",
+      "22" ~ "→→",
+      "23" ~ "→↗",
+      "31" ~ "↗↘",
+      "32" ~ "↗→",
+      "33" ~ "↗↗"
+    ),
+    prob = count / length(Px)
+  )
