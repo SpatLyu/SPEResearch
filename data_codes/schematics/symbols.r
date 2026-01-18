@@ -123,11 +123,11 @@ infotheo::mutinformation(Px,Py)
 infotheo::mutinformation(Px,Pz)
 infotheo::mutinformation(Py,Pz)
 
-ps = obs
-terra::values(ps[[1]]) = Px
-terra::values(ps[[2]]) = Py
-terra::values(ps[[3]]) = Pz
-terra::plot(ps)
+# ps = obs
+# terra::values(ps[[1]]) = Px
+# terra::values(ps[[2]]) = Py
+# terra::values(ps[[3]]) = Pz
+# terra::plot(ps)
 
 obsp = tibble::tibble(x = Px,
                       y = Py,
@@ -161,15 +161,15 @@ obsp = tibble::tibble(x = Px,
 fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = var)) +
   ggplot2::geom_col(color = "white", linewidth = 0.75) +
   ggplot2::scale_fill_manual(
-    values = c(x = "#7AA8B8", y = "#A8C9B2", z = "#D9A9A2"),
-    labels = c(x = "Px", y = "Py", z = "Pz")
+    values = c(x = "firebrick",
+               y = "steelblue", 
+               z = "forestgreen")
   ) +
-  ggplot2::facet_wrap(~ var, ncol = 1, labeller = ggplot2::labeller(
-    group = c(x = "Px", y = "Py", z = "Pz")
-  )) +
+  ggplot2::facet_wrap(~ var, ncol = 1) +
   ggplot2::scale_y_continuous(
     labels = scales::percent_format(accuracy = 1),
-    expand = ggplot2::expansion(mult = c(0, 0.05))
+    expand = ggplot2::expansion(mult = c(0, 0.05)),
+    limits = c(0,0.75), breaks = seq(0,0.75,by = 0.25)
   ) +
   ggplot2::labs(
     x = "",
@@ -184,3 +184,5 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
     axis.text.x = ggplot2::element_text(size = 20)
 )
 fig_p + ggview::canvas(5.25,3.75)
+ggview::save_ggplot(fig_p + ggview::canvas(5.25,3.75,dpi = 300),
+                    paste0(schematic_dir,"/probs.png"))
