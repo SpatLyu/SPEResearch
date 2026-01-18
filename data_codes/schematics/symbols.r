@@ -33,7 +33,7 @@ png(filename = paste0(schematic_dir, "Mx.png"),
 plot3D::scatter3D(
   Mx[,1], Mx[,5], Mx[,10],
   colvar = NULL, pch = 19, col = "firebrick",
-  theta = 120, phi = 25, cex = 0.25, 
+  theta = 120, phi = 25, cex = 1.25, 
   bty = "b", axes = FALSE
 )
 dev.off()
@@ -43,7 +43,7 @@ png(filename = paste0(schematic_dir, "My.png"),
 plot3D::scatter3D(
   My[,1], My[,5], My[,10],
   colvar = NULL, pch = 19, col = "steelblue",
-  theta = 120, phi = 25, cex = 0.25, 
+  theta = 120, phi = 25, cex = 1.25, 
   bty = "b", axes = FALSE
 )
 dev.off()
@@ -53,7 +53,7 @@ png(filename = paste0(schematic_dir, "Mz.png"),
 plot3D::scatter3D(
   Mz[,1], Mz[,5], Mz[,10],
   colvar = NULL, pch = 19, col = "forestgreen",
-  theta = 120, phi = 25, cex = 0.25, 
+  theta = 120, phi = 25, cex = 1.25, 
   bty = "b", axes = FALSE
 )
 dev.off()
