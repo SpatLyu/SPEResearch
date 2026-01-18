@@ -107,11 +107,13 @@ GenSymbolicPatterns = \(v){
   }
 }
 
-Px = apply(Sx[,c(1,4,9)], 1, GenSymbolicPatterns)
-Py = apply(Sy[,c(1,4,9)], 1, GenSymbolicPatterns)
-Pz = apply(Sz[,c(1,4,9)], 1, GenSymbolicPatterns)
+Px = apply(Sx[,c(1,4)], 1, GenSymbolicPatterns)
+Py = apply(Sy[,c(1,4)], 1, GenSymbolicPatterns)
+Pz = apply(Sz[,c(1,4)], 1, GenSymbolicPatterns)
 
 ps = obs
+terra::values(ps[[1]]) = Px
+terra::values(ps[[2]]) = Py
+terra::values(ps[[3]]) = Pz
+terra::plot(ps)
 
-terra::values(p) = cbind(Px,Py,Pz)
-terra::plot(p)
