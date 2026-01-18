@@ -144,16 +144,43 @@ obsp = tibble::tibble(x = Px,
     pattern = forcats::fct_relevel(pattern, 
         c("11", "12", "13", "21", "22", "23", "31", "32", "33")),
     pattern_arrow = dplyr::case_match(
-      pattern,
-      "11" ~ "↘↘",
-      "12" ~ "↘→",
-      "13" ~ "↘↗",
-      "21" ~ "→↘",
-      "22" ~ "→→",
-      "23" ~ "→↗",
-      "31" ~ "↗↘",
-      "32" ~ "↗→",
-      "33" ~ "↗↗"
+        pattern,
+        "11" ~ "\u21d8\u21d8",   # ⇘⇘
+        "12" ~ "\u21d8\u21d2",   # ⇘⇒
+        "13" ~ "\u21d8\u21d7",   # ⇘⇗
+        "21" ~ "\u21d2\u21d8",   # ⇒⇘
+        "22" ~ "\u21d2\u21d2",   # ⇒⇒
+        "23" ~ "\u21d2\u21d7",   # ⇒⇗
+        "31" ~ "\u21d7\u21d8",   # ⇗⇘
+        "32" ~ "\u21d7\u21d2",   # ⇗⇒
+        "33" ~ "\u21d7\u21d7"    # ⇗⇗
     ),
     prob = count / length(Px)
-  )
+)
+
+fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = var)) +
+  ggplot2::geom_col(color = "white", linewidth = 0.75) +
+  ggplot2::scale_fill_manual(
+    values = c(x = "#7AA8B8", y = "#A8C9B2", z = "#D9A9A2"),
+    labels = c(x = "Px", y = "Py", z = "Pz")
+  ) +
+  ggplot2::facet_wrap(~ var, ncol = 1, labeller = ggplot2::labeller(
+    group = c(x = "Px", y = "Py", z = "Pz")
+  )) +
+  ggplot2::scale_y_continuous(
+    labels = scales::percent_format(accuracy = 1),
+    expand = ggplot2::expansion(mult = c(0, 0.05))
+  ) +
+  ggplot2::labs(
+    x = "",
+    y = "Probability",
+    fill = NULL
+  ) +
+  ggplot2::theme_bw(base_size = 15, base_family = "serif") +
+  ggplot2::theme(
+    panel.grid.minor = ggplot2::element_blank(),
+    legend.position = "none",  
+    strip.text = ggplot2::element_text(face = "bold", size = 20),
+    axis.text.x = ggplot2::element_text(size = 20)
+)
+fig_p + ggview::canvas(5.25,3.75)
