@@ -53,6 +53,10 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 
 \vspace{2\baselineskip}
 
+\tikzset{
+  labelstyle/.style = {font=\bfseries\LARGE}
+}
+
 \begin{tikzpicture}[scale=1.25]
 
 % Filled circles (opacity control)
@@ -64,13 +68,13 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 \draw[thick,BlueInfo] ( 1.4,0) circle (2cm);
 
 % Labels of variables
-\node[RedInfo]  at (-2.6,2.0) {$H(X)$};
-\node[BlueInfo] at ( 2.6,2.0) {$H(Y)$};
+\node[labelstyle,RedInfo]  at (-2.7,2.1) {$H(X)$};
+\node[labelstyle,BlueInfo] at ( 2.7,2.1) {$H(Y)$};
 
 % Region labels
-\node at (-1.9,0) {$H(X \mid Y)$};
-\node at ( 1.9,0) {$H(Y \mid X)$};
-\node[font=\bfseries] at (0,0) {$I(X;Y)$};
+\node[font=\bfseries\Large] at (-1.9,0) {$H(X \mid Y)$};
+\node[font=\bfseries\Large] at ( 1.9,0) {$H(Y \mid X)$};
+\node[font=\bfseries\Large] at (0,0) {$I(X;Y)$};
 
 \end{tikzpicture}
 
@@ -94,14 +98,14 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 \draw[thick,GreenInfo] ( 0,1.6) circle (2cm);
 
 % Variable labels
-\node[RedInfo] at (-3.2,1.9) {$H(X)$};
-\node[BlueInfo] at ( 3.2,1.9) {$H(Y)$};
-\node[GreenInfo] at ( 0,4.0) {$H(Z)$};
+\node[font=\bfseries\LARGE,RedInfo] at (-3.2,1.9) {$H(X)$};
+\node[font=\bfseries\LARGE,BlueInfo] at ( 3.2,1.9) {$H(Y)$};
+\node[font=\bfseries\LARGE,GreenInfo] at ( 0,4.0) {$H(Z)$};
 
 % Conditional entropy
-\node at (-2.2,-0.4) {$H(X \mid Y,Z)$};
-\node at ( 2.2,-0.4) {$H(Y \mid X,Z)$};
-\node at ( 0, 3.0)   {$H(Z \mid X,Y)$};
+\node[font=\bfseries\Large] at (-2.2,-0.4) {$H(X \mid Y,Z)$};
+\node[font=\bfseries\Large] at ( 2.2,-0.4) {$H(Y \mid X,Z)$};
+\node[font=\bfseries\Large] at ( 0, 3.0)   {$H(Z \mid X,Y)$};
 
 % % Mutual information
 % \node at (-0.9, 0.6) {$I(X;Z)$};
@@ -109,12 +113,12 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 % \node at ( 0,-1.0) {$I(X;Y)$};
 
 % Conditional mutual information
-\node at (-1.1, 1.2) {$I(X;Z \mid Y)$};
-\node at ( 1.1, 1.2) {$I(Y;Z \mid X)$};
-\node at ( 0, -0.85) {$I(X;Y \mid Z)$};
+\node[font=\bfseries\Large] at (-1.1, 1.2) {$I(X;Z \mid Y)$};
+\node[font=\bfseries\Large] at ( 1.1, 1.2) {$I(Y;Z \mid X)$};
+\node[font=\bfseries\Large] at ( 0, -0.85) {$I(X;Y \mid Z)$};
 
 % Triple interaction
-\node[font=\bfseries] at (0,0.35) {$I(X;Y;Z)$};
+\node[font=\bfseries\Large] at (0,0.35) {$I(X;Y;Z)$};
 
 \end{tikzpicture}
 
