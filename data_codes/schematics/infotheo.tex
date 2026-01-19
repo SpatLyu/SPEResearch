@@ -4,6 +4,7 @@
 
 \usepackage[a4paper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{bm}
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{caption}
@@ -24,26 +25,26 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \begin{equation*}
-\text{Entropy:}\quad
-H(X) = - \sum_{x \in \mathcal{X}} p(x)\log p(x)
+\text{\bfseries Entropy:}\quad
+\bm{H(X) = - \sum_{x \in \mathcal{X}} p(x)\log p(x)}
 \end{equation*}
 
 \begin{equation*}
-\text{CE:}\quad
-H(X \mid Y) = - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
-p(x,y)\log p(x \mid y)
+\text{\bfseries CE:}\quad
+\bm{H(X \mid Y) = - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
+p(x,y)\log p(x \mid y)}
 \end{equation*}
 
 \begin{equation*}
-\text{MI:}\quad
-I(X;Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
-p(x,y)\log \frac{p(x,y)}{p(x)p(y)}
+\text{\bfseries MI:}\quad
+\bm{I(X;Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
+p(x,y)\log \frac{p(x,y)}{p(x)p(y)}}
 \end{equation*}
 
 \begin{equation*}
-\text{CMI:}\quad
-I(X;Y \mid Z) = \sum_{x,y,z}
-p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}
+\text{\bfseries CMI:}\quad
+\bm{I(X;Y \mid Z) = \sum_{x,y,z}
+p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 \end{equation*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -55,8 +56,8 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}
 \begin{tikzpicture}[scale=1.25]
 
 % Filled circles (opacity control)
-\fill[RedInfo,  opacity=0.20]  (-1.4,0) circle (2cm);   % X
-\fill[BlueInfo,   opacity=0.20]  ( 1.4,0) circle (2cm);   % Y
+\fill[RedInfo,  opacity=0.60]  (-1.4,0) circle (2cm);   % X
+\fill[BlueInfo,   opacity=0.60]  ( 1.4,0) circle (2cm);   % Y
 
 % Circles
 \draw[thick,RedInfo]  (-1.4,0) circle (2cm);
@@ -83,9 +84,9 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}
 \begin{tikzpicture}[scale=1.25]
 
 % Filled circles (opacity control)
-\fill[RedInfo, opacity=0.20]  (-1.4,0) circle (2cm);   % X
-\fill[BlueInfo, opacity=0.20]  ( 1.4,0) circle (2cm);   % Y
-\fill[GreenInfo, opacity=0.20]  ( 0,1.6) circle (2cm);   % Z
+\fill[RedInfo, opacity=0.60]  (-1.4,0) circle (2cm);   % X
+\fill[BlueInfo, opacity=0.60]  ( 1.4,0) circle (2cm);   % Y
+\fill[GreenInfo, opacity=0.60]  ( 0,1.6) circle (2cm);   % Z
 
 % Circle borders
 \draw[thick,RedInfo]  (-1.4,0) circle (2cm);
