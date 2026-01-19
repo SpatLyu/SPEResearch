@@ -189,13 +189,10 @@ ggview::save_ggplot(fig_p + ggview::canvas(5.25,3.75,dpi = 300),
 
 # --- information theory ---
 
-############################################################
-# 1. Two variable Venn diagram for X and Y
-#    Terms shown
-#    H(X), H(Y)
-#    I(X;Y)
-#    H(X|Y), H(Y|X)
-############################################################
+##############################################################
+# 1. Two variable Venn diagram for X and Y (see infotheo.tex)
+#    Terms shown: H(X), H(Y), I(X;Y), H(X|Y), H(Y|X)
+##############################################################
 
 ggVennDiagram::ggVennDiagram(
   x = list(x = Px,y = Py),
@@ -206,14 +203,12 @@ ggVennDiagram::ggVennDiagram(
   ggplot2::theme_void() +
   ggplot2::theme(legend.position = "none")
 
-############################################################
-# 2. Three variable Venn diagram for X, Y, Z
-#    Terms shown
-#    H(X|Y,Z), H(Y|X,Z), H(Z|X,Y)
-#    I(X;Y), I(X;Z), I(Y;Z)
-#    I(X;Y|Z), I(X;Z|Y), I(Y;Z|X)
-#    I(X;Y;Z)
-############################################################
+################################################################
+# 2. Three variable Venn diagram for X, Y, Z (see infotheo.tex)
+#    Terms shown: H(X|Y,Z), H(Y|X,Z), H(Z|X,Y),
+#                 I(X;Y), I(X;Z), I(Y;Z),
+#                 I(X;Y|Z), I(X;Z|Y), I(Y;Z|X), I(X;Y;Z)
+################################################################
 
 ggVennDiagram::ggVennDiagram(
   x = list(x = Px,y = Py,z = Pz),
@@ -223,3 +218,8 @@ ggVennDiagram::ggVennDiagram(
   ggplot2::scale_fill_gradient(low = "#F7FCF5", high = "#238B45") +
   ggplot2::theme_void() +
   ggplot2::theme(legend.position = "none")
+
+# draw information theory schematic by tikz and export to png
+pdftools::pdf_convert(pdf = "./schematics/infotheo.pdf", 
+                      filenames = "./schematics/infotheo.png", 
+                      dpi = 600)
