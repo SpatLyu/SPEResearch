@@ -59,6 +59,9 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 
 \begin{tikzpicture}[scale=1.25]
 
+% Force identical bounding box
+\path[use as bounding box] (-3.8,-2.8) rectangle (3.8,3.6);
+
 % Filled circles (opacity control)
 \fill[RedInfo,  opacity=0.60]  (-1.4,0) circle (2cm);   % X
 \fill[BlueInfo,   opacity=0.60]  ( 1.4,0) circle (2cm);   % Y
@@ -86,6 +89,9 @@ p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}}
 \vspace{1\baselineskip}
 
 \begin{tikzpicture}[scale=1.25]
+
+% Force identical bounding box
+\path[use as bounding box] (-3.8,-2.8) rectangle (3.8,3.6);
 
 % Filled circles (opacity control)
 \fill[RedInfo, opacity=0.60]  (-1.4,0) circle (2cm);   % X
