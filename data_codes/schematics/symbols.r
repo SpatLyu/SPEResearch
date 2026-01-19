@@ -186,3 +186,37 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
 fig_p + ggview::canvas(5.25,3.75)
 ggview::save_ggplot(fig_p + ggview::canvas(5.25,3.75,dpi = 300),
                     paste0(schematic_dir,"/probs.png"))
+
+# --- information theory ---
+
+############################################################
+# 1. Two variable Venn diagram for X and Y
+#    Terms shown
+#    H(X), H(Y)
+#    I(X;Y)
+#    H(X|Y), H(Y|X)
+############################################################
+
+ggVennDiagram::ggVennDiagram(
+  x = list(x = 1:100,y = 51:150), label = "none"
+) +
+  ggplot2::scale_fill_gradient(low = "#F4FAFF", high = "#2C7FB8") +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "none")
+
+############################################################
+# 2. Three variable Venn diagram for X, Y, Z
+#    Terms shown
+#    H(X|Y,Z), H(Y|X,Z), H(Z|X,Y)
+#    I(X;Y), I(X;Z), I(Y;Z)
+#    I(X;Y|Z), I(X;Z|Y), I(Y;Z|X)
+#    I(X;Y;Z)
+############################################################
+
+ggVennDiagram::ggVennDiagram(
+  x = list(x = 1:120,y = 61:180,z = c(30:90, 150:220)),
+  label = "none"
+) +
+  ggplot2::scale_fill_gradient(low = "#F7FCF5", high = "#238B45") +
+  ggplot2::theme_void() +
+  ggplot2::theme(legend.position = "none")
