@@ -176,15 +176,15 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
     y = "Probability",
     fill = NULL
   ) +
-  ggplot2::theme_bw(base_size = 15, base_family = "serif") +
+  ggplot2::theme_bw(base_size = 20, base_family = "serif") +
   ggplot2::theme(
     panel.grid.minor = ggplot2::element_blank(),
     legend.position = "none",  
     strip.text = ggplot2::element_text(face = "bold", size = 20),
     axis.text.x = ggplot2::element_text(size = 20)
 )
-fig_p + ggview::canvas(5.25,3.75)
-ggview::save_ggplot(fig_p + ggview::canvas(5.25,3.75,dpi = 300),
+fig_p + ggview::canvas(5.25,6.55)
+ggview::save_ggplot(fig_p + ggview::canvas(5.25,6.55,dpi = 300),
                     paste0(schematic_dir,"/probs.png"))
 
 # --- information theory ---
