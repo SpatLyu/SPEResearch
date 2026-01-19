@@ -218,3 +218,8 @@ ggVennDiagram::ggVennDiagram(
   ggplot2::scale_fill_gradient(low = "#F7FCF5", high = "#238B45") +
   ggplot2::theme_void() +
   ggplot2::theme(legend.position = "none")
+
+# draw information theory schematic by tikz and export to png
+pdftools::pdf_convert(pdf = "./schematics/infotheo.pdf", 
+                      filenames = "./schematics/infotheo.png", 
+                      dpi = 600)
