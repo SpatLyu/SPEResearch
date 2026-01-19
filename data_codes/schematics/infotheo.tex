@@ -1,0 +1,125 @@
+% \documentclass[12pt]{article}
+\documentclass[fleqn]{article}
+
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{caption}
+\usetikzlibrary{calc,intersections}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Custom colors (HEX)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\definecolor{RedInfo}{HTML}{B22222}
+\definecolor{BlueInfo}{HTML}{4682B4}
+\definecolor{GreenInfo}{HTML}{228B22}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 1. Information Theory Formulas
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{equation*}
+\text{Entropy:}\quad
+H(X) = - \sum_{x \in \mathcal{X}} p(x)\log p(x)
+\end{equation*}
+
+\begin{equation*}
+\text{CE:}\quad
+H(X \mid Y) = - \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
+p(x,y)\log p(x \mid y)
+\end{equation*}
+
+\begin{equation*}
+\text{MI:}\quad
+I(X;Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}}
+p(x,y)\log \frac{p(x,y)}{p(x)p(y)}
+\end{equation*}
+
+\begin{equation*}
+\text{CMI:}\quad
+I(X;Y \mid Z) = \sum_{x,y,z}
+p(x,y,z)\log \frac{p(x,y \mid z)}{p(x \mid z)p(y \mid z)}
+\end{equation*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 2. Two-variable Venn Diagram
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\vspace{2\baselineskip}
+
+\begin{tikzpicture}[scale=1.25]
+
+% Filled circles (opacity control)
+\fill[RedInfo,  opacity=0.20]  (-1.4,0) circle (2cm);   % X
+\fill[BlueInfo,   opacity=0.20]  ( 1.4,0) circle (2cm);   % Y
+
+% Circles
+\draw[thick,RedInfo]  (-1.4,0) circle (2cm);
+\draw[thick,BlueInfo] ( 1.4,0) circle (2cm);
+
+% Labels of variables
+\node[RedInfo]  at (-2.6,2.0) {$H(X)$};
+\node[BlueInfo] at ( 2.6,2.0) {$H(Y)$};
+
+% Region labels
+\node at (-1.9,0) {$H(X \mid Y)$};
+\node at ( 1.9,0) {$H(Y \mid X)$};
+\node[font=\bfseries] at (0,0) {$I(X;Y)$};
+
+\end{tikzpicture}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 3. Three-variable Venn Diagram
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\vspace{1\baselineskip}
+
+\begin{tikzpicture}[scale=1.25]
+
+% Filled circles (opacity control)
+\fill[RedInfo, opacity=0.20]  (-1.4,0) circle (2cm);   % X
+\fill[BlueInfo, opacity=0.20]  ( 1.4,0) circle (2cm);   % Y
+\fill[GreenInfo, opacity=0.20]  ( 0,1.6) circle (2cm);   % Z
+
+% Circle borders
+\draw[thick,RedInfo]  (-1.4,0) circle (2cm);
+\draw[thick,BlueInfo]  ( 1.4,0) circle (2cm);
+\draw[thick,GreenInfo] ( 0,1.6) circle (2cm);
+
+% Variable labels
+\node[RedInfo] at (-3.2,1.9) {$H(X)$};
+\node[BlueInfo] at ( 3.2,1.9) {$H(Y)$};
+\node[GreenInfo] at ( 0,4.0) {$H(Z)$};
+
+% Conditional entropy
+\node at (-2.2,-0.4) {$H(X \mid Y,Z)$};
+\node at ( 2.2,-0.4) {$H(Y \mid X,Z)$};
+\node at ( 0, 3.0)   {$H(Z \mid X,Y)$};
+
+% % Mutual information
+% \node at (-0.9, 0.6) {$I(X;Z)$};
+% \node at ( 0.9, 0.6) {$I(Y;Z)$};
+% \node at ( 0,-1.0) {$I(X;Y)$};
+
+% Conditional mutual information
+\node at (-1.1, 1.2) {$I(X;Z \mid Y)$};
+\node at ( 1.1, 1.2) {$I(Y;Z \mid X)$};
+\node at ( 0, -0.85) {$I(X;Y \mid Z)$};
+
+% Triple interaction
+\node[font=\bfseries] at (0,0.35) {$I(X;Y;Z)$};
+
+\end{tikzpicture}
+
+
+
+
+
+
+\end{document}
