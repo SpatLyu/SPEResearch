@@ -198,7 +198,9 @@ ggview::save_ggplot(fig_p + ggview::canvas(5.25,3.75,dpi = 300),
 ############################################################
 
 ggVennDiagram::ggVennDiagram(
-  x = list(x = 1:100,y = 51:150), label = "none"
+  x = list(x = Px,y = Py),
+  category.names = c("H(x)","H(y)"),
+  label = "none", 
 ) +
   ggplot2::scale_fill_gradient(low = "#F4FAFF", high = "#2C7FB8") +
   ggplot2::theme_void() +
@@ -214,8 +216,9 @@ ggVennDiagram::ggVennDiagram(
 ############################################################
 
 ggVennDiagram::ggVennDiagram(
-  x = list(x = 1:120,y = 61:180,z = c(30:90, 150:220)),
-  label = "none"
+  x = list(x = Px,y = Py,z = Pz),
+  category.names = c("H(x)","H(y)","H(z)"),
+  label = "none", 
 ) +
   ggplot2::scale_fill_gradient(low = "#F7FCF5", high = "#238B45") +
   ggplot2::theme_void() +
