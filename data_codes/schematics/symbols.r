@@ -183,8 +183,8 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
     strip.text = ggplot2::element_text(face = "bold", size = 20),
     axis.text.x = ggplot2::element_text(size = 20)
 )
-fig_p + ggview::canvas(5.25,5.05)
-ggview::save_ggplot(fig_p + ggview::canvas(5.25,5.05,dpi = 300),
+fig_p + ggview::canvas(5.25,6.55)
+ggview::save_ggplot(fig_p + ggview::canvas(5.25,6.55,dpi = 300),
                     paste0(schematic_dir,"/probs.png"))
 
 # --- information theory ---
