@@ -7,30 +7,17 @@ pat = infosp_symbolize(columbus,
                        c("hoval","inc","crime"),
                        E = 7)
 
-Mh = spEDM::embedded(columbus,"hoval",E = 7)
-Mi = spEDM::embedded(columbus,"inc",E = 7)
-Mc = spEDM::embedded(columbus,"crime",E = 7)
+infosp_je(pat,1)
+infosp_je(pat,2)
+infosp_je(pat,3)
 
-Ph = infosp_symbolize(Mh)
-Pi = infosp_symbolize(Mi)
-Pc = infosp_symbolize(Mc)
+infosp_ce(pat,1,2)
+infosp_ce(pat,1,3)
 
-infosp_entropy(Ph)
+infosp_cmi(pat,1,2,3)
+infosp_cmi(pat,1,3,2)
+infosp_cmi(pat,2,3,1)
 
-table(Ph,useNA = "no") / sum(!is.na(Ph))
-table(Pi,useNA = "no") / sum(!is.na(Pi))
-table(Pc,useNA = "no") / sum(!is.na(Pc))
-
-infotheo::entropy(Ph[which(!is.na(Ph))])
-infotheo::entropy(Pi[which(!is.na(Pi))])
-infotheo::entropy(Pc[which(!is.na(Pc))])
-
-infotheo::multiinformation(cbind())
-
-infotheo::mutinformation(Ph[which(!is.na(Ph))],Pi[which(!is.na(Pi))])
-infotheo::mutinformation(Pc[which(!is.na(Pc))],Pi[which(!is.na(Pi))])
-infotheo::mutinformation(Ph[which(!is.na(Ph))],Pc[which(!is.na(Pc))])
-
-cor.test(columbus$hoval,columbus$inc)
-cor.test(columbus$crime,columbus$inc)
-cor.test(columbus$hoval,columbus$crime)
+colu_df = sf::st_drop_geometry(columbus)[,c("hoval","inc","crime"),drop = FALSE]
+psych::corr.test(colu_df)
+ppcor::pcor(colu_df)
