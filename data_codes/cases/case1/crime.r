@@ -3,6 +3,10 @@ source("./utils/infotheo.r")
 
 columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 
+pat = infosp_symbolize(columbus,
+                       c("hoval","inc","crime"),
+                       E = 7)
+
 Mh = spEDM::embedded(columbus,"hoval",E = 7)
 Mi = spEDM::embedded(columbus,"inc",E = 7)
 Mc = spEDM::embedded(columbus,"crime",E = 7)
