@@ -33,3 +33,12 @@ infosp_mi = \(m,target,base = 2){
   return(h)
 }
 
+infosp_cmi = \(m,target,interact,conds,base = 2){
+  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
+  if (nrow(m) <= 0) return(NA)
+  h = infosp_je(m,c(conds,target),base) +
+      infosp_je(m,c(conds,interact),base) -
+      infosp_je(m,conds,base) -
+      infosp_je(m,c(conds,target,interact),base)
+  return(h)
+}
