@@ -1,40 +1,21 @@
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+
 columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 
-Mh = spEDM::embedded(columbus,"hoval",E = 7)
-Mi = spEDM::embedded(columbus,"inc",E = 7)
-Mc = spEDM::embedded(columbus,"crime",E = 7)
+pat = infosp_symbolize(columbus,
+                       c("hoval","inc","crime"),
+                       E = 7)
 
-Sh = t(apply(Mh, 1, diff))
-Si = t(apply(Mi, 1, diff))
-Sc = t(apply(Mc, 1, diff))
+apply(pat,2,infosp_entropy)
 
-GenSymbolicPatterns = \(v){
-  if (all(!is.na(v))) {
-    res = ifelse(v > 0,
-                 rep(3,length(v)),
-                 ifelse(v < 0, rep(1,length(v)), rep(2,length(v))))
-    return(paste0(res,collapse = ""))
-  } else {
-    return(NA)
-  }
-}
+infosp_ce(pat,1,2)
+infosp_ce(pat,1,3)
 
-Ph = apply(Sh, 1, GenSymbolicPatterns)
-Pi = apply(Si, 1, GenSymbolicPatterns)
-Pc = apply(Sc, 1, GenSymbolicPatterns)
+infosp_cmi(pat,1,2,3)
+infosp_cmi(pat,1,3,2)
+infosp_cmi(pat,2,3,1)
 
-table(Ph,useNA = "no") / sum(!is.na(Ph))
-table(Pi,useNA = "no") / sum(!is.na(Pi))
-table(Pc,useNA = "no") / sum(!is.na(Pc))
-
-infotheo::entropy(Ph[which(!is.na(Ph))])
-infotheo::entropy(Pi[which(!is.na(Pi))])
-infotheo::entropy(Pc[which(!is.na(Pc))])
-
-infotheo::mutinformation(Ph[which(!is.na(Ph))],Pi[which(!is.na(Pi))])
-infotheo::mutinformation(Pc[which(!is.na(Pc))],Pi[which(!is.na(Pi))])
-infotheo::mutinformation(Ph[which(!is.na(Ph))],Pc[which(!is.na(Pc))])
-
-cor.test(columbus$hoval,columbus$inc)
-cor.test(columbus$crime,columbus$inc)
-cor.test(columbus$hoval,columbus$crime)
+colu_df = sf::st_drop_geometry(columbus)[,c("hoval","inc","crime"),drop = FALSE]
+psych::corr.test(colu_df)
+ppcor::pcor(colu_df)
