@@ -12,6 +12,8 @@ apply(pat,2,infosp_entropy)
 infosp_ce(pat,1,2)
 infosp_ce(pat,1,3)
 
+infosp_mi(pat,c(1,2))
+
 infosp_cmi(pat,1,2,3)
 infosp_cmi(pat,1,3,2)
 infosp_cmi(pat,2,3,1)
