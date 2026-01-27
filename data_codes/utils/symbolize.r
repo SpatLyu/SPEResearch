@@ -15,8 +15,8 @@ manifold_symbolize = \(Mx){
 
 infosp_symbolize = \(data,vars,E = 3,tau = 1, style = 1, nb = NULL){
   E = rep_len(E,length(vars))
-  tau = rep_len(E,length(vars))
-  style = rep_len(E,length(vars))
+  tau = rep_len(tau,length(vars))
+  style = rep_len(style,length(vars))
   if (inherits(data,"sf")){
     suppressMessages({
       pat = purrr::map_dfc(seq_along(vars), \(.i){

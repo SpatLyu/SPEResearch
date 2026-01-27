@@ -18,6 +18,8 @@ infosp_cmi(pat,1,2,3:5)
 infosp_cmi(pat,1,3,c(2,4,5))
 infosp_cmi(pat,1,4,c(2,3,5))
 
+infosp_cmi(pat,1,c(2,3),c(4,5))
+
 npp_df = terra::as.data.frame(npp,na.rm = TRUE)
 psych::corr.test(npp_df)
 ppcor::pcor(npp_df)
