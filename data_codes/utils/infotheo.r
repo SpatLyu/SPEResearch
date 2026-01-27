@@ -23,13 +23,14 @@ infosp_ce = \(m,target,conds,base = 2){
   return(h)
 }
 
-infosp_mi = \(m,target,base = 2){
+infosp_mi = \(m,target,interact,base = 2){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
-  sum_h = sum(apply(m[,target,drop = FALSE], 2,
-                    \(.x) infosp_entropy(.x,base = base)), na.rm = TRUE)
-  h = sum_h - infosp_je(m,target,base)
+  interact = unique(interact[interact > 0 & interact <= ncol(m)])
+  h = infosp_je(m,target,base) + 
+      infosp_je(m,interact,base) - 
+      infosp_je(m,c(target,interact),base)
   return(h)
 }
 
@@ -41,4 +42,56 @@ infosp_cmi = \(m,target,interact,conds,base = 2){
       infosp_je(m,conds,base) -
       infosp_je(m,c(conds,target,interact),base)
   return(h)
+}
+
+infosp_lmi = \(m,target,interact,base = 2) {
+  lmi = rep(NA,nrow(m))
+  nonan = apply(m,1,\(.x) all(!is.na(.x)))
+  m = m[nonan,]
+  if (nrow(m) <= 0) return(lmi)
+  lmi[nonan] = 0
+  target = unique(target[target > 0 & target <= ncol(m)])
+  interact = unique(interact[interact > 0 & interact <= ncol(m)])
+  joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  state_x = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  state_y = apply(m[,interact,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  p_joint = table(joint_state) / length(joint_state)
+  p_x = table(state_x) / length(state_x)
+  p_y = table(state_y) / length(state_y)
+  prob_joint = p_joint[joint_state]
+  prob_x = p_x[state_x]
+  prob_y = p_y[state_y]
+  valid = prob_joint > 0 & prob_x > 0 & prob_y > 0
+  lmi[nonan[valid]] = log(prob_joint[valid]/(prob_x[valid]*prob_y[valid]),base = base)
+  return(lmi)
+}
+
+infosp_lcmi = \(m,target,interact,conds,base = 2) {
+  lcmi = rep(NA,nrow(m))
+  nonan = apply(m,1,\(.x) all(!is.na(.x)))
+  m = m[nonan,]
+  if (nrow(m) <= 0) return(lcmi)
+  lcmi[nonan] = 0
+  target = unique(target[target > 0 & target <= ncol(m)])
+  interact = unique(interact[interact > 0 & interact <= ncol(m)])
+  conds = unique(conds[conds > 0 & conds <= ncol(m)])
+  state_xyz = apply(m[, c(target, interact, conds), drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_xz  = apply(m[, c(target, conds),           drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_yz  = apply(m[, c(interact, conds),         drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_z   = apply(m[, conds,                      drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  p_xyz = table(state_xyz) / length(state_xyz)
+  p_xz  = table(state_xz)  / length(state_xz)
+  p_yz  = table(state_yz)  / length(state_yz)
+  p_z   = table(state_z)   / length(state_z)
+  prob_xyz = p_xyz[state_xyz]
+  prob_xz  = p_xz[state_xz]
+  prob_yz  = p_yz[state_yz]
+  prob_z   = p_z[state_z]
+  valid = prob_xyz > 0 & prob_xz > 0 & prob_yz > 0 & prob_z > 0
+  lcmi[nonan[valid]] = log(
+    (prob_xyz[valid] * prob_z[valid]) /
+    (prob_xz[valid] * prob_yz[valid]),
+    base = base
+  )
+  return(lcmi)
 }

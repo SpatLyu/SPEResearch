@@ -21,12 +21,14 @@ doi2bib("10.1111/pirs.12144")         # spatial-granger
 doi2bib("10.1016/j.physrep.2025.09.007") # information theory
 doi2bib("10.1016/j.envsoft.2021.105149") # spatentropy r package
 doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # shannon entropy
-doi2bib("10.1080/13658816.2018.1511794") # Information-theoretical V-measure
-doi2bib("10.1103/PhysRevLett.85.461")    # transfer entropy
-doi2bib("10.1073/pnas.2423297122")       # Integrated Information Decomposition
-doi2bib("10.1103/PhysRevLett.95.244101") # Liang-Kleeman information flow 1
-doi2bib("10.1103/PhysRevE.78.031113")    # Liang-Kleeman information flow 2
-doi2bib("10.1103/PhysRevE.94.052201")    # Liang-Kleeman information flow 3
+doi2bib("10.1080/13658816.2018.1511794")  # Information-theoretical V-measure
+doi2bib("10.1080/24694452.2023.2223700")  # Information Consistency-Based Measures for SSH
+doi2bib("10.1103/PhysRevLett.85.461")     # transfer entropy
+doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
+doi2bib("10.1073/pnas.2423297122")        # Integrated Information Decomposition
+doi2bib("10.1103/PhysRevLett.95.244101")  # Liang-Kleeman information flow 1
+doi2bib("10.1103/PhysRevE.78.031113")     # Liang-Kleeman information flow 2
+doi2bib("10.1103/PhysRevE.94.052201")     # Liang-Kleeman information flow 3
 
 doi2bib("10.1038/s41467-024-53373-4") # surd
 doi2bib("10.1038/s41467-023-39983-4") # gobi
