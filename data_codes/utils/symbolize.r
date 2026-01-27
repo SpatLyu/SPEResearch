@@ -14,18 +14,23 @@ manifold_symbolize = \(Mx){
 }
 
 infosp_symbolize = \(data,vars,E = 3,tau = 1, style = 1, nb = NULL){
+  E = rep_len(E,length(vars))
+  tau = rep_len(E,length(vars))
+  style = rep_len(E,length(vars))
   if (inherits(data,"sf")){
     suppressMessages({
-      pat = purrr::map_dfc(vars, \(.v){
-        M = spEDM::embedded(data,.v,E = E,tau = tau,style = style,nb = nb)
+      pat = purrr::map_dfc(seq_along(vars), \(.i){
+        M = spEDM::embedded(data,vars[.i],E = E[.i],tau = tau[.i],
+                            style = style[.i],nb = nb)
         return(manifold_symbolize(M))
       }) |> 
         purrr::set_names(vars)
     })
   } else {
     suppressMessages({
-      pat = purrr::map_dfc(vars, \(.v){
-        M = spEDM::embedded(data,.v,E = E,tau = tau,style = style)
+      pat = purrr::map_dfc(seq_along(vars), \(.i){
+        M = spEDM::embedded(data,vars[.i],E = E[.i],
+                            tau = tau[.i],style = style[.i])
         return(manifold_symbolize(M))
       }) |> 
         purrr::set_names(vars)
