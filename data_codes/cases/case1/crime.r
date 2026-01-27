@@ -7,6 +7,9 @@ pat = infosp_symbolize(columbus,
                        c("hoval","inc","crime"),
                        E = 7)
 
+pat[,1]
+pat[,2]
+
 apply(pat,2,infosp_entropy)
 
 infosp_ce(pat,1,2)
