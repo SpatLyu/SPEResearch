@@ -23,13 +23,14 @@ infosp_ce = \(m,target,conds,base = 2){
   return(h)
 }
 
-infosp_mi = \(m,target,base = 2){
+infosp_mi = \(m,target,interact,base = 2){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
-  sum_h = sum(apply(m[,target,drop = FALSE], 2,
-                    \(.x) infosp_entropy(.x,base = base)),na.rm = TRUE)
-  h = sum_h - infosp_je(m,target,base)
+  interact = unique(interact[interact > 0 & interact <= ncol(m)])
+  h = infosp_je(m,target,base) + 
+      infosp_je(m,interact,base) - 
+      infosp_je(m,c(target,interact),base)
   return(h)
 }
 
@@ -74,10 +75,10 @@ infosp_lcmi = \(m,target,interact,conds,base = 2) {
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
   conds = unique(conds[conds > 0 & conds <= ncol(m)])
-  state_xyz = apply(m[, c(target, interact, conds), drop = FALSE], 1, \(.x) paste0(.x, collapse = ""))
-  state_xz  = apply(m[, c(target, conds),           drop = FALSE], 1, \(.x) paste0(.x, collapse = ""))
-  state_yz  = apply(m[, c(interact, conds),         drop = FALSE], 1, \(.x) paste0(.x, collapse = ""))
-  state_z   = apply(m[, conds,                      drop = FALSE], 1, \(.x) paste0(.x, collapse = ""))
+  state_xyz = apply(m[, c(target, interact, conds), drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_xz  = apply(m[, c(target, conds),           drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_yz  = apply(m[, c(interact, conds),         drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
+  state_z   = apply(m[, conds,                      drop = FALSE], 1, \(.x) paste0(.x,collapse = ""))
   p_xyz = table(state_xyz) / length(state_xyz)
   p_xz  = table(state_xz)  / length(state_xz)
   p_yz  = table(state_yz)  / length(state_yz)
@@ -87,8 +88,7 @@ infosp_lcmi = \(m,target,interact,conds,base = 2) {
   prob_yz  = p_yz[state_yz]
   prob_z   = p_z[state_z]
   valid = prob_xyz > 0 & prob_xz > 0 & prob_yz > 0 & prob_z > 0
-  lcmi = rep(0,length(state_xyz))
-  lcmi[valid] = log(
+  lcmi[nonan[valid]] = log(
     (prob_xyz[valid] * prob_z[valid]) /
     (prob_xz[valid] * prob_yz[valid]),
     base = base
