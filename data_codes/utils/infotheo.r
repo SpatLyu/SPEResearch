@@ -28,7 +28,7 @@ infosp_mi = \(m,target,base = 2){
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
   sum_h = sum(apply(m[,target,drop = FALSE], 2,
-                    \(.x) infosp_entropy(.x,base = base)), na.rm = TRUE)
+                    \(.x) infosp_entropy(.x,base = base)),na.rm = TRUE)
   h = sum_h - infosp_je(m,target,base)
   return(h)
 }
@@ -51,9 +51,9 @@ infosp_lmi = \(m,target,interact,base = 2) {
   lmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
-  joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x, collapse = ""))
-  state_x = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x, collapse = ""))
-  state_y = apply(m[,interact,drop = FALSE],1,\(.x) paste0(.x, collapse = ""))
+  joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  state_x = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  state_y = apply(m[,interact,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
   p_joint = table(joint_state) / length(joint_state)
   p_x = table(state_x) / length(state_x)
   p_y = table(state_y) / length(state_y)
@@ -61,8 +61,7 @@ infosp_lmi = \(m,target,interact,base = 2) {
   prob_x = p_x[state_x]
   prob_y = p_y[state_y]
   valid = prob_joint > 0 & prob_x > 0 & prob_y > 0
-  
-  lmi[valid] = log(prob_joint[valid]/(prob_x[valid] * prob_y[valid]), base = base)
+  lmi[nonan[valid]] = log(prob_joint[valid]/(prob_x[valid]*prob_y[valid]),base = base)
   return(lmi)
 }
 
