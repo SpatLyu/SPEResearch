@@ -6,9 +6,11 @@ columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 spEDM::fnn(columbus,"hoval",eps = stats::sd(columbus$hoval))
 spEDM::fnn(columbus,"inc",eps = stats::sd(columbus$inc))
 spEDM::fnn(columbus,"crime",eps = stats::sd(columbus$crime))
+
 pat = infosp_symbolize(columbus,
                        c("hoval","inc","crime"),
                        E = 7)
+pat
 
 apply(pat,2,infosp_entropy)
 
