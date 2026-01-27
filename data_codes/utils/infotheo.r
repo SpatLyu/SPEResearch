@@ -44,8 +44,11 @@ infosp_cmi = \(m,target,interact,conds,base = 2){
 }
 
 infosp_lmi = \(m,target,interact,base = 2) {
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
-  if (nrow(m) <= 0) return(NA)
+  lmi = rep(NA,nrow(m))
+  nonan = apply(m,1,\(.x) all(!is.na(.x)))
+  m = m[nonan,]
+  if (nrow(m) <= 0) return(lmi)
+  lmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
   joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x, collapse = ""))
@@ -58,14 +61,17 @@ infosp_lmi = \(m,target,interact,base = 2) {
   prob_x = p_x[state_x]
   prob_y = p_y[state_y]
   valid = prob_joint > 0 & prob_x > 0 & prob_y > 0
-  lmi = rep(0,length(joint_state))
+  
   lmi[valid] = log(prob_joint[valid]/(prob_x[valid] * prob_y[valid]), base = base)
   return(lmi)
 }
 
 infosp_lcmi = \(m,target,interact,conds,base = 2) {
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
-  if (nrow(m) <= 0) return(NA)
+  lcmi = rep(NA,nrow(m))
+  nonan = apply(m,1,\(.x) all(!is.na(.x)))
+  m = m[nonan,]
+  if (nrow(m) <= 0) return(lcmi)
+  lcmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
   conds = unique(conds[conds > 0 & conds <= ncol(m)])

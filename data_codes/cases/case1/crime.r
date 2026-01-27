@@ -1,6 +1,11 @@
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
+econineq = sf::read_sf(system.file('extdata/econineq.gpkg',package = 'geocomplexity'))
+
+
+cinc = sf::read_sf(system.file("extdata/cinc.gpkg",package = "sshicm"))
+
 columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
 
 pat = infosp_symbolize(columbus,
