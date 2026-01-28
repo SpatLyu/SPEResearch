@@ -50,9 +50,9 @@ doi2bib("10.1103/physreva.45.3403")     # false nearest neighbour
 doi2bib("10.1371/journal.pone.0044633") # delayed mutual information
 doi2bib("10.1038/344734a0")             # simplex projection
 
-doi2bib("10.1103/physreve.54.6708")     # generalized embedding theorem1
-doi2bib("10.1371/journal.pone.0018295") # generalized embedding theorem2
-doi2bib("10.1007/978-3-319-58184-2")    # generalized embedding theorem3
+doi2bib("10.1103/physreve.54.6708")       # generalized embedding theorem1
+doi2bib("10.1007/bf01053745")             # generalized embedding theorem2
+doi2bib("10.1007/978-3-319-58184-2")      # generalized embedding theorem3
 doi2bib("10.1103/PhysRevLett.119.098301") # separability of edm
 doi2bib("10.1080/02664763.2020.1720625")  # convergence of edm
 
