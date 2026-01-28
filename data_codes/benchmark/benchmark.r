@@ -2,8 +2,8 @@ library(spdgp)
 
 set.seed(42)
 n = 64
-grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,9), 
-                                          y = seq(1,9)),
+grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,sqrt(n) + 1), 
+                                          y = seq(1,sqrt(n) + 1)),
                        coords = c("x", "y")) |> 
   sf::st_make_grid(cellsize = 1)
 plot(grid_sf)
