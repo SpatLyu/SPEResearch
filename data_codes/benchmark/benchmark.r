@@ -16,6 +16,9 @@ x = spdgp::make_x(n, method = "uniform")
 # create x's according to an intercept and beta value
 x_beta = spdgp::make_xb(x, c(1, 5))
 # simulate y from error and the x_beta
-y = spdgp::sim_sar(u, x_beta, listw, rho = 0.5)
 
-spdep::listw2mat(listw)
+sim = seq(0.05,0.8,by = 0.15) |> 
+  purrr::map_dfc(\(.r) spdgp::sim_sar(u, x_beta, listw, rho = .r)) |> 
+  purrr::set_names(paste0("rho",1:6)) |> 
+  sf::st_set_geometry(grid_sf)
+plot(sim)
