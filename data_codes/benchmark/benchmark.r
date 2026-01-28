@@ -33,3 +33,5 @@ pat = infosp_symbolize(sim,
                        E = 4)
 pat
 apply(pat,2,infosp_entropy)
+
+sdsfun::moran_test(sim)
