@@ -17,31 +17,32 @@ doi2bib("10.2307/2332142") # moran index
 doi2bib("10.1111/j.1538-4632.1995.tb00338.x") # LISA
 
 
-doi2bib("10.2307/1912791")            # granger test
-doi2bib("10.1111/pirs.12144")         # spatial-granger
-
-doi2bib("10.1016/j.physrep.2025.09.007") # information theory
-doi2bib("10.1016/j.envsoft.2021.105149") # spatentropy r package
+doi2bib("10.1016/j.physrep.2025.09.007")       # information theory
+doi2bib("10.1016/j.envsoft.2021.105149")       # spatentropy r package
 doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # shannon entropy
-doi2bib("10.1007/978-981-97-2546-5_2")    # Spatial Entropy Measures
-doi2bib("10.1080/13658816.2018.1511794")  # Information-theoretical V-measure
-doi2bib("10.1080/24694452.2023.2223700")  # Information Consistency-Based Measures for SSH
+doi2bib("10.1007/978-981-97-2546-5_2")         # Spatial Entropy Measures
+doi2bib("10.1080/13658816.2018.1511794")       # Information-theoretical V-measure
+doi2bib("10.1080/24694452.2023.2223700")       # Information Consistency-Based Measures for SSH
+
+doi2bib("10.2307/1912791")                # granger test
+doi2bib("10.1111/pirs.12144")             # spatial-granger
 doi2bib("10.1103/PhysRevLett.85.461")     # transfer entropy
 doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
 doi2bib("10.1073/pnas.2423297122")        # Integrated Information Decomposition
+doi2bib("10.1038/s41467-024-53373-4")     # Synergistic-Unique-Redundant Decomposition of Causality
 doi2bib("10.1103/PhysRevLett.95.244101")  # Liang-Kleeman information flow 1
 doi2bib("10.1103/PhysRevE.78.031113")     # Liang-Kleeman information flow 2
 doi2bib("10.1103/PhysRevE.94.052201")     # Liang-Kleeman information flow 3
 
-doi2bib("10.1038/s41467-024-53373-4") # surd
-doi2bib("10.1038/s41467-023-39983-4") # gobi
-doi2bib("10.1073/pnas.1819449116")    # pattern causality 1
-doi2bib("10.1073/pnas.1918269117")    # pattern causality 2
+doi2bib("10.1073/pnas.1819449116")       # pattern causality 1
+doi2bib("10.1073/pnas.1918269117")       # pattern causality 2
+doi2bib("10.1080/13658816.2025.2581207") # geographical pattern causality
 
 doi2bib("10.1111/pirs.12144")         # sem
 doi2bib("10.1177/089443939100900106") # pc
 doi2bib("10.1126/sciadv.aau4996")     # pcmci
 doi2bib("10.1126/sciadv.adu6464")     # kocmi
+doi2bib("10.1038/s41467-023-39983-4") # gobi
 
 doi2bib("10.1002/9780470316726")        # stochastic simulation
 doi2bib("10.1063/1.1568692")            # spatial logistic map
@@ -62,8 +63,6 @@ doi2bib("10.1093/bib/bbad281")        # cme
 doi2bib("10.1038/srep07464")          # cms
 doi2bib("10.1038/s41467-023-41619-6") # gccm
 doi2bib("10.1890/14-1479.1")          # multispatialccm
-
-doi2bib("10.1080/13658816.2025.2581207") # gpc
 
 doi2bib("10.2139/ssrn.2637764")       # sdid
 doi2bib("10.1177/0160017619869781")   # srdd
