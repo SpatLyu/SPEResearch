@@ -9,7 +9,7 @@ spEDM::fnn(columbus,"crime",eps = stats::sd(columbus$crime))
 
 pat = infosp_symbolize(columbus,
                        c("hoval","inc","crime"),
-                       E = 3)
+                       E = 7)
 pat
 
 apply(pat,2,infosp_entropy)
