@@ -14,6 +14,8 @@ doi2bib("10.1098/rspl.1895.0041")           # pearson correlation
 doi2bib("10.1111/j.1467-842x.2004.00360.x") # partial correlation
 
 doi2bib("10.2307/2332142") # moran index
+doi2bib("10.1111/j.1538-4632.1995.tb00338.x") # LISA
+
 
 doi2bib("10.2307/1912791")            # granger test
 doi2bib("10.1111/pirs.12144")         # spatial-granger
