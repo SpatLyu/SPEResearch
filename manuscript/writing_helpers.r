@@ -17,12 +17,14 @@ doi2bib("10.2307/2332142") # moran index
 doi2bib("10.1111/j.1538-4632.1995.tb00338.x") # LISA
 
 
-doi2bib("10.1016/j.physrep.2025.09.007")       # information theory
+doi2bib("10.1016/j.physrep.2025.09.007")       # Information Theory
+doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # Shannon Entropy
 doi2bib("10.1016/j.envsoft.2021.105149")       # spatentropy r package
-doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # shannon entropy
 doi2bib("10.1007/978-981-97-2546-5_2")         # Spatial Entropy Measures
 doi2bib("10.1080/13658816.2018.1511794")       # Information-theoretical V-measure
 doi2bib("10.1080/24694452.2023.2223700")       # Information Consistency-Based Measures for SSH
+doi2bib("10.1111/tgis.12315")                  # Boltzmann entropy for Point Patterns
+doi2bib("10.3390/e23121616")                   # Boltzmann entropy for landscape gradient
 
 doi2bib("10.2307/1912791")                # granger test
 doi2bib("10.1111/pirs.12144")             # spatial-granger
