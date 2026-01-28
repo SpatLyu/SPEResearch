@@ -22,3 +22,14 @@ sim = seq(0.05,0.8,by = 0.15) |>
   purrr::set_names(paste0("rho",1:6)) |> 
   sf::st_set_geometry(grid_sf)
 plot(sim)
+
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+
+spEDM::fnn(sim,"rho1",eps = stats::sd(sim$rho1))
+
+pat = infosp_symbolize(sim,
+                       paste0("rho",1:6),
+                       E = 4)
+pat
+apply(pat,2,infosp_entropy)
