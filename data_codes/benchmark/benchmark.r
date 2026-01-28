@@ -1,6 +1,7 @@
 library(spdgp)
 
 set.seed(42)
+
 n = 64
 grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,sqrt(n) + 1), 
                                           y = seq(1,sqrt(n) + 1)),
