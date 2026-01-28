@@ -15,7 +15,7 @@ doi2bib("10.1111/j.1467-842x.2004.00360.x") # partial correlation
 
 doi2bib("10.2307/2332142") # moran index
 doi2bib("10.1111/j.1538-4632.1995.tb00338.x") # LISA
-
+doi2bib("10.1016/j.spasta.2018.10.001")       # ELSA
 
 doi2bib("10.1016/j.physrep.2025.09.007")       # Information Theory
 doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # Shannon Entropy
