@@ -1,5 +1,3 @@
-library(spdgp)
-
 set.seed(42)
 
 n = 64
