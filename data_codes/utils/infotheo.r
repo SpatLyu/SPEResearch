@@ -41,13 +41,14 @@ infosp_mi = \(m,target,interact,base = 2,normlize = FALSE){
   return(h)
 }
 
-infosp_cmi = \(m,target,interact,conds,base = 2){
+infosp_cmi = \(m,target,interact,conds,base = 2,normlize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) +
       infosp_je(m,c(conds,interact),base) -
       infosp_je(m,conds,base) -
       infosp_je(m,c(conds,target,interact),base)
+  if (normlize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
   return(h)
 }
 
