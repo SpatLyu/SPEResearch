@@ -50,5 +50,7 @@ pat = infosp_symbolize(sim,
                        E = 5)
 pat
 
+infosp_cmi(pat,4,1,c(2,3))
+infosp_cmi(pat,4,2,c(1,3))
 purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,4))
 purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,5))
