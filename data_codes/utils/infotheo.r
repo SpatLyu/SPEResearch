@@ -25,9 +25,7 @@ infosp_ce = \(m,target,conds,base = 2,normlize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) - infosp_je(m,conds,base)
-  if (normlize) {
-    h = h / infosp_je(m,target,base)
-  } 
+  if (normlize) h = h / infosp_je(m,target,base)
   return(h)
 }
 
