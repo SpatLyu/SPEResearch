@@ -18,9 +18,11 @@ infosp_ce(pat,1,2)
 infosp_ce(pat,1,3)
 
 infosp_mi(pat,1,2)
+infosp_mi(pat,1,2,normalize = T)
 infosp_lmi(pat,1,2)
 
 infosp_mi(pat,1,3)
+infosp_mi(pat,1,3,normalize = T)
 infosp_lmi(pat,1,3)
 
 infosp_cmi(pat,1,2,3)
