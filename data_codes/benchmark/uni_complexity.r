@@ -27,11 +27,20 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
 spEDM::fnn(sim,"rho1",eps = stats::sd(sim$rho1))
+spEDM::fnn(sim,"rho2",eps = stats::sd(sim$rho2))
+spEDM::fnn(sim,"rho3",eps = stats::sd(sim$rho3))
+spEDM::fnn(sim,"rho4",eps = stats::sd(sim$rho4))
+spEDM::fnn(sim,"rho5",eps = stats::sd(sim$rho5))
+spEDM::fnn(sim,"rho6",eps = stats::sd(sim$rho6))
 
 pat = infosp_symbolize(sim,
                        paste0("rho",1:6),
-                       E = 4)
+                       E = 5)
 pat
+
 apply(pat,2,infosp_entropy)
+apply(pat,2,infosp_entropy,normalize = TRUE)
+
+infosp_mi(pat,1,2)
 
 sdsfun::moran_test(sim)
