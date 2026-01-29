@@ -37,6 +37,7 @@ infosp_mi = \(m,target,interact,base = 2,normlize = FALSE){
   h = infosp_je(m,target,base) + 
       infosp_je(m,interact,base) - 
       infosp_je(m,c(target,interact),base)
+  if (normlize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
   return(h)
 }
 
