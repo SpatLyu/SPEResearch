@@ -1,8 +1,9 @@
-infosp_entropy = \(v,base = 2){
+infosp_entropy = \(v,base = 2,normlize = FALSE){
   v = v[which(!is.na(v))]
   if (length(v) <= 0) return(NA)
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
+  if (normlize) h = h / log(min(length(v),3^nchar(v[0])),base)
   return(h)
 }
 
