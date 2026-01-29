@@ -14,7 +14,10 @@ infosp_je = \(m,target,base = 2,normlize = FALSE){
   v = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
-  if (normlize) h = h / log(min(length(v),3^apply(m[0,])),base)
+  if (normlize) {
+    modes = sum(apply(m[1,,drop = FALSE],1,nchar))
+    h = h / log(min(length(v),3^modes),base)
+  } 
   return(h)
 }
 
