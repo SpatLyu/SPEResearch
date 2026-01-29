@@ -1,35 +1,35 @@
-infosp_entropy = \(v,base = 2,normlize = FALSE){
+infosp_entropy = \(v,base = 2,normalize = FALSE){
   v = v[which(!is.na(v))]
   if (length(v) <= 0) return(NA)
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
-  if (normlize) h = h / log(min(length(v),3^nchar(v[0])),base)
+  if (normalize) h = h / log(min(length(v),3^nchar(v[0])),base)
   return(h)
 }
 
-infosp_je = \(m,target,base = 2,normlize = FALSE){
+infosp_je = \(m,target,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
   v = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
-  if (normlize) {
+  if (normalize) {
     sum_h = sum(apply(m[,target,drop = FALSE],2,infosp_entropy),na.rm = TRUE)
     h = h / sum_h
   } 
   return(h)
 }
 
-infosp_ce = \(m,target,conds,base = 2,normlize = FALSE){
+infosp_ce = \(m,target,conds,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) - infosp_je(m,conds,base)
-  if (normlize) h = h / infosp_je(m,target,base)
+  if (normalize) h = h / infosp_je(m,target,base)
   return(h)
 }
 
-infosp_mi = \(m,target,interact,base = 2,normlize = FALSE){
+infosp_mi = \(m,target,interact,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
@@ -37,18 +37,18 @@ infosp_mi = \(m,target,interact,base = 2,normlize = FALSE){
   h = infosp_je(m,target,base) + 
       infosp_je(m,interact,base) - 
       infosp_je(m,c(target,interact),base)
-  if (normlize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
+  if (normalize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
   return(h)
 }
 
-infosp_cmi = \(m,target,interact,conds,base = 2,normlize = FALSE){
+infosp_cmi = \(m,target,interact,conds,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) +
       infosp_je(m,c(conds,interact),base) -
       infosp_je(m,conds,base) -
       infosp_je(m,c(conds,target,interact),base)
-  if (normlize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
+  if (normalize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
   return(h)
 }
 
