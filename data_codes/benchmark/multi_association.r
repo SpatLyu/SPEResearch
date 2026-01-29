@@ -31,3 +31,18 @@ sim = tibble::tibble(x1 = x1,
                      x3 = x3) |> 
   sf::st_set_geometry(sf::st_geometry(grid_sf)) |> 
   dplyr::mutate(y1 = x1 + x2 + x3)
+
+spEDM::fnn(sim,"x1",eps = stats::sd(sim$x1))
+spEDM::fnn(sim,"x2",eps = stats::sd(sim$x2))
+spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
+spEDM::fnn(sim,"y1",eps = stats::sd(sim$y1))
+spEDM::fnn(sim,"x2",eps = stats::sd(sim$x2))
+spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
+
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+
+pat = infosp_symbolize(sim,
+                       c("x1","x2","x3","y1"),
+                       E = 4)
+pat
