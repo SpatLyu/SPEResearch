@@ -44,17 +44,16 @@ infosp_mi = \(m,target,interact,base = 2,normalize = FALSE){
 infosp_cmi = \(m,target,interact,conds,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
-  h_xz = infosp_je(m,c(conds,target),base)   # H(X;Z)
-  h_yz = infosp_je(m,c(conds,interact),base) # H(Y;Z)
+  h_xz = infosp_je(m,c(conds,target),base)   # H(X,Z)
+  h_yz = infosp_je(m,c(conds,interact),base) # H(Y,Z)
   h_z = infosp_je(m,conds,base)              # H(Z)
-  h_xyz = infosp_je(m,c(conds,target,interact),base) # H(X;Y;Z)
+  h_xyz = infosp_je(m,c(conds,target,interact),base) # H(X,Y,Z)
   h = h_xz + h_yz - h_z - h_xyz
   if (normalize) {
     hx_z = h_xz - h_z  # H(X|Z)
     hy_z = h_yz - h_z  # H(Y|Z)
-    denom = min(hx_z, hy_z)
-    if (denom <= .Machine$double.eps) return(NA)
-    h = h / denom
+    # if (min(hx_z, hy_z) <= .Machine$double.eps) return(NA)
+    h = h / min(hx_z, hy_z)
   }
   return(h)
 }
