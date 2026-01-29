@@ -21,10 +21,15 @@ infosp_je = \(m,target,base = 2,normlize = FALSE){
   return(h)
 }
 
-infosp_ce = \(m,target,conds,base = 2){
+infosp_ce = \(m,target,conds,base = 2,normlize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) - infosp_je(m,conds,base)
+  if (normlize) {
+    target = unique(target[target > 0 & target <= ncol(m)])
+    modes = sum(apply(m[1,target,drop = FALSE],1,nchar))
+    h = h / log(min(length(v),3^modes),base)
+  } 
   return(h)
 }
 
