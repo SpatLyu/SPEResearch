@@ -31,8 +31,8 @@ sim = tibble::tibble(x1 = x1,
                      x2 = x2,
                      x3 = x3) |> 
   sf::st_set_geometry(sf::st_geometry(grid_sf)) |> 
-  dplyr::mutate(y1 = 0.6*x1 + 0.6*x3 + rnorm(nx*ny,sd = 0.1),
-                y2 = sin(2*pi*x1) + 0.5*x2^2 + rnorm(nx*ny,sd = 0.1))
+  dplyr::mutate(y1 = 0.6*x1 + 0.6*x3,
+                y2 = sin(2*pi*x1) + 0.5*x2^2)
 
 plot(sim)
 
@@ -47,10 +47,10 @@ source("./utils/infotheo.r")
 
 pat = infosp_symbolize(sim,
                        c("x1","x2","x3","y1","y2"),
-                       E = 5)
+                       E = 6)
 pat
 
 infosp_cmi(pat,4,1,c(2,3))
 infosp_cmi(pat,4,2,c(1,3))
-purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,4))
-purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,5))
+purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,4,normalize = F))
+purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,5,normalize = F))
