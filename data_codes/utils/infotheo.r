@@ -15,8 +15,8 @@ infosp_je = \(m,target,base = 2,normlize = FALSE){
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
   if (normlize) {
-    modes = sum(apply(m[1,,drop = FALSE],1,nchar))
-    h = h / log(min(length(v),3^modes),base)
+    sum_h = sum(apply(m[,target,drop = FALSE],2,infosp_entropy),na.rm = TRUE)
+    h = h / sum_h
   } 
   return(h)
 }
@@ -33,7 +33,7 @@ infosp_ce = \(m,target,conds,base = 2,normlize = FALSE){
   return(h)
 }
 
-infosp_mi = \(m,target,interact,base = 2){
+infosp_mi = \(m,target,interact,base = 2,normlize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
