@@ -34,10 +34,11 @@ infosp_mi = \(m,target,interact,base = 2,normalize = FALSE){
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
-  h = infosp_je(m,target,base) + 
-      infosp_je(m,interact,base) - 
-      infosp_je(m,c(target,interact),base)
-  if (normalize) h = h / min(infosp_je(m,target,base),infosp_je(m,interact,base))
+  h_x = infosp_je(m,target,base)   # H(X)
+  h_y = infosp_je(m,interact,base) # H(Y)
+  h_xy = infosp_je(m,c(target,interact),base) # H(X,Y)
+  h = h_x + h_y - h_xy
+  if (normalize) h = h / min(h_x,h_y)
   return(h)
 }
 
