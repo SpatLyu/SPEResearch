@@ -46,3 +46,5 @@ pat = infosp_symbolize(sim,
                        c("x1","x2","x3","y1"),
                        E = 4)
 pat
+
+purrr::map_dbl(1:3,\(.i) infosp_mi(pat,.i,4))
