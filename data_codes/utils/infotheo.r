@@ -7,25 +7,26 @@ infosp_entropy = \(v,base = 2,normlize = FALSE){
   return(h)
 }
 
-infosp_je = \(m,target,base = 2){
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
+infosp_je = \(m,target,base = 2,normlize = FALSE){
+  m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
   v = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
+  if (normlize) h = h / log(min(length(v),3^apply(m[0,])),base)
   return(h)
 }
 
 infosp_ce = \(m,target,conds,base = 2){
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
+  m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) - infosp_je(m,conds,base)
   return(h)
 }
 
 infosp_mi = \(m,target,interact,base = 2){
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
+  m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
@@ -36,7 +37,7 @@ infosp_mi = \(m,target,interact,base = 2){
 }
 
 infosp_cmi = \(m,target,interact,conds,base = 2){
-  m = m[apply(m,1,\(.x) all(!is.na(.x))),]
+  m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   h = infosp_je(m,c(conds,target),base) +
       infosp_je(m,c(conds,interact),base) -
@@ -48,7 +49,7 @@ infosp_cmi = \(m,target,interact,conds,base = 2){
 infosp_lmi = \(m,target,interact,base = 2) {
   lmi = rep(NA,nrow(m))
   nonan = apply(m,1,\(.x) all(!is.na(.x)))
-  m = m[nonan,]
+  m = m[nonan,,drop = FALSE]
   if (nrow(m) <= 0) return(lmi)
   lmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
@@ -70,7 +71,7 @@ infosp_lmi = \(m,target,interact,base = 2) {
 infosp_lcmi = \(m,target,interact,conds,base = 2) {
   lcmi = rep(NA,nrow(m))
   nonan = apply(m,1,\(.x) all(!is.na(.x)))
-  m = m[nonan,]
+  m = m[nonan,,drop = FALSE]
   if (nrow(m) <= 0) return(lcmi)
   lcmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
