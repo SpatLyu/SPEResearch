@@ -39,7 +39,7 @@ pat = infosp_symbolize(sim,
 pat
 
 apply(pat,2,infosp_entropy)
-apply(pat,2,infosp_entropy,normlize = TRUE)
+apply(pat,2,infosp_entropy,normalize = TRUE)
 
 infosp_mi(pat,1,2)
 
