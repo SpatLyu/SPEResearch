@@ -1,4 +1,4 @@
-set.seed(42)
+set.seed(2026)
 nx = 20; ny = 20
 grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,nx), 
                                           y = seq(1,ny)),
@@ -11,21 +11,28 @@ x1 = gstat::gstat(formula = z ~ 1, dummy = TRUE, beta = 0,
   tibble::as_tibble() |> 
   dplyr::pull(sim1)
 x2 = sin(x1*pi)
+x3 = cos(x1*pi)
 cor.test(x1,x2)
+cor.test(x1,x3)
+cor.test(x2,x3)
 
 sim = tibble::tibble(x1 = x1, 
-                     x2 = x2) |> 
+                     x2 = x2,
+                     x3 = x3) |> 
   sf::st_set_geometry(sf::st_geometry(grid_sf))
 plot(sim)
 
 spEDM::fnn(sim,"x1",eps = stats::sd(sim$x1))
 spEDM::fnn(sim,"x2",eps = stats::sd(sim$x2))
+spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
 pat = infosp_symbolize(sim,
-                       c("x1","x2"),
+                       c("x1","x2","x3"),
                        E = 5)
 pat[1:5,]
-infosp_mi(pat,1,2,normalize = F)
+infosp_mi(pat,1,2,normalize = T)
+infosp_mi(pat,1,3,normalize = T)
+infosp_mi(pat,2,3,normalize = T)
