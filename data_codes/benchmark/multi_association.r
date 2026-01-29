@@ -1,6 +1,5 @@
 set.seed(42)
-nx = 20
-ny = 20
+nx = 20; ny = 20
 grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,nx), 
                                           y = seq(1,ny)),
                        coords = c("x", "y"))
