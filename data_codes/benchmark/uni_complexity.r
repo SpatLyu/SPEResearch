@@ -39,4 +39,10 @@ pat = infosp_symbolize(sim,
 pat
 apply(pat,2,infosp_entropy)
 
+get_h_range = \(N,E,base = 2) c(0,log(min(N,3^(E-1)),base = base))
+
+get_h_range(64,5)
+
+apply(pat,2,infosp_entropy) / 6
+
 sdsfun::moran_test(sim)
