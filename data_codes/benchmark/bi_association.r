@@ -32,7 +32,7 @@ fig_sim = sim |>
                       values_to = "val") |> 
 ggplot2::ggplot(ggplot2::aes(x = lon, y = lat, fill = val)) +
   ggplot2::geom_tile() +
-  viridis::scale_fill_viridis(option="magma", direction = -1) +
+  viridis::scale_fill_viridis(option="mako", direction = -1) + # or fill it with the magma option
   ggplot2::coord_equal() +
   ggplot2::facet_wrap(~ var) +
   ggplot2::labs(fill='Simulated Variables') +
