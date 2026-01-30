@@ -23,6 +23,21 @@ sim = tibble::tibble(x1 = x1,
   sf::st_set_geometry(sf::st_geometry(grid_sf))
 plot(sim)
 
+sim |> 
+  dplyr::bind_cols(sdsfun::sf_coordinates(grid_sf)) |> 
+  dplyr::rename(lon = X, lat = Y) |> 
+  sf::st_drop_geometry() |> 
+  tidyr::pivot_longer(cols = -c(lon,lat),
+                      names_to = "var",
+                      values_to = "val") |> 
+ggplot2::ggplot(ggplot2::aes(x = lon, y = lat, fill = val)) +
+  ggplot2::geom_tile() +
+  viridis::scale_fill_viridis(option="mako", direction = -1) +
+  ggplot2::coord_equal() +
+  ggplot2::facet_wrap(~ var) +
+  ggplot2::labs(fill='Simulated Variables') +
+  ggplot2::theme_bw()
+
 grid_df = sf::st_drop_geometry(sim)
 psych::corr.test(grid_df)
 
