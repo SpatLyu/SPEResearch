@@ -19,7 +19,6 @@ doi2bib("10.1016/j.spasta.2018.10.001")       # ELSA
 
 doi2bib("10.1016/j.physrep.2025.09.007")       # Information Theory
 doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # Shannon Entropy
-doi2bib("10.1103/PhysRevLett.88.174102")       # Permutation Entropy
 doi2bib("10.1016/j.envsoft.2021.105149")       # spatentropy r package
 doi2bib("10.1007/978-981-97-2546-5_2")         # Spatial Entropy Measures
 doi2bib("10.1080/13658816.2018.1511794")       # Information-theoretical V-measure
@@ -31,6 +30,8 @@ doi2bib("10.2307/1912791")                # granger test
 doi2bib("10.1111/pirs.12144")             # spatial-granger
 doi2bib("10.1103/PhysRevLett.85.461")     # transfer entropy
 doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
+doi2bib("10.1103/PhysRevLett.88.174102")  # Permutation Entropy
+doi2bib("10.1016/j.chaos.2020.109962")    # Permutation Transition Entropy
 doi2bib("10.1073/pnas.2423297122")        # Integrated Information Decomposition
 doi2bib("10.1038/s41467-024-53373-4")     # Synergistic-Unique-Redundant Decomposition of Causality
 doi2bib("10.1103/PhysRevLett.95.244101")  # Liang-Kleeman information flow 1
