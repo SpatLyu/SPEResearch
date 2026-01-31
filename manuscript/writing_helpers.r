@@ -19,6 +19,7 @@ doi2bib("10.1016/j.spasta.2018.10.001")       # ELSA
 
 doi2bib("10.1016/j.physrep.2025.09.007")       # Information Theory
 doi2bib("10.1002/j.1538-7305.1948.tb01338.x")  # Shannon Entropy
+doi2bib("10.1103/PhysRevLett.88.174102")       # Permutation Entropy
 doi2bib("10.1016/j.envsoft.2021.105149")       # spatentropy r package
 doi2bib("10.1007/978-981-97-2546-5_2")         # Spatial Entropy Measures
 doi2bib("10.1080/13658816.2018.1511794")       # Information-theoretical V-measure
