@@ -28,7 +28,7 @@ doi2bib("10.3390/e23121616")                   # Boltzmann entropy for landscape
 
 doi2bib("10.2307/1912791")                # granger test
 doi2bib("10.1111/pirs.12144")             # spatial-granger
-doi2bib("10.1103/PhysRevLett.85.461")     # transfer entropy
+doi2bib("10.1103/PhysRevLett.85.461")     # Transfer Entropy
 doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
 doi2bib("10.1103/PhysRevLett.88.174102")  # Permutation Entropy
 doi2bib("10.1016/j.chaos.2020.109962")    # Permutation Transition Entropy
