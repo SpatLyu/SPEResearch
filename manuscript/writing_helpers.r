@@ -26,8 +26,8 @@ doi2bib("10.1080/24694452.2023.2223700")       # Information Consistency-Based M
 doi2bib("10.1111/tgis.12315")                  # Boltzmann entropy for Point Patterns
 doi2bib("10.3390/e23121616")                   # Boltzmann entropy for landscape gradient
 
-doi2bib("10.2307/1912791")                # granger test
-doi2bib("10.1111/pirs.12144")             # spatial-granger
+doi2bib("10.2307/1912791")                # Granger Test
+doi2bib("10.1111/pirs.12144")             # Spatial Granger Test
 doi2bib("10.1103/PhysRevLett.85.461")     # Transfer Entropy
 doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
 doi2bib("10.1103/PhysRevLett.88.174102")  # Permutation Entropy
