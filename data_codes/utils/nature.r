@@ -14,7 +14,7 @@ get_opposite_pat = \(p) {
 
 gen_pat_matrix = \(px,py){
   ps = unique(c(px,py))
-
+  ps = sort(unique(c(ps,sapply(ps,get_opposite_pat,USE.NAMES = FALSE))))
 }
 
 for (i in "123") print(i)
