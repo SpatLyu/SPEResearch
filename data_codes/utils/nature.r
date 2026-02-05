@@ -21,15 +21,15 @@ gen_pat_matrix = \(px,py){
               ncol = length(ps),
               dimnames = list(ps,ps))
   for (i in seq_along(px)) {
-    if (is.na(px) || is.na(py)) next;
-    if (is.na(pt[px,py]))
-    opp[i] = switch(
-      substr(p, i, i),
-      "1" = "3",
-      "2" = "2",
-      "3" = "1"
-    )
+    if (is.na(px[i]) || is.na(py[i])) next;
+
+    if (is.na(pt[px[i],py[i]])) {
+      pt[px[i],py[i]] = 1
+    } else {
+      pt[px[i],py[i]] = pt[px[i],py[i]] + 1
+    }
   }
+  return(pt)
 }
 
 for (i in "123") print(i)
