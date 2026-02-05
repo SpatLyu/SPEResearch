@@ -31,5 +31,3 @@ gen_pat_matrix = \(px,py){
   }
   return(pt)
 }
-
-for (i in "123") print(i)
