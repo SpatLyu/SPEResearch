@@ -52,9 +52,10 @@ gen_pat_matrix = \(pat,target,interact) {
 detect_nature_global = \(pat,target,interact){
   pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(pat) <= 0) return(rep(NA,5))
+  # Per-character ratio
   v = unname(apply(pat[,c(target[1],interact[1]),drop = FALSE],2,\(.x) paste0(.x,collapse = "")))
   tot_p = count_match_pat(v[1],v[2])
-
+  # Overall character ratio 
   m = gen_pat_matrix(pat,target,interact)
   n_row = nrow(m)
   n_col = ncol(m)
