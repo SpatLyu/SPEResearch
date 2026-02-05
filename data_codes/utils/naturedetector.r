@@ -15,7 +15,8 @@ get_opposite_pat = \(p) {
 count_match_pat = \(p1,p2) {
   if (nchar(p1) != nchar(p2)) stop("Embedding dimensions must match")
   m = nm = 0
-  for (i in seq_len(nchar(p1))) {
+  total = nchar(p1)
+  for (i in seq_len(total)) {
     if (substr(p1, i, i) == substr(p2, i, i)) {
       m = m + 1
     } else if (substr(p1, i, i) == "1" & substr(p2, i, i) == "3") {
@@ -23,7 +24,8 @@ count_match_pat = \(p1,p2) {
     } else if (substr(p1, i, i) == "3" & substr(p2, i, i) == "1") {
       nm = nm + 1
     }
-  return(paste(opp,collapse = ""))
+  }
+  return(c("pro_p" = m/total, "inh_p" = nm/total))
 }
 
 gen_pat_matrix = \(pat,source,target) {
