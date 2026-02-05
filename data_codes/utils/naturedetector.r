@@ -12,7 +12,9 @@ get_opposite_pat = \(p) {
   return(paste(opp,collapse = ""))
 }
 
-gen_pat_matrix = \(px,py) {
+gen_pat_matrix = \(pat,source,target) {
+  px = pat[,source,drop = TRUE]
+  py = pat[,target,drop = TRUE]
   ps = unique(c(px,py))
   ps = sort(unique(c(ps,sapply(ps,get_opposite_pat,USE.NAMES = FALSE))))
   ps = ps[which(!is.na(ps))]
@@ -33,7 +35,7 @@ gen_pat_matrix = \(px,py) {
 }
 
 detect_nature_global = \(pat,source,target){
-  m = gen_pat_matrix(pat[,source,drop = TRUE],pat[,target,drop = TRUE])
+  m = gen_pat_matrix(pat,source,target)
   n_row = nrow(m)
   n_col = ncol(m)
   rows = row(m)
@@ -44,5 +46,5 @@ detect_nature_global = \(pat,source,target){
   pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
   neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
   dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
-  return(list("pos" = pos, "neg" = neg, "dark" = dark))
+  return(c("pos" = pos, "neg" = neg, "dark" = dark))
 }
