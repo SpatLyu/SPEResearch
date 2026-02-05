@@ -32,19 +32,8 @@ gen_pat_matrix = \(px,py) {
   return(pt)
 }
 
-mean_off_diagonals = \(mat) {
-  n_row = nrow(mat)
-  n_col = ncol(mat)
-  rows = row(mat)
-  cols = col(mat)
-  on_main = rows == cols
-  on_anti = rows + cols == n_col + 1
-  off_elements = mat[!(on_main | on_anti)]
-  return(mean(off_elements, na.rm = TRUE))
-}
-
-detect_nature_global = \(px,py){
-  m = gen_pat_matrix(px,py)
+detect_nature_global = \(pat,source,target){
+  m = gen_pat_matrix(pat[,source,drop = TRUE],pat[,target,drop = TRUE])
   n_row = nrow(m)
   n_col = ncol(m)
   rows = row(m)
