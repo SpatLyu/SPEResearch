@@ -44,16 +44,16 @@ mean_off_diagonals = \(mat) {
 }
 
 detect_nature_global = \(px,py){
-  pat = gen_pat_matrix(px,py)
-  n_row = nrow(pat)
-  n_col = ncol(pat)
-  rows = row(pat)
-  cols = col(pat)
+  m = gen_pat_matrix(px,py)
+  n_row = nrow(m)
+  n_col = ncol(m)
+  rows = row(m)
+  cols = col(m)
   on_main = rows == cols
   on_anti = rows + cols == n_col + 1
   off_elements = !(on_main | on_anti)
-  pos = ifelse(any(!is.na(pat[on_main])),mean(pat[on_main],na.rm = TRUE),0)
-  neg = ifelse(any(!is.na(pat[on_anti])),mean(pat[on_anti],na.rm = TRUE),0)
-  dark = ifelse(any(!is.na(pat[off_elements])),mean(pat[off_elements],na.rm = TRUE),0)
+  pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
+  neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
+  dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
   return(list("pos" = pos, "neg" = neg, "dark" = dark))
 }
