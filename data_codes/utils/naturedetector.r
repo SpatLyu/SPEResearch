@@ -52,8 +52,8 @@ detect_nature_global = \(px,py){
   on_main = rows == cols
   on_anti = rows + cols == n_col + 1
   off_elements = !(on_main | on_anti)
-  pos = ifelse(any(is.na(pat[on_main])),mean(pat[on_main],na.rm = TRUE),0)
-  neg = ifelse(any(is.na(pat[on_anti])),mean(pat[on_anti],na.rm = TRUE),0)
-  dark = ifelse(any(is.na(pat[off_elements])),mean(pat[off_elements],na.rm = TRUE),0)
+  pos = ifelse(any(!is.na(pat[on_main])),mean(pat[on_main],na.rm = TRUE),0)
+  neg = ifelse(any(!is.na(pat[on_anti])),mean(pat[on_anti],na.rm = TRUE),0)
+  dark = ifelse(any(!is.na(pat[off_elements])),mean(pat[off_elements],na.rm = TRUE),0)
   return(list("pos" = pos, "neg" = neg, "dark" = dark))
 }
