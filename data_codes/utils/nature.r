@@ -3,13 +3,13 @@ get_opposite_pat = \(p) {
   opp = vector("character",nchar(p))
   for (i in seq_along(opp)) {
     opp[i] = switch(
-      p[i],
+      substr(p, i, i),
       "1" = "3",
       "2" = "2",
       "3" = "1"
     )
   }
-  return(opp)
+  return(paste(opp,collapse = ""))
 }
 
 gen_pat_matrix = \(px,py){
