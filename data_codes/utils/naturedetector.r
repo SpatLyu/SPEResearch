@@ -52,6 +52,7 @@ gen_pat_matrix = \(pat,target,interact) {
 detect_nature_global = \(pat,target,interact){
   pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   v = apply(pat[,c(target[1],interact[1]),drop = FALSE],2,\(.x) paste0(.x,collapse = ""))
+  tot_p = count_match_pat(v[1],v[2])
   if (nrow(pat) <= 0) return(rep(NA,5))
   m = gen_pat_matrix(pat,target,interact)
   n_row = nrow(m)
@@ -64,5 +65,5 @@ detect_nature_global = \(pat,target,interact){
   pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
   neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
   dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
-  return(c("pos" = pos, "neg" = neg, "dark" = dark, count_match_pat(v)))
+  return(c("pos" = pos, "neg" = neg, "dark" = dark, "pro_p" = tot_p[1], "inh_p" = tot_p[2]))
 }
