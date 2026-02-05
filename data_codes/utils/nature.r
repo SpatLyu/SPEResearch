@@ -1,0 +1,20 @@
+get_opposite_pat = \(p) {
+  if (is.na(p)) return(p)
+  opp = vector("character",nchar(p))
+  for (i in seq_along(opp)) {
+    opp[i] = switch(
+      p[i],
+      "1" = "3",
+      "2" = "2",
+      "3" = "1"
+    )
+  }
+  return(opp)
+}
+
+gen_pat_matrix = \(px,py){
+  ps = unique(c(px,py))
+
+}
+
+for (i in "123") print(i)
