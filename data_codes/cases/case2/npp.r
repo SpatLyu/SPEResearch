@@ -1,5 +1,6 @@
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/naturedetector.r")
 
 npp = terra::rast(system.file("case/npp.tif",package="spEDM"))
 
@@ -8,6 +9,7 @@ pat = infosp_symbolize(npp,
                        E = 10)
 
 apply(pat,2,infosp_entropy)
+detect_nature_global(pat,1,3)
 
 infosp_ce(pat,1,2)
 infosp_ce(pat,1,3)
