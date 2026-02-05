@@ -28,11 +28,11 @@ count_match_pat = \(p1,p2) {
   return(c("pro_p" = m/total, "inh_p" = nm/total))
 }
 
-gen_pat_matrix = \(pat,source,target) {
+gen_pat_matrix = \(pat,target,interact) {
   pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(pat) <= 0) return(NA)
-  px = pat[,source,drop = TRUE]
-  py = pat[,target,drop = TRUE]
+  px = pat[,target[1],drop = TRUE]
+  py = pat[,interact[1],drop = TRUE]
   ps = unique(c(px,py))
   ps = sort(unique(c(ps,sapply(ps,get_opposite_pat,USE.NAMES = FALSE))))
   pt = matrix(NA,
@@ -49,11 +49,11 @@ gen_pat_matrix = \(pat,source,target) {
   return(pt)
 }
 
-detect_nature_global = \(pat,source,target){
+detect_nature_global = \(pat,target,interact){
   pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
-  v = apply(pat[,c(source,target),drop = FALSE],2,\(.x) paste0(.x,collapse = ""))
+  v = apply(pat[,c(target[1],interact[1]),drop = FALSE],2,\(.x) paste0(.x,collapse = ""))
   if (nrow(pat) <= 0) return(rep(NA,5))
-  m = gen_pat_matrix(pat,source,target)
+  m = gen_pat_matrix(pat,target,interact)
   n_row = nrow(m)
   n_col = ncol(m)
   rows = row(m)
@@ -64,5 +64,5 @@ detect_nature_global = \(pat,source,target){
   pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
   neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
   dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
-  return(c("pos" = pos, "neg" = neg, "dark" = dark))
+  return(c("pos" = pos, "neg" = neg, "dark" = dark, count_match_pat(v)))
 }
