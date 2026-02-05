@@ -12,19 +12,32 @@ get_opposite_pat = \(p) {
   return(paste(opp,collapse = ""))
 }
 
+count_match_pat = \(p1,p2) {
+  if (nchar(p1) != nchar(p2)) stop("Embedding dimensions must match")
+  m = nm = 0
+  for (i in seq_len(nchar(p1))) {
+    if (substr(p1, i, i) == substr(p2, i, i)) {
+      m = m + 1
+    } else if (substr(p1, i, i) == "1" & substr(p2, i, i) == "3") {
+      nm = nm + 1
+    } else if (substr(p1, i, i) == "3" & substr(p2, i, i) == "1") {
+      nm = nm + 1
+    }
+  return(paste(opp,collapse = ""))
+}
+
 gen_pat_matrix = \(pat,source,target) {
+  pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
+  if (nrow(pat) <= 0) return(NA)
   px = pat[,source,drop = TRUE]
   py = pat[,target,drop = TRUE]
   ps = unique(c(px,py))
   ps = sort(unique(c(ps,sapply(ps,get_opposite_pat,USE.NAMES = FALSE))))
-  ps = ps[which(!is.na(ps))]
   pt = matrix(NA,
               nrow = length(ps),
               ncol = length(ps),
               dimnames = list(ps,ps))
   for (i in seq_along(px)) {
-    if (is.na(px[i]) || is.na(py[i])) next;
-
     if (is.na(pt[px[i],py[i]])) {
       pt[px[i],py[i]] = 1
     } else {
@@ -35,6 +48,9 @@ gen_pat_matrix = \(pat,source,target) {
 }
 
 detect_nature_global = \(pat,source,target){
+  pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
+  v = apply(pat[,c(source,target),drop = FALSE],2,\(.x) paste0(.x,collapse = ""))
+  if (nrow(pat) <= 0) return(rep(NA,5))
   m = gen_pat_matrix(pat,source,target)
   n_row = nrow(m)
   n_col = ncol(m)
