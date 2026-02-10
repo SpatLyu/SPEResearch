@@ -14,4 +14,6 @@ pat = infosp_symbolize(ntl,
                        names(ntl),
                        E = 10)
 
-apply(pat,2,infosp_entropy)
+ntl_complexity = tibble::tibble(year = 2000:2024,
+                                complexity = apply(pat,2,infosp_entropy))
+
