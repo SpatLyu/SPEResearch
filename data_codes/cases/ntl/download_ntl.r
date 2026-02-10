@@ -1,9 +1,6 @@
 library(rgee)
 ee_Initialize(drive = TRUE, gcs = TRUE)
 
-library(sf)
-library(terra)
-
 sh = sf::read_sf("https://geo.datav.aliyun.com/areas_v3/bound/310000_full.json")
 plot(sf::st_geometry(sh))
 plot(sf::st_as_sfc(sf::st_bbox(sh)), add = TRUE)
