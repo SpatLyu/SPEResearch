@@ -5,8 +5,11 @@ source("./utils/naturedetector.r")
 colu = system.file("case/columbus.gpkg",package="spEDM") |> 
   sf::read_sf() |> 
   dplyr::select(hoval,inc,crime)
+plot(colu)
 
-plot(colu,col = viridis::plasma(5))
+fig1 = tmap::tm_shape(colu) +
+  tmap::tm_polygons(fill = c("hoval", "inc", "crime"))
+tmap::tmap_save(fig1,"./cases/hoval/hoval_map.png",dpi = 300)
 
 spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
 spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
