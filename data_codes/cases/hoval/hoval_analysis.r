@@ -10,11 +10,13 @@ plot(colu)
 map_colu = tmap::tm_shape(colu) +
   tmap::tm_polygons(
     fill = c("hoval", "inc", "crime"),
-    fill.scale = tmap::tm_scale(values = "viridis",style = "pretty"),
+    fill.scale = tmap::tm_scale(values = "-matplotlib.rd_yl_bu",
+                                n = 5, style = "jenks"),
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
-    legend.text.size = 1.6
+    panel.label.size = 2.85,
+    legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",dpi = 300)
 
