@@ -67,5 +67,9 @@ detect_nature_global = \(pat,target,interact){
   pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
   neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
   dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
-  return(c("pos" = pos, "neg" = neg, "dark" = dark, tot_p))
+  total = ifelse(!is.na(mean(m,na.rm = TRUE)),mean(m,na.rm = TRUE),1)
+  return(c("pos" = pos / total, 
+           "neg" = neg / total, 
+           "dark" = dark / total, 
+           tot_p))
 }
