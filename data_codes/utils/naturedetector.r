@@ -49,7 +49,7 @@ gen_pat_matrix = \(pat,target,interact) {
   return(pt)
 }
 
-detect_nature_global = \(pat,target,interact){
+detect_nature_global = \(pat,target,interact,normalize = FALSE){
   pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(pat) <= 0) return(rep(NA,5))
   # Per-character ratio
@@ -64,12 +64,18 @@ detect_nature_global = \(pat,target,interact){
   on_main = rows == cols
   on_anti = rows + cols == n_col + 1
   off_elements = !(on_main | on_anti)
-  pos = ifelse(any(!is.na(m[on_main])),sum(m[on_main],na.rm = TRUE),0)
-  neg = ifelse(any(!is.na(m[on_anti])),sum(m[on_anti],na.rm = TRUE),0)
-  dark = ifelse(any(!is.na(m[off_elements])),sum(m[off_elements],na.rm = TRUE),0)
-  total = ifelse(!is.na(sum(m,na.rm = TRUE)),sum(m,na.rm = TRUE),1)
-  return(c("pos" = pos / total, 
-           "neg" = neg / total, 
-           "dark" = dark / total, 
+  if (normalize) {
+    f.agg = base::sum
+    total = ifelse(!is.na(sum(m,na.rm = TRUE)),sum(m,na.rm = TRUE),1)
+  } else {
+    f.agg = base::mean
+    total = 1
+  }
+  pos = ifelse(any(!is.na(m[on_main])),f.agg(m[on_main],na.rm = TRUE),0) / total
+  neg = ifelse(any(!is.na(m[on_anti])),f.agg(m[on_anti],na.rm = TRUE),0) / total
+  dark = ifelse(any(!is.na(m[off_elements])),f.agg(m[off_elements],na.rm = TRUE),0) / total
+  return(c("pos" = pos, 
+           "neg" = neg, 
+           "dark" = dark, 
            tot_p))
 }
