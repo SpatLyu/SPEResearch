@@ -7,9 +7,16 @@ colu = system.file("case/columbus.gpkg",package="spEDM") |>
   dplyr::select(hoval,inc,crime)
 plot(colu)
 
-fig1 = tmap::tm_shape(colu) +
-  tmap::tm_polygons(fill = c("hoval", "inc", "crime"))
-tmap::tmap_save(fig1,"./cases/hoval/hoval_map.png",dpi = 300)
+map_colu = tmap::tm_shape(colu) +
+  tmap::tm_polygons(
+    fill = c("hoval", "inc", "crime"),
+    fill.scale = tmap::tm_scale(values = "viridis",style = "pretty"),
+    fill.legend = tmap::tm_legend(title = "")
+  ) +
+  tmap::tm_layout(
+    legend.text.size = 1.6
+  )
+tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",dpi = 300)
 
 spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
 spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
