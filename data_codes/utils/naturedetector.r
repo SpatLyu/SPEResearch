@@ -64,10 +64,10 @@ detect_nature_global = \(pat,target,interact){
   on_main = rows == cols
   on_anti = rows + cols == n_col + 1
   off_elements = !(on_main | on_anti)
-  pos = ifelse(any(!is.na(m[on_main])),mean(m[on_main],na.rm = TRUE),0)
-  neg = ifelse(any(!is.na(m[on_anti])),mean(m[on_anti],na.rm = TRUE),0)
-  dark = ifelse(any(!is.na(m[off_elements])),mean(m[off_elements],na.rm = TRUE),0)
-  total = ifelse(!is.na(mean(m,na.rm = TRUE)),mean(m,na.rm = TRUE),1)
+  pos = ifelse(any(!is.na(m[on_main])),sum(m[on_main],na.rm = TRUE),0)
+  neg = ifelse(any(!is.na(m[on_anti])),sum(m[on_anti],na.rm = TRUE),0)
+  dark = ifelse(any(!is.na(m[off_elements])),sum(m[off_elements],na.rm = TRUE),0)
+  total = ifelse(!is.na(sum(m,na.rm = TRUE)),sum(m,na.rm = TRUE),1)
   return(c("pos" = pos / total, 
            "neg" = neg / total, 
            "dark" = dark / total, 
