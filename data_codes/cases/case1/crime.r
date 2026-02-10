@@ -15,8 +15,8 @@ pat
 
 apply(pat,2,infosp_entropy)
 
-detect_nature_global(pat,1,2)
-detect_nature_global(pat,1,3)
+detect_nature_global(pat,1,2,normalize = F)
+detect_nature_global(pat,1,3,normalize = F)
 gen_pat_matrix(pat,1,2)
 
 infosp_ce(pat,1,2,normalize = T)
