@@ -1,7 +1,7 @@
 ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |> 
   terra::rast()
 sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000_full.json")
-terra::plot(ntl[[25]])
+terra::plot(ntl[[19]])
 terra::plot(sh,add = TRUE)
 
 source("./utils/symbolize.r")
