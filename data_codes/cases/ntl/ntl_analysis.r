@@ -2,9 +2,10 @@ ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |>
   terra::rast()
 ntl[is.na(ntl)] = 0
 terra::global(ntl,"range")
+
 sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
-terra::plot(ntl[[25]])
-terra::plot(sh,add = TRUE)
+terra::plot(ntl[[1]],col = viridis::inferno(200),axes = FALSE)
+terra::plot(sh,add = TRUE,border = "white",lwd = 2)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
