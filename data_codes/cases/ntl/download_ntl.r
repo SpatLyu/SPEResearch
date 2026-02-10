@@ -1,6 +1,3 @@
-
-
-
 library(rgee)
 ee_Initialize(drive = TRUE, gcs = TRUE)
 
