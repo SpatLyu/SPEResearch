@@ -17,3 +17,7 @@ pat = infosp_symbolize(ntl,
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 complexity = apply(pat,2,infosp_entropy))
 
+ggplot2::ggplot(data = ntl_complexity) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = complexity)) +
+  ggplot2::theme_classic()
+
