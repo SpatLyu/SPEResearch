@@ -27,7 +27,7 @@ download.ntl = \(t){
   ee_as_rast(
     ntl_time,
     region = roi,
-    dsn = paste0('./data/ntl/ntl',t,'.tif'),
+    dsn = paste0("./cases/ntl/ntl",t,".tif"),
     scale = 500
   )
 }
