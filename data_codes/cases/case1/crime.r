@@ -2,13 +2,17 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
 
-columbus = sf::read_sf(system.file("case/columbus.gpkg",package="spEDM"))
+colu = system.file("case/columbus.gpkg",package="spEDM") |> 
+  sf::read_sf() |> 
+  dplyr::select(hoval,inc,crime)
 
-spEDM::fnn(columbus,"hoval",eps = stats::sd(columbus$hoval))
-spEDM::fnn(columbus,"inc",eps = stats::sd(columbus$inc))
-spEDM::fnn(columbus,"crime",eps = stats::sd(columbus$crime))
+plot(colu,col = viridis::plasma(5))
 
-pat = infosp_symbolize(columbus,
+spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
+spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
+spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
+
+pat = infosp_symbolize(colu,
                        c("hoval","inc","crime"),
                        E = 5)
 pat
@@ -37,6 +41,6 @@ infosp_cmi(pat,1,3,2)
 infosp_cmi(pat,1,3,2,normalize = T)
 infosp_cmi(pat,2,3,1)
 
-colu_df = sf::st_drop_geometry(columbus)[,c("hoval","inc","crime"),drop = FALSE]
+colu_df = sf::st_drop_geometry(colu)
 psych::corr.test(colu_df)
 ppcor::pcor(colu_df)
