@@ -31,10 +31,13 @@ pat = infosp_symbolize(colu, vars, E = 5)
 pat[1:5,]
 apply(pat,2,infosp_entropy)
 
+var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_combn = purrr::map_chr(var_indices_combn,
+                           \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
 gen_pat_matrix(pat,1,2)
 
-utils::combn(1:3,2,simplify = FALSE) |> 
+var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F))
 
 detect_nature_global(pat,1,2,normalize = F)
