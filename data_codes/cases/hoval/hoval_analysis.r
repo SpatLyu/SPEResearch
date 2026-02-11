@@ -69,6 +69,8 @@ fig_signal_g = signal_g |>
       strip.text = ggplot2::element_text(size = 15)
     )
 fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300)
+ggview::save_ggplot(fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300),
+                    "./cases/hoval/global_signal.png")
 
 infosp_ce(pat,1,2,normalize = T)
 infosp_ce(pat,1,3,normalize = T)
