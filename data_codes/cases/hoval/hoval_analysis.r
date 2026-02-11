@@ -52,7 +52,20 @@ signal_g |>
     type = factor(type,
                   levels = c("pro_p", "inh_p"),
                   labels = c("promote", "inhibit"))
-  )
+  ) |> 
+   ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
+    ggplot2::geom_col(width = 1, color = "white") +
+    ggplot2::coord_polar(theta = "y") +
+    ggplot2::xlim(0.5, 2.5) +
+    ggplot2::facet_wrap(~var) +
+    ggplot2::scale_fill_manual(
+      values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
+    ) +
+    ggplot2::theme_void() +
+    ggplot2::theme(
+      legend.position = "bottom",
+      strip.text = ggplot2::element_text(size = 14)
+    )
 
 infosp_ce(pat,1,2,normalize = T)
 infosp_ce(pat,1,3,normalize = T)
