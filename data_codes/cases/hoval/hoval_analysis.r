@@ -72,8 +72,12 @@ fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
 
-infosp_ce(pat,1,2,normalize = T)
-infosp_ce(pat,1,3,normalize = T)
+asso_g = tibble::tibble(var = var_combn,
+                        mi = purrr::map_dbl(var_indices_combn,
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+                        mi_normalized = purrr::map_dbl(var_indices_combn,
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T)))
+   
 
 infosp_mi(pat,1,2)
 infosp_mi(pat,1,2,normalize = T)
