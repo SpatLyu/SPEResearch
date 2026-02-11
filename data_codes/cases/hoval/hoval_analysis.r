@@ -29,7 +29,6 @@ spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
 
 pat = infosp_symbolize(colu, vars, E = 5)
 pat[1:5,]
-
 apply(pat,2,infosp_entropy)
 
 
