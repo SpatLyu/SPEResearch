@@ -37,12 +37,10 @@ var_combn = purrr::map_chr(var_indices_combn,
 
 gen_pat_matrix(pat,1,2)
 
-var_indices_combn |> 
-  purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F))
+signal_g = var_indices_combn |> 
+  purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
+  dplyr::mutate(var = var_combn)
 
-detect_nature_global(pat,1,2,normalize = F)
-detect_nature_global(pat,1,3,normalize = F)
-detect_nature_global(pat,2,3,normalize = F)
 
 
 infosp_ce(pat,1,2,normalize = T)
