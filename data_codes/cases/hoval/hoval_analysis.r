@@ -41,7 +41,18 @@ signal_g = var_indices_combn |>
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
   dplyr::mutate(var = var_combn)
 
-
+signal_g |> 
+  dplyr::select(var, pro_p, inh_p) |> 
+  tidyr::pivot_longer(
+    cols = c(pro_p, inh_p),
+    names_to = "type",
+    values_to = "value"
+  ) |> 
+  dplyr::mutate(
+    type = factor(type,
+                  levels = c("pro_p", "inh_p"),
+                  labels = c("promote", "inhibit"))
+  )
 
 infosp_ce(pat,1,2,normalize = T)
 infosp_ce(pat,1,3,normalize = T)
