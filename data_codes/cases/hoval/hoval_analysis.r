@@ -41,7 +41,7 @@ signal_g = var_indices_combn |>
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
   dplyr::mutate(var = var_combn)
 
-signal_g |> 
+fig_signal_g = signal_g |> 
   dplyr::select(var, pro_p, inh_p) |> 
   tidyr::pivot_longer(
     cols = c(pro_p, inh_p),
@@ -59,13 +59,16 @@ signal_g |>
     ggplot2::xlim(0.5, 2.5) +
     ggplot2::facet_wrap(~var) +
     ggplot2::scale_fill_manual(
+      name = "",
       values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
     ) +
     ggplot2::theme_void() +
     ggplot2::theme(
       legend.position = "bottom",
-      strip.text = ggplot2::element_text(size = 14)
+      legend.text = ggplot2::element_text(size = 15),
+      strip.text = ggplot2::element_text(size = 15)
     )
+fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300)
 
 infosp_ce(pat,1,2,normalize = T)
 infosp_ce(pat,1,3,normalize = T)
