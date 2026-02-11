@@ -9,7 +9,7 @@ plot(colu)
 
 map_colu = tmap::tm_shape(colu) +
   tmap::tm_polygons(
-    fill = c("hoval", "inc", "crime"),
+    fill = c("hoval", "inc", "crime"), col = "grey40",
     fill.scale = tmap::tm_scale(values = "-matplotlib.rd_yl_bu",
                                 n = 5, style = "jenks"),
     fill.legend = tmap::tm_legend(title = "")
