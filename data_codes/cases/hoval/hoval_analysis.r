@@ -35,6 +35,10 @@ var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
+patterns = var_indices_combn |> 
+  purrr::map(\(.l) gen_pat_matrix(pat,.l[1],.l[2])) |> 
+  purrr::set_names(var_combn)
+
 signal_g = var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
   dplyr::mutate(var = var_combn)
@@ -95,8 +99,6 @@ infosp_lcmi(pat,1,2,3)
 infosp_cmi(pat,1,3,2)
 infosp_cmi(pat,1,3,2,normalize = T)
 infosp_cmi(pat,2,3,1)
-
-gen_pat_matrix(pat,1,2)
 
 asso_l = var_indices_combn |> 
   purrr::map_dfc(\(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
