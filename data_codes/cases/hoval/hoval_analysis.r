@@ -76,10 +76,9 @@ asso_g = tibble::tibble(var = var_combn,
                         mi_normalized = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T)))
 
-asso_l = var_indices_combn |> 
-  purrr::map_dfc(\(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
-  purrr::set_names(var_combn) |> 
-  sf::st_set_geometry(sf::st_geometry(colu))
+colu_df = sf::st_drop_geometry(colu)
+psych::corr.test(colu_df)
+ppcor::pcor(colu_df)
    
 
 infosp_mi(pat,1,2)
@@ -99,6 +98,7 @@ infosp_cmi(pat,2,3,1)
 
 gen_pat_matrix(pat,1,2)
 
-colu_df = sf::st_drop_geometry(colu)
-psych::corr.test(colu_df)
-ppcor::pcor(colu_df)
+asso_l = var_indices_combn |> 
+  purrr::map_dfc(\(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
+  purrr::set_names(var_combn) |> 
+  sf::st_set_geometry(sf::st_geometry(colu))
