@@ -35,8 +35,6 @@ var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
-gen_pat_matrix(pat,1,2)
-
 signal_g = var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
   dplyr::mutate(var = var_combn)
@@ -77,6 +75,11 @@ asso_g = tibble::tibble(var = var_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
                         mi_normalized = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T)))
+
+asso_l = var_indices_combn |> 
+  purrr::map_dfc(\(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
+  purrr::set_names(var_combn) |> 
+  sf::st_set_geometry(sf::st_geometry(colu))
    
 
 infosp_mi(pat,1,2)
@@ -93,6 +96,8 @@ infosp_lcmi(pat,1,2,3)
 infosp_cmi(pat,1,3,2)
 infosp_cmi(pat,1,3,2,normalize = T)
 infosp_cmi(pat,2,3,1)
+
+gen_pat_matrix(pat,1,2)
 
 colu_df = sf::st_drop_geometry(colu)
 psych::corr.test(colu_df)
