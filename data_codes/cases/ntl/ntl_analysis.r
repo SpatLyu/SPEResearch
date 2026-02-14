@@ -85,7 +85,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
   ggplot2::geom_point(size = 2) +
   ggplot2::geom_line(lwd = 1) +
-  ggplot2::scale_x_continuous(name = "",
+  ggplot2::scale_x_continuous(name = "Year",
                               breaks = seq(2000,2025,by = 5),
                               limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
