@@ -96,10 +96,13 @@ cor_g = colu |>
 
 fig_cor = ggplot2::ggplot(data = cor_g,
                           ggplot2::aes(x = var1, y = var2)) +
-    ggplot2::geom_tile(color = "black", fill = "transparent") +
+    ggplot2::geom_tile(color = "black", ggplot2::aes(fill = cor),
+                       show.legend = FALSE) +
+    ggplot2::geom_text(ggplot2::aes(label = round(cor,4)),
+                       size = 5.5, color = "black", family = "serif") +
     ggplot2::scale_x_discrete(name = "",expand = c(0, 0)) +
     ggplot2::scale_y_discrete(name = "",expand = c(0, 0)) +
-    #ggplot2::scale_fill_gradient(name = "correlation",low = "#7ecdd2", high = "#f37252") +
+    ggplot2::scale_fill_gradient(name = "correlation",low = "#7ecdd2", high = "#f37252") +
     ggplot2::coord_equal() +
     ggplot2::theme_void() +
     ggplot2::theme(
