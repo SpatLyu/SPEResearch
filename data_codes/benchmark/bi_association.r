@@ -150,7 +150,8 @@ ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ) +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
-    limits = c(0, 0.3)
+    limits = c(0, 0.3),
+    expand = c(0,0)
   ) +
   ggplot2::theme_bw(base_size = 12.5) +
   ggplot2::theme(
