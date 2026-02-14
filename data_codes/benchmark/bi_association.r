@@ -137,7 +137,7 @@ asso_g |>
                     levels = c("asso", "cor", "ssh_q"),
                     labels = c("Pattern Association", "Correlation", "Power of Determinant"))
   ) |> 
-ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
+  ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.7) +
   ggplot2::scale_fill_manual(
     name = "",
@@ -151,6 +151,7 @@ ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
     limits = c(0, 0.3),
+    breaks = seq(0, 0.3,by = 0.1),
     expand = c(0,0)
   ) +
   ggplot2::theme_bw(base_size = 12.5) +
