@@ -17,7 +17,7 @@ map_colu = tmap::tm_shape(colu) +
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
-    panel.label.size = 2.85,
+    panel.label.size = 2.95,
     legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
@@ -35,13 +35,40 @@ var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
-gen_pat_matrix(pat,1,2)
+patterns = var_indices_combn |> 
+  purrr::map(\(.l) gen_pat_matrix(pat,.l[1],.l[2])) |> 
+  purrr::set_names(var_combn)
 
 signal_g = var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
-  dplyr::mutate(var = var_combn)
+  dplyr::mutate(var = var_combn,
+                signal = dplyr::if_else(
+                  pro_p >= inh_p, 1, -1
+                ))
 
-fig_signal_g = signal_g |> 
+cor_g = colu |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("r") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor,.keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var,cor)
+#ppcor::pcor(colu_df)
+
+asso_g = tibble::tibble(var = var_combn,
+                        mi = purrr::map_dbl(var_indices_combn,
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+                        asso = purrr::map_dbl(var_indices_combn,
+                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+        dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(signal_g, by = "var") |>
+        dplyr::mutate(asso = asso * signal)
+
+fig_signal_g = asso_g |> 
   dplyr::select(var, pro_p, inh_p) |> 
   tidyr::pivot_longer(
     cols = c(pro_p, inh_p),
@@ -51,13 +78,14 @@ fig_signal_g = signal_g |>
   dplyr::mutate(
     type = factor(type,
                   levels = c("pro_p", "inh_p"),
-                  labels = c("promote", "inhibit"))
+                  labels = c("promote", "inhibit")),
+    var = forcats::fct_relevel(var, var_combn)
   ) |> 
    ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
     ggplot2::geom_col(width = 1, color = "white") +
     ggplot2::coord_polar(theta = "y") +
     ggplot2::xlim(0.5, 2.5) +
-    ggplot2::facet_wrap(~var) +
+    ggplot2::facet_wrap(~var, ncol = 1) +
     ggplot2::scale_fill_manual(
       name = "",
       values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
@@ -68,32 +96,24 @@ fig_signal_g = signal_g |>
       legend.text = ggplot2::element_text(size = 15),
       strip.text = ggplot2::element_text(size = 15)
     )
-fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300)
-ggview::save_ggplot(fig_signal_g + ggview::canvas(7.5,3.5,dpi = 300),
+fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
+ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
 
-asso_g = tibble::tibble(var = var_combn,
-                        mi = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
-                        mi_normalized = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T)))
-   
-
-infosp_mi(pat,1,2)
-infosp_mi(pat,1,2,normalize = T)
-infosp_lmi(pat,1,2)
-
-infosp_mi(pat,1,3)
-infosp_mi(pat,1,3,normalize = T)
-infosp_lmi(pat,1,3)
-
-infosp_cmi(pat,1,2,3)
-infosp_cmi(pat,1,2,3,normalize = T)
-infosp_lcmi(pat,1,2,3)
-infosp_cmi(pat,1,3,2)
-infosp_cmi(pat,1,3,2,normalize = T)
-infosp_cmi(pat,2,3,1)
-
-colu_df = sf::st_drop_geometry(colu)
-psych::corr.test(colu_df)
-ppcor::pcor(colu_df)
+asso_g |> 
+  tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
+  dplyr::select(var1, var2, mi, asso, cor) |> 
+  gt::gt() |>
+  gt::fmt_number(
+    columns = c("mi", "asso", "cor"),
+    decimals = 4,
+    use_seps = FALSE
+  ) |>
+  gt::cols_label(
+    var1 = "variable1",
+    var2 = "variable2",
+    mi   = "mutual information",
+    asso = "pattern association",
+    cor  = "correlation"
+  ) |>  
+  gt::as_latex()
