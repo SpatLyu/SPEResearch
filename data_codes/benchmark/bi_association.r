@@ -53,7 +53,6 @@ ggplot2::ggplot(ggplot2::aes(x = lon, y = lat, fill = val)) +
     legend.key.width = ggplot2::unit(1.1, "cm"),
     legend.key.height = ggplot2::unit(0.5, "cm"),
   )
-
 fig_sim + ggview::canvas(4.35,2.75,dpi = 300)
 
 grid_df = sf::st_drop_geometry(sim)
@@ -67,6 +66,7 @@ spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/naturedetector.r")
 
 pat = infosp_symbolize(sim,
                        c("x1","x2","x3"),
