@@ -66,6 +66,7 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
                                 syme = apply(sym_p,2,infosp_entropy),
                                 disce = apply(disc_p,2,infosp_entropy))
+readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
 
 ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spe")) +
