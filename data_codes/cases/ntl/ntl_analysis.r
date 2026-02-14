@@ -93,9 +93,12 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                               limits = c(0.5,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
-      values = c("spatial pattern entropy (ours)" = "#450a67",
-                 "symbolic entropy" = "#f37252", 
-                 "discrete entropy" = "#f9b31b") 
+      values = c("spatial pattern entropy (ours)" = "#392a56",
+                 "symbolic entropy" = "#56392a", 
+                 "discrete entropy" = "#2a5639") 
+      # values = c("spatial pattern entropy (ours)" = "#450a67",
+      #            "symbolic entropy" = "#f37252", 
+      #            "discrete entropy" = "#f9b31b") 
     ) +
   ggplot2::theme_bw() +
   ggplot2::theme(
