@@ -55,6 +55,9 @@ ggplot2::ggplot(ggplot2::aes(x = lon, y = lat, fill = val)) +
   )
 fig_sim + ggview::canvas(4.35,2.75,dpi = 300)
 
+ggview::save_ggplot(fig_sim + ggview::canvas(4.35,2.75,dpi = 300),
+                    "./benchmark/sim_bi.png")
+
 grid_df = sf::st_drop_geometry(sim)
 psych::corr.test(grid_df)
 
@@ -77,9 +80,6 @@ pat = infosp_symbolize(sim,
                        c("x1","x2","x3"),
                        E = 5)
 pat[1:5,]
-infosp_mi(pat,1,2,normalize = T)
-infosp_mi(pat,1,3,normalize = T)
-infosp_mi(pat,2,3,normalize = T)
 
 signal_g = var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
