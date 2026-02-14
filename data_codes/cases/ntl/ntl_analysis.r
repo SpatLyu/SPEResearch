@@ -95,7 +95,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",
                  "symbolic entropy" = "#f37252", 
-                 "discrete entropy" = "#f9b31b") #f9b31b  #a79b7a
+                 "discrete entropy" = "#f9b31b") 
     ) +
   ggplot2::theme_bw() +
   ggplot2::theme(
