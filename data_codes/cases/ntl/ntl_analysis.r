@@ -83,8 +83,8 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                                "discrete entropy"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
-  ggplot2::geom_point(size = 2) +
-  ggplot2::geom_line(lwd = 1) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::geom_line(lwd = 1.5) +
   ggplot2::scale_x_continuous(name = "Year",
                               breaks = seq(2000,2025,by = 5),
                               limits = c(2000,2025)) +
@@ -101,14 +101,14 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   ggplot2::theme(
     legend.position = c(0.55,0.55),
     legend.direction = "vertical", #"horizontal"   
-    legend.text = ggplot2::element_text(size = 15),    
+    legend.text = ggplot2::element_text(size = 17.5),    
     legend.background = ggplot2::element_blank(),
-    axis.text.x = ggplot2::element_text(size = 15),
-    axis.text.y = ggplot2::element_text(size = 15),
-    axis.title.x = ggplot2::element_text(size = 15),
-    axis.title.y = ggplot2::element_text(size = 15),
+    axis.text.x = ggplot2::element_text(size = 17.5),
+    axis.text.y = ggplot2::element_text(size = 17.5),
+    axis.title.x = ggplot2::element_text(size = 17.5),
+    axis.title.y = ggplot2::element_text(size = 17.5),
     panel.grid.minor = ggplot2::element_blank()
   )
-fig_ntl_comp + ggview::canvas(4.25,3.5)
-ggview::save_ggplot(fig_ntl_comp + ggview::canvas(4.25,3.5,dpi = 300),
+fig_ntl_comp + ggview::canvas(5.75,5.5)
+ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.75,5.5,dpi = 300),
                     "./cases/ntl/mtl_complexity.png")
