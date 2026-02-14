@@ -125,7 +125,7 @@ asso_g = tibble::tibble(var = var_combn,
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
 
-asso_g |>
+fig_asso = asso_g |>
   dplyr::select(var, asso, cor, ssh_q) |>
   tidyr::pivot_longer(
     cols = c(asso, cor, ssh_q),
@@ -158,6 +158,9 @@ asso_g |>
   ggplot2::theme(
     legend.position = "bottom",
     legend.text = ggplot2::element_text(size = 15),
-    axis.text.x = ggplot2::element_text(hjust = 1, size = 15),
+    axis.text.x = ggplot2::element_text(size = 15),
     panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
   )
+fig_asso + ggview::canvas(4.25,2.75)
+ggview::save_ggplot(fig_asso + ggview::canvas(4.25,2.75,dpi = 300),
+                    "./benchmark/bi_asso.png")
