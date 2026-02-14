@@ -38,10 +38,76 @@ pat = infosp_symbolize(ntl,
                        names(ntl),
                        E = 10)
 
+sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (all(is.na(x))) return(NA)
+                        m = median(x, na.rm = TRUE)
+                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
+                      }, fillvalue = 0) |>
+  terra::values(dataframe = TRUE)
+
+sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (all(is.na(x))) return(NA)
+                        m = median(x, na.rm = TRUE)
+                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
+                      }, fillvalue = 0) |>
+  terra::values(dataframe = TRUE)
+
+disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
+                    \(.i) sdsfun::discretize_vector(
+                            terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
+                            n = 10, method = "natural"
+                          )) |> 
+  do.call(cbind,args = _)
+
 ntl_complexity = tibble::tibble(year = 2000:2024,
-                                complexity = apply(pat,2,infosp_entropy))
+                                spe = apply(pat,2,infosp_entropy),
+                                spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
+                                syme = apply(sym_p,2,infosp_entropy),
+                                disce = apply(disc_p,2,infosp_entropy))
+readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
 
-ggplot2::ggplot(data = ntl_complexity) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = complexity)) +
-  ggplot2::theme_classic()
-
+fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
+  dplyr::select(-spe_normalize) |> 
+  tidyr::pivot_longer(
+    cols = c(spe, syme, disce),
+    names_to = "metric",
+    values_to = "value"
+  ) |> 
+  dplyr::mutate(
+    metric = factor(metric, 
+                    levels = c("spe", "syme", "disce"),  # ← 控制顺序
+                    labels = c("spatial pattern entropy (ours)",
+                               "symbolic entropy",
+                               "discrete entropy"))
+  ) |> 
+  ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::geom_line(lwd = 1) +
+  ggplot2::scale_x_continuous(name = "",
+                              breaks = seq(2000,2025,by = 5),
+                              limits = c(2000,2025)) +
+  ggplot2::scale_y_continuous(name = "Complexity",
+                              breaks = 1:7,
+                              limits = c(0.5,7.5)) +
+  ggplot2::scale_color_manual(
+      name = "",
+      values = c("spatial pattern entropy (ours)" = "#450a67",
+                 "symbolic entropy" = "#f37252", 
+                 "discrete entropy" = "#f9b31b") #f9b31b  #a79b7a
+    ) +
+  ggplot2::theme_bw() +
+  ggplot2::theme(
+    legend.position = c(0.55,0.55),
+    legend.direction = "vertical", #"horizontal"   
+    legend.text = ggplot2::element_text(size = 15),    
+    legend.background = ggplot2::element_blank(),
+    axis.text.x = ggplot2::element_text(size = 15),
+    axis.text.y = ggplot2::element_text(size = 15),
+    axis.title.y = ggplot2::element_text(size = 15),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+fig_ntl_comp + ggview::canvas(4.25,3.5)
+ggview::save_ggplot(fig_ntl_comp + ggview::canvas(4.25,3.5,dpi = 300),
+                    "./cases/ntl/mtl_complexity.png")
