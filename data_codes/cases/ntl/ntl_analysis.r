@@ -68,7 +68,7 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 disce = apply(disc_p,2,infosp_entropy))
 readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
 
-readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
+fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
   dplyr::select(-spe_normalize) |> 
   tidyr::pivot_longer(
     cols = c(spe, syme, disce),
@@ -107,5 +107,5 @@ readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     axis.text.y = ggplot2::element_text(size = 15),
     axis.title.y = ggplot2::element_text(size = 15),
     panel.grid.minor = ggplot2::element_blank()
-  ) +
-  ggview::canvas(4.25,3.5)
+  )
+fig_ntl_comp + ggview::canvas(4.25,3.5)
