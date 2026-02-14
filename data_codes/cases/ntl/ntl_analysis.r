@@ -38,6 +38,16 @@ pat = infosp_symbolize(ntl,
                        names(ntl),
                        E = 10)
 
+sym_p = purrr::map(seq_len(terra::nlyr(ntl)),
+           \(.i) spEDM:::RcppGenGridSymbolization(
+                                 matrix(terra::values(ntl[[.i]],mat = TRUE),
+                                        nrow = terra::nrow(ntl[[.i]]), byrow = TRUE),
+                                 lib = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
+                                 pred = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
+                                 k = 8)) |> 
+  
+
+
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat,2,infosp_entropy))
 
