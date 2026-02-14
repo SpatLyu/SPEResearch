@@ -157,8 +157,8 @@ fig_asso = asso_g |>
   ggplot2::theme_bw(base_size = 12.5) +
   ggplot2::theme(
     legend.position = "bottom",
-    legend.text = ggplot2::element_text(size = 15),
-    axis.text.x = ggplot2::element_text(size = 15),
+    legend.text = ggplot2::element_text(size = 12),
+    axis.text.x = ggplot2::element_text(size = 12),
     panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
   )
 fig_asso + ggview::canvas(4.25,2.75)
