@@ -109,3 +109,5 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     panel.grid.minor = ggplot2::element_blank()
   )
 fig_ntl_comp + ggview::canvas(4.25,3.5)
+ggview::save_ggplot(fig_ntl_comp + ggview::canvas(4.25,3.5,dpi = 300),
+                    "./cases/ntl/mtl_complexity.png")
