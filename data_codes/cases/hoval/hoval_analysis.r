@@ -78,11 +78,43 @@ asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
                         mi_normalized = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T)))
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+        tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
+        dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 
 colu_df = sf::st_drop_geometry(colu)
 psych::corr.test(colu_df)
 ppcor::pcor(colu_df)
+
+ggplot2::ggplot(data = .tbf,
+                ggplot2::aes(x = effect, y = cause)) +
+    ggplot2::geom_tile(color = "black", ggplot2::aes(fill = cs)) +
+    ggplot2::geom_abline(slope = 1, intercept = 0,
+                         color = "black", linewidth = 0.25) +
+    ggplot2::geom_text(ggplot2::aes(label = sig_marker), parse = TRUE,
+                       color = "black", family = "serif") +
+    ggplot2::labs(x = "Effect", y = "Cause", fill = legend_title) +
+    ggplot2::scale_x_discrete(expand = c(0, 0)) +
+    ggplot2::scale_y_discrete(expand = c(0, 0)) +
+    ggplot2::scale_fill_gradient(low = "#9bbbb8", high = "#256c68") +
+    ggplot2::coord_equal() +
+    ggplot2::theme_void() +
+    ggplot2::theme(
+      axis.text.x = ggplot2::element_text(angle = 0, family = "serif"),
+      axis.text.y = ggplot2::element_text(color = "black", family = "serif"),
+      axis.title.y = ggplot2::element_text(angle = 90, family = "serif"),
+      axis.title.x = ggplot2::element_text(color = "black", family = "serif",
+                                           margin = ggplot2::margin(t = 5.5, unit = "pt")),
+      legend.text = ggplot2::element_text(family = "serif"),
+      legend.title = ggplot2::element_text(family = "serif"),
+      legend.background = ggplot2::element_rect(fill = NA, color = NA),
+      legend.direction = "horizontal",
+      legend.position = "bottom",
+      legend.margin = ggplot2::margin(t = 1, r = 0, b = 0, l = 0, unit = "pt"),
+      legend.key.width = ggplot2::unit(20, "pt"),
+      panel.grid = ggplot2::element_blank(),
+      panel.border = ggplot2::element_rect(color = "black", fill = NA)
+    )
    
 
 infosp_mi(pat,1,2)
