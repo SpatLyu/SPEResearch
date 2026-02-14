@@ -7,6 +7,29 @@ sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
 terra::plot(ntl[[1]],col = viridis::inferno(200),axes = FALSE)
 terra::plot(sh,add = TRUE,border = "white",lwd = 2)
 
+map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
+  tmap::tm_raster(          
+    col.scale = tmap::tm_scale_continuous(values = viridis::inferno(500),
+                                          trans = "log1p"),
+    col.legend = tmap::tm_legend(show = FALSE),
+    col.free = FALSE       
+  ) +
+  tmap::tm_facets(     
+    ncol = 2
+  ) +
+  tmap::tm_shape(sh) + 
+  tmap::tm_borders(lwd = 1.5,col = "white") +
+  tmap::tm_layout(
+    frame = FALSE,
+    panel.labels = c("2005", "2010", "2015", "2020"),
+    panel.label.size = 1.2,
+    panel.label.fontface = "bold",
+    panel.label.bg.color = "white",
+    panel.label.bg.alpha = 0.8
+  )
+tmap::tmap_save(map_ntl,"./cases/ntl/ntl_map.png",
+                width = 5.5, height = 5.5,dpi = 300)
+
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
