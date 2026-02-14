@@ -68,14 +68,23 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 disce = apply(disc_p,2,infosp_entropy))
 readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
 
-ntl_complexity = readr::read_rds("./cases/ntl/ntl_complexity.rds")
-ggplot2::ggplot(data = ntl_complexity) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spatial pattern entropy (ours)")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = spe, color = "spatial pattern entropy (ours)")) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
+readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
+  dplyr::select(-spe_normalize) |> 
+  tidyr::pivot_longer(
+    cols = c(spe, syme, disce),
+    names_to = "metric",
+    values_to = "value"
+  ) |> 
+  dplyr::mutate(
+    metric = factor(metric, 
+                    levels = c("spe", "syme", "disce"),  # ← 控制顺序
+                    labels = c("spatial pattern entropy (ours)",
+                               "symbolic entropy",
+                               "discrete entropy"))
+  ) |> 
+  ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
+  ggplot2::geom_point(size = 2) +
+  ggplot2::geom_line(lwd = 1) +
   ggplot2::scale_x_continuous(name = "",
                               breaks = seq(2000,2025,by = 5),
                               limits = c(2000,2025)) +
@@ -90,11 +99,11 @@ ggplot2::ggplot(data = ntl_complexity) +
     ) +
   ggplot2::theme_bw() +
   ggplot2::theme(
-    legend.position = "bottom",
+    legend.position = c(0.55,0.55),
     legend.direction = "vertical", #"horizontal"   
-    legend.text = ggplot2::element_text(size = 12),    
-    # legend.key.size = ggplot2::unit(0.8, "cm"),    
-    # legend.spacing.x = ggplot2::unit(0.5, "cm"),       
-    #legend.margin = ggplot2::margin(0, 0, 0, 0),       
+    legend.text = ggplot2::element_text(size = 15),    
+    legend.background = ggplot2::element_blank(),
+    axis.text.x = ggplot2::element_text(size = 15),
+    axis.text.y = ggplot2::element_text(size = 15)  
   ) +
   ggview::canvas(4.25,3.5)
