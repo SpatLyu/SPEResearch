@@ -3,6 +3,18 @@
   pdftools::pdf_convert(pdf = pdfname, filenames = pngname, dpi = dpi)
 }
 
+.pdf2png("./data_codes/schematics/schematic.pdf",
+         './manuscript/origin/figure/figure1.png')
+
+.pdf2png('./data_codes/benchmark/benchmark.pdf',
+         './manuscript/origin/figure/figure2.png')
+
+.pdf2png('./data_codes/cases/case_ntl.pdf',
+         './manuscript/origin/figure/figure3.png')
+
+.pdf2png('./data_codes/cases/case_hoval.pdf',
+         './manuscript/origin/figure/figure4.png')
+
 
 
 # references: doi -> bibtex
