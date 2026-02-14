@@ -70,6 +70,8 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
 ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spe")) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = spe, color = "spe")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = spe_normalize, color = "spen")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = spe_normalize, color = "spen")) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = syme, color = "syme")) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "syme")) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "disce")) +
