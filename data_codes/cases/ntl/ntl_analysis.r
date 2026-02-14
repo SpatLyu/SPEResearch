@@ -105,6 +105,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     legend.background = ggplot2::element_blank(),
     axis.text.x = ggplot2::element_text(size = 15),
     axis.text.y = ggplot2::element_text(size = 15),
+    axis.title.x = ggplot2::element_text(size = 15),
     axis.title.y = ggplot2::element_text(size = 15),
     panel.grid.minor = ggplot2::element_blank()
   )
