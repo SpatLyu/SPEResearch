@@ -85,7 +85,6 @@ cor_g = colu |>
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
-  dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 #ppcor::pcor(colu_df)
 
 asso_g = tibble::tibble(var = var_combn,
