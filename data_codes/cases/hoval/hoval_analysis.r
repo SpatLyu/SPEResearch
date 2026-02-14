@@ -68,7 +68,7 @@ fig_signal_g = signal_g |>
     ggplot2::theme(
       legend.position = "bottom",
       legend.text = ggplot2::element_text(size = 15),
-      strip.text = ggplot2::element_text(size = 15)
+      strip.text = ggplot2::element_text(size = 15, face = "bold")
     )
 fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
