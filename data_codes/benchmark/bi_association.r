@@ -13,10 +13,6 @@ x1 = gstat::gstat(formula = z ~ 1, dummy = TRUE, beta = 0,
 x2 = sin(x1*pi)
 x3 = cos(x1*pi)
 
-cor.test(x1,x2)
-cor.test(x1,x3)
-cor.test(x2,x3)
-
 sim = tibble::tibble(x1 = x1, 
                      x2 = x2,
                      x3 = x3) |> 
@@ -125,6 +121,7 @@ asso_g = tibble::tibble(var = var_combn,
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(ssh_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
 
