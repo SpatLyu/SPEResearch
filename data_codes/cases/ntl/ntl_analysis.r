@@ -46,6 +46,21 @@ sym_p = terra::focal(ntl, w = matrix(1, 7, 7),
                       }, fillvalue = 0) |>
   terra::values(dataframe = TRUE)
 
+sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (all(is.na(x))) return(NA)
+                        m = median(x, na.rm = TRUE)
+                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
+                      }, fillvalue = 0) |>
+  terra::values(dataframe = TRUE)
+
+disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
+                    \(.i) sdsfun::discretize_vector(
+                            terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
+                            n = 10, method = "natural"
+                          )) |> 
+  do.call(cbind,args = _)
+
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat,2,infosp_entropy),
                                 sye = apply(sym_p,2,infosp_entropy))
