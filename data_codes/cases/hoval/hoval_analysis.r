@@ -74,14 +74,6 @@ fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
 
-asso_g = tibble::tibble(var = var_combn,
-                        mi = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
-                        mi_normalized = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
-        tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
-        dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
-
 cor_g = colu |> 
   sf::st_drop_geometry() |> 
   psych::corr.test() |> 
@@ -91,8 +83,18 @@ cor_g = colu |>
   tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor") |> 
   dplyr::filter(var1 != var2) |> 
   dplyr::distinct(cor,.keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var,cor)
   dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 #ppcor::pcor(colu_df)
+
+asso_g = tibble::tibble(var = var_combn,
+                        mi = purrr::map_dbl(var_indices_combn,
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+                        asso = purrr::map_dbl(var_indices_combn,
+                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+        tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
+        dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 
 fig_cor = ggplot2::ggplot(data = cor_g,
                           ggplot2::aes(x = var1, y = var2)) +
