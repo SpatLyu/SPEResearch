@@ -95,7 +95,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",
                  "discrete entropy" = "#df5937",
-                 "symbolic entropy" = "#FFD700") #FFD700 #a79b7a
+                 "symbolic entropy" = "#a79b7a")
       # values = c("spatial pattern entropy (ours)" = "#450a67",
       #            "discrete entropy" = "#f37252", 
       #            "symbolic entropy" = "#f9b31b") 
