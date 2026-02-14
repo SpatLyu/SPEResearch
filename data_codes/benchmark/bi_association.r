@@ -58,8 +58,6 @@ fig_sim + ggview::canvas(4.35,2.75,dpi = 300)
 ggview::save_ggplot(fig_sim + ggview::canvas(4.35,2.75,dpi = 300),
                     "./benchmark/sim_bi.png")
 
-gdverse::opgd(x1~.,data = sim,cores = 8)
-
 spEDM::fnn(sim,"x1",eps = stats::sd(sim$x1))
 spEDM::fnn(sim,"x2",eps = stats::sd(sim$x2))
 spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
@@ -109,6 +107,8 @@ cor_sig = sim |>
   dplyr::select(var,cor_sig)
 cor_g = dplyr::left_join(cor_g,cor_sig,by = "var")
 #ppcor::pcor(sf::st_drop_geometry(sim))
+
+ssh_g = gdverse::opgd(x1~.,data = sim,cores = 8)
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
