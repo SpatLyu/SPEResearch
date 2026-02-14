@@ -156,7 +156,9 @@ fig_asso = asso_g |>
   ) +
   ggplot2::theme_bw(base_size = 12.5) +
   ggplot2::theme(
-    legend.position = "bottom",
+    legend.position = "inside",
+    legend.justification = c("right", "top"),
+    legend.background = ggplot2::element_blank(),
     legend.text = ggplot2::element_text(size = 12),
     axis.text.x = ggplot2::element_text(size = 12),
     panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
