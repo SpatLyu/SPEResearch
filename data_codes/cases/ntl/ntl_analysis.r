@@ -76,7 +76,9 @@ ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
-  ggplot2::scale_x_continuous(name = "") +
+  ggplot2::scale_x_continuous(name = "",
+                              breaks = seq(2000,2025,by = 5),
+                              limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
                               breaks = 1:7,
                               limits = c(0.5,7.5)) +
