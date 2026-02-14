@@ -68,8 +68,9 @@ asso_g = tibble::tibble(var = var_combn,
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
+readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
 
-fig_signal_g = asso_g |> 
+fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   dplyr::select(var, pro_p, inh_p) |> 
   tidyr::pivot_longer(
     cols = c(pro_p, inh_p),
