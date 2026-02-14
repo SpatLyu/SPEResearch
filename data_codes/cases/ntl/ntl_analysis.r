@@ -38,13 +38,20 @@ pat = infosp_symbolize(ntl,
                        names(ntl),
                        E = 10)
 
+terra::focal(ntl[[1]], w = matrix(1, 7, 7), 
+             fun = \(x) {
+  if (all(is.na(x))) return(NA)
+  m = median(x, na.rm = TRUE)
+  sum(x[!is.na(x)] > m, na.rm = TRUE)
+}, fillvalue = 0) -> a
+
 sym_p = purrr::map(seq_len(terra::nlyr(ntl)),
            \(.i) spEDM:::RcppGenGridSymbolization(
                                  matrix(terra::values(ntl[[.i]],mat = TRUE),
                                         nrow = terra::nrow(ntl[[.i]]), byrow = TRUE),
                                  lib = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
                                  pred = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
-                                 k = 8)) |> 
+                                 k = 100)) |> 
   do.call(cbind,args = _)
 
 
