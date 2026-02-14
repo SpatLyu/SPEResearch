@@ -113,6 +113,12 @@ ssh_g = gdverse::opgd(x1~.,data = sim,cores = 8) |>
   dplyr::rename(var = variable,ssh_q = `Q-statistic`,ssh_sig = `P-value`) |> 
   dplyr::mutate(var = paste0("x1", " - ", var))
 
+ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable,ssh_q = `Q-statistic`,ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = "x2 - x3") |> 
+  dplyr::bind_rows(ssh_g)
+
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
