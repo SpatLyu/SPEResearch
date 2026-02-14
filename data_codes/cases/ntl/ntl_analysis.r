@@ -104,6 +104,7 @@ readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     legend.text = ggplot2::element_text(size = 15),    
     legend.background = ggplot2::element_blank(),
     axis.text.x = ggplot2::element_text(size = 15),
-    axis.text.y = ggplot2::element_text(size = 15)  
+    axis.text.y = ggplot2::element_text(size = 15),
+    axis.title.y = ggplot2::element_text(size = 15)
   ) +
   ggview::canvas(4.25,3.5)
