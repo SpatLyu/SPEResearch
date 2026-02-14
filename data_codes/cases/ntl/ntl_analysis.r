@@ -76,6 +76,17 @@ ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "syme")) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "disce")) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "disce")) +
+  ggplot2::scale_color_manual(
+      name = "",
+      values = c("spe" = "#450a67",
+                 "syme" = "#f37252", 
+                 "disce" = "#f9b31b") #f9b31b  #a79b7a
+    ) +
   ggplot2::theme_bw() +
-  ggview::canvas(4.75,3.5)
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.text = ggplot2::element_text(size = 15)
+  ) +
+  ggview::canvas(4.25,3.5)
 
+"symbolic entropy" "pattern entropy"
