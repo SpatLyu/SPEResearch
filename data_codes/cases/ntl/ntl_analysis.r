@@ -63,6 +63,7 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat,2,infosp_entropy),
+                                spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
                                 syme = apply(sym_p,2,infosp_entropy),
                                 disce = apply(disc_p,2,infosp_entropy))
 
