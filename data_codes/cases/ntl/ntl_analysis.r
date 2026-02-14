@@ -100,9 +100,9 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
       #            "discrete entropy" = "#f37252", 
       #            "symbolic entropy" = "#f9b31b") 
     ) +
-  ggplot2::theme_bw() +
+  ggplot2::theme_bw(base_family = "serif") +
   ggplot2::theme(
-    legend.position = c(0.55,0.55),
+    legend.position = c(0.65,0.55),
     legend.direction = "vertical", #"horizontal"   
     legend.text = ggplot2::element_text(size = 17.5),    
     legend.background = ggplot2::element_blank(),
