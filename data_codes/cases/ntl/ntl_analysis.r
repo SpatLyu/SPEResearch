@@ -9,7 +9,8 @@ terra::plot(sh,add = TRUE,border = "white",lwd = 2)
 
 map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
   tmap::tm_raster(          
-    col.scale = tmap::tm_scale_continuous(values = viridis::inferno(500)),
+    col.scale = tmap::tm_scale_continuous(values = viridis::inferno(500),
+                                          trans = "log1p"),
     col.legend = tmap::tm_legend(show = FALSE),
     col.free = FALSE       
   ) +
