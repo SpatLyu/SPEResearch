@@ -80,3 +80,33 @@ pat[1:5,]
 infosp_mi(pat,1,2,normalize = T)
 infosp_mi(pat,1,3,normalize = T)
 infosp_mi(pat,2,3,normalize = T)
+
+signal_g = var_indices_combn |> 
+  purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
+  dplyr::mutate(var = var_combn,
+                signal = dplyr::if_else(
+                  pro_p >= inh_p, 1, -1
+                ))
+
+cor_g = sim |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("r") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor,.keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var,cor)
+#ppcor::pcor(sf::st_drop_geometry(sim))
+
+asso_g = tibble::tibble(var = var_combn,
+                        mi = purrr::map_dbl(var_indices_combn,
+                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+                        asso = purrr::map_dbl(var_indices_combn,
+                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+        dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(signal_g, by = "var") |>
+        dplyr::mutate(asso = asso * signal)
+
