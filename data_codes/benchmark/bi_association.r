@@ -58,9 +58,6 @@ fig_sim + ggview::canvas(4.35,2.75,dpi = 300)
 ggview::save_ggplot(fig_sim + ggview::canvas(4.35,2.75,dpi = 300),
                     "./benchmark/sim_bi.png")
 
-grid_df = sf::st_drop_geometry(sim)
-psych::corr.test(grid_df)
-
 gdverse::opgd(x1~.,data = sim,cores = 8)
 
 spEDM::fnn(sim,"x1",eps = stats::sd(sim$x1))
