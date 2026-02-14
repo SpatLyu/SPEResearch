@@ -96,6 +96,8 @@ asso_g = tibble::tibble(var = var_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+        dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(signal_g, by = "var")
         tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
         dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 
