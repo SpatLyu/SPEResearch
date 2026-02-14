@@ -23,6 +23,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     frame = FALSE,
     panel.labels = c("2005", "2010", "2015", "2020"),
     panel.label.size = 1.2,
+    panel.label.fontfamily = "serif",
     panel.label.fontface = "bold",
     panel.label.bg.color = "white",
     panel.label.bg.alpha = 0.8
@@ -77,37 +78,41 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   ) |> 
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("spe", "syme", "disce"),  # ← 控制顺序
+                    levels = c("spe", "disce", "syme"),
                     labels = c("spatial pattern entropy (ours)",
-                               "symbolic entropy",
-                               "discrete entropy"))
+                               "discrete entropy",
+                               "symbolic entropy"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
-  ggplot2::geom_point(size = 2) +
-  ggplot2::geom_line(lwd = 1) +
-  ggplot2::scale_x_continuous(name = "",
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::geom_line(lwd = 1.5) +
+  ggplot2::scale_x_continuous(name = "Year",
                               breaks = seq(2000,2025,by = 5),
                               limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
-                              breaks = 1:7,
+                              breaks = seq(0.5,7.5,by = 1),
                               limits = c(0.5,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",
-                 "symbolic entropy" = "#f37252", 
-                 "discrete entropy" = "#f9b31b") #f9b31b  #a79b7a
+                 "discrete entropy" = "#df5937",
+                 "symbolic entropy" = "#a79b7a")
+      # values = c("spatial pattern entropy (ours)" = "#450a67",
+      #            "discrete entropy" = "#f37252", 
+      #            "symbolic entropy" = "#f9b31b") 
     ) +
-  ggplot2::theme_bw() +
+  ggplot2::theme_bw(base_family = "serif") +
   ggplot2::theme(
-    legend.position = c(0.55,0.55),
+    legend.position = c(0.665,0.55),
     legend.direction = "vertical", #"horizontal"   
-    legend.text = ggplot2::element_text(size = 15),    
+    legend.text = ggplot2::element_text(size = 17.5),    
     legend.background = ggplot2::element_blank(),
-    axis.text.x = ggplot2::element_text(size = 15),
-    axis.text.y = ggplot2::element_text(size = 15),
-    axis.title.y = ggplot2::element_text(size = 15),
+    axis.text.x = ggplot2::element_text(size = 17.5),
+    axis.text.y = ggplot2::element_text(size = 17.5),
+    axis.title.x = ggplot2::element_text(size = 17.5),
+    axis.title.y = ggplot2::element_text(size = 17.5),
     panel.grid.minor = ggplot2::element_blank()
   )
-fig_ntl_comp + ggview::canvas(4.25,3.5)
-ggview::save_ggplot(fig_ntl_comp + ggview::canvas(4.25,3.5,dpi = 300),
-                    "./cases/ntl/mtl_complexity.png")
+fig_ntl_comp + ggview::canvas(5.75,5.5)
+ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.75,5.5,dpi = 300),
+                    "./cases/ntl/ntl_complexity.png")

@@ -17,6 +17,7 @@ map_colu = tmap::tm_shape(colu) +
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
+    panel.label.fontfamily = "serif",
     panel.label.size = 2.95,
     legend.text.size = 1.75
   )
@@ -67,8 +68,9 @@ asso_g = tibble::tibble(var = var_combn,
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
+readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
 
-fig_signal_g = asso_g |> 
+fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   dplyr::select(var, pro_p, inh_p) |> 
   tidyr::pivot_longer(
     cols = c(pro_p, inh_p),
@@ -90,7 +92,7 @@ fig_signal_g = asso_g |>
       name = "",
       values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
     ) +
-    ggplot2::theme_void() +
+    ggplot2::theme_void(base_family = "serif") +
     ggplot2::theme(
       legend.position = "bottom",
       legend.text = ggplot2::element_text(size = 15),

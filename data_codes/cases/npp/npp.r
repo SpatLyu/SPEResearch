@@ -11,6 +11,12 @@ pat = infosp_symbolize(npp,
 apply(pat,2,infosp_entropy)
 detect_nature_global(pat,1,3)
 
+asso_l = npp[[1:2]]
+asso_l[[1]] = infosp_lmi(pat,1,2)
+asso_l[[2]] = infosp_lmi(pat,1,3)
+names(asso_l) = paste0(c("pre","tem")," - ", "npp")
+terra::plot(asso_l)
+
 infosp_ce(pat,1,2)
 infosp_ce(pat,1,3)
 infosp_ce(pat,1,4)
