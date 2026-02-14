@@ -41,7 +41,10 @@ patterns = var_indices_combn |>
 
 signal_g = var_indices_combn |> 
   purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
-  dplyr::mutate(var = var_combn)
+  dplyr::mutate(var = var_combn,
+                signal = dplyr::if_else(
+                  pro_p >= inh_p, 1, -1
+                ))
 
 fig_signal_g = signal_g |> 
   dplyr::select(var, pro_p, inh_p) |> 
