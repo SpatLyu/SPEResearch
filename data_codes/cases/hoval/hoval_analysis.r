@@ -17,6 +17,7 @@ map_colu = tmap::tm_shape(colu) +
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
+    panel.label.fontfamily = "serif",
     panel.label.size = 2.95,
     legend.text.size = 1.75
   )
@@ -90,7 +91,7 @@ fig_signal_g = asso_g |>
       name = "",
       values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
     ) +
-    ggplot2::theme_void() +
+    ggplot2::theme_void(base_family = "serif") +
     ggplot2::theme(
       legend.position = "bottom",
       legend.text = ggplot2::element_text(size = 15),
