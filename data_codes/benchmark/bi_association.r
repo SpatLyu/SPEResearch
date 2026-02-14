@@ -99,6 +99,18 @@ cor_g = sim |>
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
+cor_sig = sim |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("p") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor_sig") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor_sig,.keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var,cor_sig)
+cor_g = dplyr::left_join(cor_g,cor_sig,by = "var")
 #ppcor::pcor(sf::st_drop_geometry(sim))
 
 asso_g = tibble::tibble(var = var_combn,
