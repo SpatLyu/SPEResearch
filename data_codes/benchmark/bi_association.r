@@ -134,16 +134,16 @@ fig_asso = asso_g |>
   ) |>
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("asso", "cor", "ssh_q"),
-                    labels = c("Pattern Association", "Correlation", "Power of Determinant"))
+                    levels = c("asso", "ssh_q", "cor"),
+                    labels = c("Pattern Association", "Power of Determinant", "Correlation"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.7) +
   ggplot2::scale_fill_manual(
     name = "",
     values = c("Pattern Association" = "#450a67", 
-               "Correlation" = "#f37252", 
-               "Power of Determinant" = "#7ecdd2")
+               "Power of Determinant" = "#f37252", 
+               "Correlation" = "#7ecdd2")
   ) +
   ggplot2::scale_x_discrete(
     name = ""
