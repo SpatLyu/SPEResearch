@@ -17,8 +17,9 @@ map_colu = tmap::tm_shape(colu) +
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
-    panel.label.size = 2.85,
-    legend.text.size = 1.75
+    panel.label.size = 2.95,
+    legend.text.size = 1.75,
+    panel.label.fontface = "bold"
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
                 width = 6.5, height = 9.05,dpi = 300)
