@@ -154,15 +154,16 @@ fig_asso = asso_g |>
     breaks = seq(0, 0.3,by = 0.1),
     expand = c(0,0)
   ) +
-  ggplot2::theme_bw(base_size = 12.5) +
+  ggplot2::theme_bw(base_size = 13.5) +
   ggplot2::theme(
     legend.position = "inside",
-    legend.justification = c("right", "top"),
+    legend.justification = c("left", "top"),
+    legend.direction = "horizontal",
     legend.background = ggplot2::element_blank(),
     legend.text = ggplot2::element_text(size = 12),
-    axis.text.x = ggplot2::element_text(size = 12),
+    axis.text.x = ggplot2::element_text(size = 13.5),
     panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
   )
-fig_asso + ggview::canvas(4.25,2.75)
+fig_asso + ggview::canvas(5.85,2.75)
 ggview::save_ggplot(fig_asso + ggview::canvas(4.25,2.75,dpi = 300),
                     "./benchmark/bi_asso.png")
