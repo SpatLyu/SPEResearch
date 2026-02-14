@@ -66,9 +66,7 @@ asso_g = tibble::tibble(var = var_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
-        dplyr::mutate(asso = asso * signal) # |> 
-        # tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
-        # dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
+        dplyr::mutate(asso = asso * signal)
 
 fig_signal_g = asso_g |> 
   dplyr::select(var, pro_p, inh_p) |> 
@@ -101,3 +99,10 @@ fig_signal_g = asso_g |>
 fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
+
+
+asso_g |> 
+  tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
+  dplyr::select(var1,var2,mi,asso,cor) |> 
+  gt::gt() |> 
+  gt::as_latex()
