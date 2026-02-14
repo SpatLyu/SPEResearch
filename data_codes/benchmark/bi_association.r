@@ -140,24 +140,22 @@ asso_g |>
 ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.7) +
   ggplot2::scale_fill_manual(
-    name = "Metric",
+    name = "",
     values = c("Pattern Association" = "#450a67", 
                "Correlation" = "#f37252", 
                "Power of Determinant" = "#7ecdd2")
+  ) +
+  ggplot2::scale_x_discrete(
+    name = ""
   ) +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
     limits = c(0, 0.3)
   ) +
-  ggplot2::labs(
-    x = "Variable Pair",
-    title = "Association Metrics by Variable Pair"
-  ) +
-  ggplot2::theme_minimal(base_size = 12) +
+  ggplot2::theme_bw(base_size = 12.5) +
   ggplot2::theme(
-    legend.position = "top",
-    legend.text = ggplot2::element_text(size = 11),
-    axis.text.x = ggplot2::element_text(angle = 15, hjust = 1, size = 11),
-    panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3),
-    plot.title = ggplot2::element_text(face = "bold", hjust = 0.5)
+    legend.position = "bottom",
+    legend.text = ggplot2::element_text(size = 15),
+    axis.text.x = ggplot2::element_text(hjust = 1, size = 15),
+    panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
   )
