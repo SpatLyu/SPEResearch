@@ -45,7 +45,7 @@ sym_p = purrr::map(seq_len(terra::nlyr(ntl)),
                                  lib = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
                                  pred = matrix(seq_len(terra::ncell(ntl[[.i]])),ncol = 1),
                                  k = 8)) |> 
-  
+  do.call(cbind,args = _)
 
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
