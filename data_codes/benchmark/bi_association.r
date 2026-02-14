@@ -108,7 +108,10 @@ cor_sig = sim |>
 cor_g = dplyr::left_join(cor_g,cor_sig,by = "var")
 #ppcor::pcor(sf::st_drop_geometry(sim))
 
-ssh_g = gdverse::opgd(x1~.,data = sim,cores = 8)
+ssh_g = gdverse::opgd(x1~.,data = sim,cores = 8) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable,ssh_q = `Q-statistic`,ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = paste0("x1", " - ", var))
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
