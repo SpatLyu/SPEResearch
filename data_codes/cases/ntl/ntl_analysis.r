@@ -67,8 +67,12 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 disce = apply(disc_p,2,infosp_entropy))
 
 ggplot2::ggplot(data = ntl_complexity) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = spe)) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = spe)) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spe")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = spe, color = "spe")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = syme, color = "syme")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "syme")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "disce")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "disce")) +
   ggplot2::theme_bw() +
   ggview::canvas(4.75,3.5)
 
