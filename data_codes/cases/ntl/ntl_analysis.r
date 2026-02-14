@@ -70,23 +70,27 @@ readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
 
 ntl_complexity = readr::read_rds("./cases/ntl/ntl_complexity.rds")
 ggplot2::ggplot(data = ntl_complexity) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spe")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = spe, color = "spe")) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = syme, color = "syme")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "syme")) +
-  ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "disce")) +
-  ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "disce")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = spe, color = "spatial pattern entropy (ours)")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = spe, color = "spatial pattern entropy (ours)")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
+  ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
+  ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
   ggplot2::scale_color_manual(
       name = "",
-      values = c("spe" = "#450a67",
-                 "syme" = "#f37252", 
-                 "disce" = "#f9b31b") #f9b31b  #a79b7a
+      values = c("spatial pattern entropy (ours)" = "#450a67",
+                 "symbolic entropy" = "#f37252", 
+                 "discrete entropy" = "#f9b31b") #f9b31b  #a79b7a
     ) +
-  ggplot2::theme_bw() +
+  ggplot2::theme_bw(base_size = 15) +
   ggplot2::theme(
     legend.position = "bottom",
-    legend.text = ggplot2::element_text(size = 15)
+    legend.direction = "horizontal",          
+    legend.text = ggplot2::element_text(size = 12),    
+    # legend.key.size = ggplot2::unit(0.8, "cm"),    
+    # legend.spacing.x = ggplot2::unit(0.5, "cm"),       
+    legend.margin = ggplot2::margin(0, 0, 0, 0),       
+    panel.grid.minor = ggplot2::element_blank(),
+    plot.margin = ggplot2::margin(5, 5, 5, 5) 
   ) +
   ggview::canvas(4.25,3.5)
-
-"symbolic entropy" "pattern entropy"
