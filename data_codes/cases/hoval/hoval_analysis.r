@@ -94,36 +94,27 @@ cor_g = colu |>
   dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 ppcor::pcor(colu_df)
 
-ggplot2::ggplot(data = .tbf,
-                ggplot2::aes(x = effect, y = cause)) +
-    ggplot2::geom_tile(color = "black", ggplot2::aes(fill = cs)) +
-    ggplot2::geom_abline(slope = 1, intercept = 0,
-                         color = "black", linewidth = 0.25) +
-    ggplot2::geom_text(ggplot2::aes(label = sig_marker), parse = TRUE,
-                       color = "black", family = "serif") +
-    ggplot2::labs(x = "Effect", y = "Cause", fill = legend_title) +
-    ggplot2::scale_x_discrete(expand = c(0, 0)) +
-    ggplot2::scale_y_discrete(expand = c(0, 0)) +
-    ggplot2::scale_fill_gradient(low = "#9bbbb8", high = "#256c68") +
+fig_cor = ggplot2::ggplot(data = cor_g,
+                          ggplot2::aes(x = var1, y = var2)) +
+    ggplot2::geom_tile(color = "black", fill = "transparent") +
+    ggplot2::scale_x_discrete(name = "",expand = c(0, 0)) +
+    ggplot2::scale_y_discrete(name = "",expand = c(0, 0)) +
+    #ggplot2::scale_fill_gradient(name = "correlation",low = "#7ecdd2", high = "#f37252") +
     ggplot2::coord_equal() +
     ggplot2::theme_void() +
     ggplot2::theme(
-      axis.text.x = ggplot2::element_text(angle = 0, family = "serif"),
-      axis.text.y = ggplot2::element_text(color = "black", family = "serif"),
-      axis.title.y = ggplot2::element_text(angle = 90, family = "serif"),
-      axis.title.x = ggplot2::element_text(color = "black", family = "serif",
-                                           margin = ggplot2::margin(t = 5.5, unit = "pt")),
+      axis.text.x = ggplot2::element_text(angle = 0, family = "serif",size = 15),
+      axis.text.y = ggplot2::element_text(color = "black", family = "serif",size = 15),
       legend.text = ggplot2::element_text(family = "serif"),
       legend.title = ggplot2::element_text(family = "serif"),
       legend.background = ggplot2::element_rect(fill = NA, color = NA),
       legend.direction = "horizontal",
       legend.position = "bottom",
-      legend.margin = ggplot2::margin(t = 1, r = 0, b = 0, l = 0, unit = "pt"),
       legend.key.width = ggplot2::unit(20, "pt"),
       panel.grid = ggplot2::element_blank(),
       panel.border = ggplot2::element_rect(color = "black", fill = NA)
     )
-   
+fig_cor + ggview::canvas(2.25,2.15,dpi = 300)
 
 infosp_mi(pat,1,2)
 infosp_mi(pat,1,2,normalize = T)
