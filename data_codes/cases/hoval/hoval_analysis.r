@@ -82,8 +82,16 @@ asso_g = tibble::tibble(var = var_combn,
         tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
         dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 
-colu_df = sf::st_drop_geometry(colu)
-psych::corr.test(colu_df)
+cor_g = colu |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("r") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor,.keep_all = TRUE) |> 
+  dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
 ppcor::pcor(colu_df)
 
 ggplot2::ggplot(data = .tbf,
