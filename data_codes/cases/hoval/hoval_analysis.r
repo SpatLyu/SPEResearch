@@ -18,8 +18,7 @@ map_colu = tmap::tm_shape(colu) +
   ) +
   tmap::tm_layout(
     panel.label.size = 2.95,
-    legend.text.size = 1.75,
-    panel.label.fontface = "bold"
+    legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
                 width = 6.5, height = 9.05,dpi = 300)
@@ -69,7 +68,7 @@ fig_signal_g = signal_g |>
     ggplot2::theme(
       legend.position = "bottom",
       legend.text = ggplot2::element_text(size = 15),
-      strip.text = ggplot2::element_text(size = 15, face = "bold")
+      strip.text = ggplot2::element_text(size = 15)
     )
 fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
