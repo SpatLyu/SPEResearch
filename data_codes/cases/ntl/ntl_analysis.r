@@ -91,12 +91,10 @@ ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::theme_bw() +
   ggplot2::theme(
     legend.position = "bottom",
-    #legend.direction = "horizontal",          
+    legend.direction = "vertical", #"horizontal"   
     legend.text = ggplot2::element_text(size = 12),    
     # legend.key.size = ggplot2::unit(0.8, "cm"),    
     # legend.spacing.x = ggplot2::unit(0.5, "cm"),       
     #legend.margin = ggplot2::margin(0, 0, 0, 0),       
-    panel.grid.minor = ggplot2::element_blank(),
-    plot.margin = ggplot2::margin(5, 5, 5, 5) 
   ) +
   ggview::canvas(4.25,3.5)
