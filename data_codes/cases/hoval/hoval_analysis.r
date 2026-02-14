@@ -92,7 +92,7 @@ cor_g = colu |>
   dplyr::filter(var1 != var2) |> 
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(dplyr::across(1:2,\(.x) forcats::fct_relevel(.x,vars)))
-ppcor::pcor(colu_df)
+#ppcor::pcor(colu_df)
 
 fig_cor = ggplot2::ggplot(data = cor_g,
                           ggplot2::aes(x = var1, y = var2)) +
