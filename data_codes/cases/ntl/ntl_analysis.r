@@ -90,7 +90,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                               breaks = seq(2000,2025,by = 5),
                               limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
-                              breaks = 1:7,
+                              breaks = seq(0.5,7.5,by = 1),
                               limits = c(0.5,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
