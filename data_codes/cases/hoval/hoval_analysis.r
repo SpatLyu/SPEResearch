@@ -53,7 +53,8 @@ fig_signal_g = signal_g |>
   dplyr::mutate(
     type = factor(type,
                   levels = c("pro_p", "inh_p"),
-                  labels = c("promote", "inhibit"))
+                  labels = c("promote", "inhibit")),
+    var = forcats::fct_relevel(var, var_combn)
   ) |> 
    ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
     ggplot2::geom_col(width = 1, color = "white") +
