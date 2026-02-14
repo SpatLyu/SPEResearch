@@ -76,20 +76,24 @@ ggplot2::ggplot(data = ntl_complexity) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = syme, color = "symbolic entropy")) +
   ggplot2::geom_point(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
   ggplot2::geom_line(ggplot2::aes(x = year, y = disce, color = "discrete entropy")) +
+  ggplot2::scale_x_continuous(name = "") +
+  ggplot2::scale_y_continuous(name = "Complexity",
+                              breaks = 1:7,
+                              limits = c(0.5,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",
                  "symbolic entropy" = "#f37252", 
                  "discrete entropy" = "#f9b31b") #f9b31b  #a79b7a
     ) +
-  ggplot2::theme_bw(base_size = 15) +
+  ggplot2::theme_bw() +
   ggplot2::theme(
     legend.position = "bottom",
-    legend.direction = "horizontal",          
+    #legend.direction = "horizontal",          
     legend.text = ggplot2::element_text(size = 12),    
     # legend.key.size = ggplot2::unit(0.8, "cm"),    
     # legend.spacing.x = ggplot2::unit(0.5, "cm"),       
-    legend.margin = ggplot2::margin(0, 0, 0, 0),       
+    #legend.margin = ggplot2::margin(0, 0, 0, 0),       
     panel.grid.minor = ggplot2::element_blank(),
     plot.margin = ggplot2::margin(5, 5, 5, 5) 
   ) +
