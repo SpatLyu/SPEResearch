@@ -68,6 +68,11 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
 
+vars = paste0("x",1:3)
+var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_combn = purrr::map_chr(var_indices_combn,
+                           \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
+
 pat = infosp_symbolize(sim,
                        c("x1","x2","x3"),
                        E = 5)
