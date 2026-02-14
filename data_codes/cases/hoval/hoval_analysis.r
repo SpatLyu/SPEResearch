@@ -100,9 +100,20 @@ fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
 
-
 asso_g |> 
-  tidyr::separate_wider_delim(var, " - ", names = c("var1","var2")) |> 
-  dplyr::select(var1,var2,mi,asso,cor) |> 
-  gt::gt() |> 
+  tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
+  dplyr::select(var1, var2, mi, asso, cor) |> 
+  gt::gt() |>
+  gt::fmt_number(
+    columns = c("mi", "asso", "cor"),
+    decimals = 4,
+    use_seps = FALSE
+  ) |>
+  gt::cols_label(
+    var1 = "variable1",
+    var2 = "variable2",
+    mi   = "mutual information",
+    asso = "pattern association",
+    cor  = "correlation"
+  ) |>  
   gt::as_latex()
