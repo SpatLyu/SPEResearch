@@ -23,6 +23,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     frame = FALSE,
     panel.labels = c("2005", "2010", "2015", "2020"),
     panel.label.size = 1.2,
+    panel.label.fontfamily = "serif",
     panel.label.fontface = "bold",
     panel.label.bg.color = "white",
     panel.label.bg.alpha = 0.8
