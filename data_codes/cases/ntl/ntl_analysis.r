@@ -14,7 +14,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     col.free = FALSE       
   ) +
   tmap::tm_facets(     
-    ncol = 4
+    ncol = 2
   ) +
   tmap::tm_shape(sh) + 
   tmap::tm_borders(lwd = 1,col = "white") +
@@ -27,7 +27,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     panel.label.bg.alpha = 0.7
   )
 tmap::tmap_save(map_ntl,"./cases/ntl/ntl_map.png",
-                width = 10.5, height = 2.05,dpi = 300)
+                width = 5.5, height = 5.5,dpi = 300)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
