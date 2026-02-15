@@ -58,13 +58,10 @@ fig_simy = sim.df |>
     axis.ticks = ggplot2::element_blank()
   )
 fig_simy + ggview::canvas(3.25,2.75)
+cowplot::plot_grid(fig_simx, fig_simy, nrow = 1)
 
 cor.test(sim.df$simx, sim.df$simy, method = "pearson")
 cor.test(sim.df$simx, sim.df$simy, method = "spearman")
-
-source("./utils/symbolize.r")
-source("./utils/infotheo.r")
-source("./utils/naturedetector.r")
 
 spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))
 spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
@@ -91,3 +88,11 @@ fig_fnn = tibble::tibble(E = 2:5,
 fig_fnn + ggview::canvas(3.25,2.75)
 ggview::save_ggplot(fig_fnn + ggview::canvas(3.25,2.75,dpi = 300),
                     "./schematics/fnn_demo.png")
+
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+source("./utils/naturedetector.r")
+
+pat = infosp_symbolize(sim,
+                       names(sim),
+                       E = 4)
