@@ -22,7 +22,7 @@ sim.df = sim |>
                              labels = c("x", "y")))
 
 fig_sim = sim.df |>  
-  ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(var))) +
+  ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = val)) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
   ggplot2::facet_wrap(~var, nrow = 1) +
   ggplot2::scale_fill_manual(
@@ -39,11 +39,12 @@ fig_sim = sim.df |>
     panel.grid = ggplot2::element_blank(),
     panel.background = ggplot2::element_rect(fill = "white", color = NA),
     legend.position = "right",
+    strip.text = ggplot2::element_text(size = 12.5),
     #legend.title = ggplot2::element_text(face = "bold"),
     axis.text = ggplot2::element_blank(),
     axis.ticks = ggplot2::element_blank()
   )
-fig_simx + ggview::canvas(3.25,2.75)
+fig_sim + ggview::canvas(6.5,2.75)
 
 fig_simy = sim.df |> 
   ggplot2::ggplot(ggplot2::aes(x = x, y = y,
