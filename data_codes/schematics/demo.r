@@ -61,3 +61,7 @@ fig_simy + ggview::canvas(3.25,2.75)
 
 cor.test(sim.df$simx, sim.df$simy, method = "pearson")
 cor.test(sim.df$simx, sim.df$simy, method = "spearman")
+
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+source("./utils/naturedetector.r")
