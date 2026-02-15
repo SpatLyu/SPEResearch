@@ -130,11 +130,12 @@ fig_prob = tibble::tibble(
     panel.grid = ggplot2::element_blank(),
     strip.text = ggplot2::element_text(face = "bold", size = 20),
     strip.background = ggplot2::element_blank(),
-    axis.text.x = ggplot2::element_text(size = 20)
+    axis.text.x = ggplot2::element_blank(),
+    axis.ticks.x = ggplot2::element_blank()
 )
 fig_prob + ggview::canvas(5.25,6.55)
 ggview::save_ggplot(fig_prob + ggview::canvas(5.25,6.55,dpi = 300),
-                    paste0(schematic_dir,"/probs.png"))
+                    "./schematics/prob_demo.png")
   
 
 apply(pat,2,infosp_entropy)
