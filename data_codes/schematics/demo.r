@@ -95,12 +95,46 @@ px = table(pat[,1,drop = TRUE]) / nrow(pat)
 py = table(pat[,2,drop = TRUE]) / nrow(pat)
 pxy = table(apply(pat,1,\(.x) paste(.x,collapse = "-"))) / nrow(pat)
 
-tibble::tibble(
+fig_prob = tibble::tibble(
+  vid = c(seq_along(px),
+          seq_along(py),
+          seq_along(pxy) - 6),
   var = c(rep("px",length(px)),
           rep("py",length(py)),
           rep("pxy",length(pxy))),
   val = c(px,py,pxy)
+) |> 
+  dplyr::mutate(var = factor(var,
+                             levels = c("px", "py", "pxy"),
+                             labels = c("P(x)", "P(y)", "P(x,y)"))) |> 
+  ggplot2::ggplot(ggplot2::aes(x = vid, y = val, fill = var)) +
+  ggplot2::geom_col(color = "white", linewidth = 0.75,show.legend = FALSE) +
+  ggplot2::facet_wrap(~ var, ncol = 1) +
+  ggplot2::scale_fill_manual(
+    values = c("P(x)" = "firebrick",
+               "P(y)" = "steelblue", 
+               "P(x,y)" = "forestgreen")
+  ) +
+  ggplot2::scale_x_continuous(
+    name = "",
+    expand = c(0,0)
+  ) +
+  ggplot2::scale_y_continuous(
+    name = "Probability",
+    #labels = scales::percent_format(accuracy = 1),
+    expand = ggplot2::expansion(mult = c(0, 0.05)),
+    limits = c(0,0.35), breaks = seq(0,0.35,by = 0.1)
+  ) +
+  ggplot2::theme_bw(base_size = 20, base_family = "serif") +
+  ggplot2::theme(
+    panel.grid = ggplot2::element_blank(),
+    strip.text = ggplot2::element_text(face = "bold", size = 20),
+    strip.background = ggplot2::element_blank(),
+    axis.text.x = ggplot2::element_text(size = 20)
 )
+fig_prob + ggview::canvas(5.25,6.55)
+ggview::save_ggplot(fig_prob + ggview::canvas(5.25,6.55,dpi = 300),
+                    paste0(schematic_dir,"/probs.png"))
   
 
 apply(pat,2,infosp_entropy)
