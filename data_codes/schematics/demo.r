@@ -120,7 +120,7 @@ fig_prob = tibble::tibble(
     expand = ggplot2::expansion(mult = c(0.05, 0.05))
   ) +
   ggplot2::scale_y_continuous(
-    name = "Probability",
+    name = "",
     #labels = scales::percent_format(accuracy = 1),
     expand = ggplot2::expansion(mult = c(0, 0.05)),
     limits = c(0,0.35), breaks = seq(0,0.35,by = 0.1)
@@ -131,7 +131,9 @@ fig_prob = tibble::tibble(
     strip.text = ggplot2::element_text(face = "bold", size = 20),
     strip.background = ggplot2::element_blank(),
     axis.text.x = ggplot2::element_blank(),
-    axis.ticks.x = ggplot2::element_blank()
+    axis.ticks.x = ggplot2::element_blank(),
+    axis.text.y = ggplot2::element_blank(),
+    axis.ticks.y = ggplot2::element_blank()
 )
 fig_prob + ggview::canvas(5.25,6.55)
 ggview::save_ggplot(fig_prob + ggview::canvas(5.25,6.55,dpi = 300),
