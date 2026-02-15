@@ -157,11 +157,13 @@ fig_signal = detect_nature_global(pat,1,2) |>
   ggplot2::xlim(0.5, 2.5) +
   ggplot2::scale_fill_manual(
     name = "",
-    values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
+    values = c("promote" = "#f37252", 
+               "inhibit" = "#7ecdd2")
   ) +
   ggplot2::theme_void(base_family = "serif") +
   ggplot2::theme(
     legend.position = "bottom",
+    #legend.direction = "vertical",
     legend.text = ggplot2::element_text(size = 15)
   )
 fig_signal + ggview::canvas(2.5,2.75)
