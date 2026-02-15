@@ -28,7 +28,7 @@ spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
 spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
 spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
 
-pat = infosp_symbolize(colu, vars, E = 5)
+pat = infosp_symbolize(colu, vars, E = 6)
 pat[1:5,]
 apply(pat,2,infosp_entropy)
 
