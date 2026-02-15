@@ -9,10 +9,10 @@
 .pdf2png('./data_codes/benchmark/benchmark.pdf',
          './manuscript/origin/figure/figure2.png')
 
-.pdf2png('./data_codes/cases/case_ntl.pdf',
+.pdf2png('./data_codes/cases/ntl/case_ntl.pdf',
          './manuscript/origin/figure/figure3.png')
 
-.pdf2png('./data_codes/cases/case_hoval.pdf',
+.pdf2png('./data_codes/cases/hoval/case_hoval.pdf',
          './manuscript/origin/figure/figure4.png')
 
 
