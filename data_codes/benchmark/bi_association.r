@@ -167,5 +167,5 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
     panel.grid.major.y = ggplot2::element_line(linetype = "dashed", linewidth = 0.3)
   )
 fig_asso + ggview::canvas(6.85,2.85)
-ggview::save_ggplot(fig_asso + ggview::canvas(5.85,2.85,dpi = 300),
+ggview::save_ggplot(fig_asso + ggview::canvas(6.85,2.85,dpi = 300),
                     "./benchmark/bi_asso.png")
