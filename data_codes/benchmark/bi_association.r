@@ -69,7 +69,7 @@ var_combn = purrr::map_chr(var_indices_combn,
 
 pat = infosp_symbolize(sim,
                        c("x1","x2","x3"),
-                       E = 5)
+                       E = 6)
 pat[1:5,]
 
 signal_g = var_indices_combn |> 
