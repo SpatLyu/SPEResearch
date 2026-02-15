@@ -100,6 +100,9 @@ pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]
 
 pattern = gen_pat_matrix(pat,1,2)
 pattern[is.na(pattern)] = 0
+pattern = cbind(pattern,apply(pattern,1,sum))
+pattern = rbind(pattern,apply(pattern,2,sum))
+pattern
 
 apply(pat,2,infosp_entropy)
 detect_nature_global(pat,1,2)
