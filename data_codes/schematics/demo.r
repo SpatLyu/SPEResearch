@@ -32,9 +32,9 @@ sim = matrix(c(
 names(sim) = "simx"
 sim$simy = 5*abs(cos(sim$simx))
 terra::plot(sim)
+sim.df = terra::as.data.frame(sim, xy = TRUE)
 
-fig_simx = sim |> 
-  terra::as.data.frame(xy = TRUE) |> 
+fig_simx = sim.df |>  
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(simx))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
   ggplot2::scale_fill_manual(
@@ -57,8 +57,7 @@ fig_simx = sim |>
   )
 fig_simx + ggview::canvas(3.25,2.75)
 
-fig_simy = sim |> 
-  terra::as.data.frame(xy = TRUE) |> 
+fig_simy = sim.df |> 
   ggplot2::ggplot(ggplot2::aes(x = x, y = y,
                   fill = factor(simy))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
@@ -82,4 +81,4 @@ fig_simy = sim |>
   )
 fig_simy + ggview::canvas(3.25,2.75)
 
-
+cor.test(sim.df$simx, sim.df$simy)
