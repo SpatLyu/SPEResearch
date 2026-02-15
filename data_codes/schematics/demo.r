@@ -8,7 +8,7 @@ sim = matrix(c(
 ), nrow = 6, byrow = TRUE) |> 
   terra::rast()
 names(sim) = "simx"
-sim$simy = 5*abs(cos(sim$simx))
+sim$simy = 5*abs(cos(sim$simx)) # 1->3,3->5,5->1
 terra::plot(sim)
 
 sim.df = terra::as.data.frame(sim, xy = TRUE)
