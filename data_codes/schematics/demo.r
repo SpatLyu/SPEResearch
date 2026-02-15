@@ -139,7 +139,33 @@ fig_prob + ggview::canvas(5.25,6.55)
 ggview::save_ggplot(fig_prob + ggview::canvas(5.25,6.55,dpi = 300),
                     "./schematics/prob_demo.png")
   
-
 apply(pat,2,infosp_entropy)
-detect_nature_global(pat,1,2)
+
+fig_signal = detect_nature_global(pat,1,2) |> 
+  tibble::as_tibble_row() |> 
+  tidyr::pivot_longer(c(pro_p, inh_p),
+                      names_to = "type",
+                      values_to = "value") |> 
+  dplyr::mutate(
+    type = factor(type,
+                  levels = c("pro_p", "inh_p"),
+                  labels = c("promote", "inhibit"))
+  ) |> 
+  ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
+  ggplot2::geom_col(width = 1, color = "white") +
+  ggplot2::coord_polar(theta = "y") +
+  ggplot2::xlim(0.5, 2.5) +
+  ggplot2::scale_fill_manual(
+    name = "",
+    values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
+  ) +
+  ggplot2::theme_void(base_family = "serif") +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.text = ggplot2::element_text(size = 15)
+  )
+fig_signal + ggview::canvas(2.5,2.75)
+ggview::save_ggplot(fig_signal + ggview::canvas(2.5,2.75,dpi = 300),
+                    "./schematics/signal_demo.png")
+
 infosp_mi(pat,1,2)
