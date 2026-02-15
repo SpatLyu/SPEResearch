@@ -15,7 +15,7 @@ sim.df = terra::as.data.frame(sim, xy = TRUE)
 cor.test(sim.df$simx, sim.df$simy, method = "pearson")
 cor.test(sim.df$simx, sim.df$simy, method = "spearman")
 
-sim.df |> 
+fig_sim =  sim.df |> 
   dplyr::mutate(dplyr::across(c(simx,simy),
                               \(.x) factor(.x,labels = 1:5))) |> 
   tidyr::pivot_longer(cols = c(simx,simy),
@@ -23,9 +23,7 @@ sim.df |>
                       values_to = "val") |> 
   dplyr::mutate(var = factor(var, 
                              levels = c("simx", "simy"),
-                             labels = c("x", "y")))
-
-fig_sim = sim.df |>  
+                             labels = c("x", "y"))) |>  
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = val)) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
   ggplot2::facet_wrap(~var, nrow = 1) +
