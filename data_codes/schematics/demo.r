@@ -111,9 +111,12 @@ fig_prob = tibble::tibble(
   ggplot2::geom_col(color = "white", linewidth = 0.75,show.legend = FALSE) +
   ggplot2::facet_wrap(~ var, ncol = 1) +
   ggplot2::scale_fill_manual(
-    values = c("P(x)" = "firebrick",
-               "P(y)" = "steelblue", 
-               "P(x,y)" = "forestgreen")
+    values = c("P(x)" = "#c6dbef",
+               "P(y)" = "#6baed6", 
+               "P(x,y)" = "#08519c")
+    # values = c("P(x)" = "firebrick",
+    #            "P(y)" = "steelblue", 
+    #            "P(x,y)" = "forestgreen")
   ) +
   ggplot2::scale_x_continuous(
     name = "",
