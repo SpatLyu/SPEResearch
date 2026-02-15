@@ -81,4 +81,5 @@ fig_simy = sim.df |>
   )
 fig_simy + ggview::canvas(3.25,2.75)
 
-cor.test(sim.df$simx, sim.df$simy)
+cor.test(sim.df$simx, sim.df$simy, method = "pearson")
+cor.test(sim.df$simx, sim.df$simy, method = "spearman")
