@@ -12,7 +12,11 @@ plot(colu)
 map_colu = tmap::tm_shape(colu) +
   tmap::tm_polygons(
     fill = c("hoval", "inc", "crime"), col = "grey40",
-    fill.scale = tmap::tm_scale(values = "-matplotlib.rd_yl_bu",
+    fill.scale = tmap::tm_scale(values = c("#c7e9b4",
+                                           "#7fcdbb",
+                                           "#41b6c4",
+                                           "#2c7fb8",
+                                           "#253494"),
                                 n = 5, style = "jenks"),
     fill.legend = tmap::tm_legend(title = "")
   ) +
@@ -28,7 +32,7 @@ spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
 spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
 spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
 
-pat = infosp_symbolize(colu, vars, E = 5)
+pat = infosp_symbolize(colu, vars, E = 6)
 pat[1:5,]
 apply(pat,2,infosp_entropy)
 
@@ -90,7 +94,10 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
     ggplot2::facet_wrap(~var, ncol = 1) +
     ggplot2::scale_fill_manual(
       name = "",
-      values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
+      values = c("promote" = "#8cced4", 
+                 "inhibit" = "#c3e0b1")
+      # values = c("promote" = "#f37252", 
+      #            "inhibit" = "#7ecdd2")
     ) +
     ggplot2::theme_void(base_family = "serif") +
     ggplot2::theme(

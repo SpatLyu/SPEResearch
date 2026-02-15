@@ -69,7 +69,7 @@ var_combn = purrr::map_chr(var_indices_combn,
 
 pat = infosp_symbolize(sim,
                        c("x1","x2","x3"),
-                       E = 5)
+                       E = 6)
 pat[1:5,]
 
 signal_g = var_indices_combn |> 
@@ -151,8 +151,8 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
   ) +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
-    limits = c(0, 0.3),
-    breaks = seq(0, 0.3,by = 0.1),
+    limits = c(0, 0.5),
+    breaks = seq(0, 0.5,by = 0.1),
     expand = c(0,0)
   ) +
   ggplot2::theme_bw(base_size = 15,base_family = "serif") +
