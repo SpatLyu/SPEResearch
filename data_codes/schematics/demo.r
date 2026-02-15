@@ -80,14 +80,14 @@ fig_fnn = tibble::tibble(E = 2:5,
   ggplot2::scale_y_continuous(name = "FNN Ratio",
                               breaks = seq(0,0.65,by = 0.1),
                               limits = c(0,0.65)) +
-  ggplot2::theme_bw(base_family = "serif", base_size = 15) +
+  ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
-    axis.text.x = ggplot2::element_text(size = 17.5),
-    axis.text.y = ggplot2::element_text(size = 17.5),
-    axis.title.x = ggplot2::element_text(size = 17.5),
-    axis.title.y = ggplot2::element_text(size = 17.5),
+    axis.text.x = ggplot2::element_text(size = 15),
+    axis.text.y = ggplot2::element_text(size = 15),
+    axis.title.x = ggplot2::element_text(size = 15),
+    axis.title.y = ggplot2::element_text(size = 15),
     panel.grid.minor = ggplot2::element_blank()
   )
 fig_fnn + ggview::canvas(3.25,2.75)
 ggview::save_ggplot(fig_fnn + ggview::canvas(3.25,2.75,dpi = 300),
-                    "./schematics/fnn_demp.png")
+                    "./schematics/fnn_demo.png")
