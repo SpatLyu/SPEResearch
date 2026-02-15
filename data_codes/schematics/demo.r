@@ -91,6 +91,18 @@ pattern = cbind(pattern,apply(pattern,1,sum))
 pattern = rbind(pattern,apply(pattern,2,sum))
 pattern
 
+px = table(pat[,1,drop = TRUE]) / nrow(pat)
+py = table(pat[,2,drop = TRUE]) / nrow(pat)
+pxy = table(apply(pat,1,\(.x) paste(.x,collapse = "-"))) / nrow(pat)
+
+tibble::tibble(
+  var = c(rep("px",length(px)),
+          rep("py",length(py)),
+          rep("pxy",length(pxy))),
+  val = c(px,py,pxy)
+)
+  
+
 apply(pat,2,infosp_entropy)
 detect_nature_global(pat,1,2)
 infosp_mi(pat,1,2)
