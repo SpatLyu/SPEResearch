@@ -65,3 +65,29 @@ cor.test(sim.df$simx, sim.df$simy, method = "spearman")
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
+
+spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))
+spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
+
+fig_fnn = tibble::tibble(E = 2:5,
+               fnn = spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))) |> 
+  ggplot2::ggplot(ggplot2::aes(x = E, y =fnn)) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::geom_line(lwd = 1.5) +
+  ggplot2::scale_x_continuous(name = "Embedding Dimension",
+                              breaks = 2:5,
+                              limits = c(2,5)) +
+  ggplot2::scale_y_continuous(name = "FNN Ratio",
+                              breaks = seq(0,0.65,by = 0.1),
+                              limits = c(0,0.65)) +
+  ggplot2::theme_bw(base_family = "serif", base_size = 15) +
+  ggplot2::theme(
+    axis.text.x = ggplot2::element_text(size = 17.5),
+    axis.text.y = ggplot2::element_text(size = 17.5),
+    axis.title.x = ggplot2::element_text(size = 17.5),
+    axis.title.y = ggplot2::element_text(size = 17.5),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+fig_fnn + ggview::canvas(3.25,2.75)
+ggview::save_ggplot(fig_fnn + ggview::canvas(3.25,2.75,dpi = 300),
+                    "./schematics/fnn_demp.png")
