@@ -117,7 +117,7 @@ fig_prob = tibble::tibble(
   ) +
   ggplot2::scale_x_continuous(
     name = "",
-    expand = c(0,0)
+    expand = ggplot2::expansion(mult = c(0.05, 0.05))
   ) +
   ggplot2::scale_y_continuous(
     name = "Probability",
