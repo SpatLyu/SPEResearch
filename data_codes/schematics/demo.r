@@ -10,8 +10,12 @@ sim = matrix(c(
 names(sim) = "simx"
 sim$simy = 5*abs(cos(sim$simx))
 terra::plot(sim)
-sim.df = sim |> 
-  terra::as.data.frame(xy = TRUE) |> 
+
+sim.df = terra::as.data.frame(sim, xy = TRUE)
+cor.test(sim.df$simx, sim.df$simy, method = "pearson")
+cor.test(sim.df$simx, sim.df$simy, method = "spearman")
+
+sim.df |> 
   dplyr::mutate(dplyr::across(c(simx,simy),
                               \(.x) factor(.x,labels = 1:5))) |> 
   tidyr::pivot_longer(cols = c(simx,simy),
@@ -47,9 +51,6 @@ fig_sim = sim.df |>
 fig_sim + ggview::canvas(6.05,2.75)
 ggview::save_ggplot(fig_sim + ggview::canvas(6.05,2.75,dpi = 300),
                     "./schematics/sim_demo.png")
-
-cor.test(sim.df$simx, sim.df$simy, method = "pearson")
-cor.test(sim.df$simx, sim.df$simy, method = "spearman")
 
 spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))
 spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
