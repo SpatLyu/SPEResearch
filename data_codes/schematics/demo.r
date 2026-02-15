@@ -20,7 +20,7 @@ x = matrix(c(
   2, 2, 1, 1, 1, 1
 ), nrow = 6, byrow = TRUE)
 
-simx = matrix(c(
+sim = matrix(c(
   5, 5, 5, 4, 3, 3,
   5, 2, 4, 4, 3, 4,  
   5, 4, 3, 1, 2, 3,  
@@ -29,12 +29,13 @@ simx = matrix(c(
   1, 2, 2, 1, 2, 3   
 ), nrow = 6, byrow = TRUE) |> 
   terra::rast()
-names(simx) = "simx"
-terra::plot(simx)
-df.x = terra::as.data.frame(simx ,xy = TRUE)
+names(sim) = "simx"
+sim$simy = 5*abs(cos(sim$simx))
+terra::plot(sim)
 
-
-ggplot2::ggplot(df.x, ggplot2::aes(x = x, y = y, fill = factor(simx))) +
+sim |> 
+  terra::as.data.frame(xy = TRUE) |> 
+  ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(simx))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
   ggplot2::scale_fill_manual(
     values = c("#c7e9b4","#7fcdbb","#41b6c4","#2c7fb8","#253494"), 
