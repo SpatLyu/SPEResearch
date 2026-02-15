@@ -37,7 +37,7 @@ df.x = terra::as.data.frame(simx ,xy = TRUE)
 ggplot2::ggplot(df.x, ggplot2::aes(x = x, y = y, fill = factor(simx))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
   ggplot2::scale_fill_manual(
-    values = c("#f7fbff", "#deebf7", "#c6dbef", "#9ecae1", "#6baed6"),  # 平和的蓝色渐变
+    values = c("#c6dbef","#9ecae1","#6baed6","#3182bd","#08519c"), 
     name = "Value",
     labels = c("1", "2", "3", "4", "5")
   ) +
