@@ -12,13 +12,19 @@ sim$simy = 5*abs(cos(sim$simx))
 terra::plot(sim)
 sim.df = sim |> 
   terra::as.data.frame(xy = TRUE) |> 
+  dplyr::mutate(dplyr::across(c(simx,simy),
+                              \(.x) factor(.x,labels = 1:5))) |> 
   tidyr::pivot_longer(cols = c(simx,simy),
                       names_to = "var",
-                      values_to = "val")
+                      values_to = "val") |> 
+  dplyr::mutate(var = factor(var, 
+                             levels = c("simx", "simy"),
+                             labels = c("x", "y")))
 
-fig_simx = sim.df |>  
-  ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(simx))) +
+fig_sim = sim.df |>  
+  ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(var))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
+  ggplot2::facet_wrap(~var, nrow = 1) +
   ggplot2::scale_fill_manual(
     values = c("#c7e9b4","#7fcdbb","#41b6c4","#2c7fb8","#253494"), 
     #values = c("#c6dbef","#9ecae1","#6baed6","#3182bd","#08519c"), 
