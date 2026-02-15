@@ -98,4 +98,5 @@ pat = infosp_symbolize(sim,
                        E = 4)
 
 apply(pat,2,infosp_entropy)
-detect_nature_global(pat,1,3)
+detect_nature_global(pat,1,2)
+infosp_mi(pat,1,2)
