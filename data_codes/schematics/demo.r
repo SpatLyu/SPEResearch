@@ -46,7 +46,7 @@ fig_simx = sim |>
   ggplot2::scale_x_continuous(name = "",breaks = 1:6, expand = c(0, 0)) +
   ggplot2::scale_y_continuous(name = "",breaks = 1:6, expand = c(0, 0)) +
   ggplot2::coord_equal() +
-  ggplot2::theme_minimal(base_size = 13, base_family = "serif") +
+  ggplot2::theme_minimal(base_size = 12.5, base_family = "serif") +
   ggplot2::theme(
     panel.grid = ggplot2::element_blank(),
     panel.background = ggplot2::element_rect(fill = "white", color = NA),
@@ -55,3 +55,4 @@ fig_simx = sim |>
     axis.text = ggplot2::element_blank(),
     axis.ticks = ggplot2::element_blank()
   )
+fig_simx + ggview::canvas(3.25,2.75)
