@@ -10,7 +10,11 @@ sim = matrix(c(
 names(sim) = "simx"
 sim$simy = 5*abs(cos(sim$simx))
 terra::plot(sim)
-sim.df = terra::as.data.frame(sim, xy = TRUE)
+sim.df = sim |> 
+  terra::as.data.frame(xy = TRUE) |> 
+  tidyr::pivot_longer(cols = c(simx,simy),
+                      names_to = "var",
+                      values_to = "val")
 
 fig_simx = sim.df |>  
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(simx))) +
