@@ -157,8 +157,8 @@ fig_signal = detect_nature_global(pat,1,2) |>
   ggplot2::xlim(0.5, 2.5) +
   ggplot2::scale_fill_manual(
     name = "",
-    values = c("promote" = "#f37252", 
-               "inhibit" = "#7ecdd2")
+    values = c("promote" = "#8cced4", 
+               "inhibit" = "#c3e0b1")
   ) +
   ggplot2::theme_void(base_family = "serif") +
   ggplot2::theme(
