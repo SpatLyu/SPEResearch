@@ -33,7 +33,7 @@ names(sim) = "simx"
 sim$simy = 5*abs(cos(sim$simx))
 terra::plot(sim)
 
-sim |> 
+fig_simx = sim |> 
   terra::as.data.frame(xy = TRUE) |> 
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = factor(simx))) +
   ggplot2::geom_tile(color = "white", size = 0.8) +
