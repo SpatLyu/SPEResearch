@@ -8,9 +8,8 @@ output:
 ---
 
 $$
-\begin{aligned}
-x_1 &\sim \mathcal{GP}\bigl(0,\; C(h)=\exp(-h^2/5^2)\bigr) \\
-x_2 &= \sin(\pi x_1) \\
-x_3 &= \cos(\pi x_1)
-\end{aligned}
+\begin{flalign*}
+&x_1 \sim \mathcal{GP}\bigl(0,\; C(h)=\exp(-h^2/5^2)\bigr) & \\
+&x_2 = \sin(\pi x_1), \quad x_3 = \cos(\pi x_1) &
+\end{flalign*}
 $$
