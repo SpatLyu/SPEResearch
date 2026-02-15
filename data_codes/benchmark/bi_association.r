@@ -151,8 +151,8 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
   ) +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
-    limits = c(0, 0.3),
-    breaks = seq(0, 0.3,by = 0.1),
+    limits = c(0, 0.5),
+    breaks = seq(0, 0.5,by = 0.1),
     expand = c(0,0)
   ) +
   ggplot2::theme_bw(base_size = 15,base_family = "serif") +
