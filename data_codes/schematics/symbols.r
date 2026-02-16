@@ -164,7 +164,7 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
     y = "Probability",
     fill = NULL
   ) +
-  ggplot2::theme_bw(base_size = 20, base_family = "serif") +
+  ggplot2::theme_bw(base_family = "serif") +
   ggplot2::theme(
     panel.grid.minor = ggplot2::element_blank(),
     legend.position = "none",  
