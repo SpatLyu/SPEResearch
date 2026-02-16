@@ -88,7 +88,8 @@ fig_asso_l = tmap::tm_shape(asso_l) +
                                            "#41b6c4",
                                            "#2c7fb8",
                                            "#253494"),
-                                n = 5, style = "jenks"),
+                                n = 5, style = "jenks",
+                                label.na = "Embedding deficit"),
     fill.legend = tmap::tm_legend(title = "")
   ) +
   tmap::tm_layout(
@@ -97,7 +98,7 @@ fig_asso_l = tmap::tm_shape(asso_l) +
     legend.text.size = 1.75
   )
 tmap::tmap_save(fig_asso_l,"./cases/hoval/hoval_local_asso.png",
-                width = 6.5, height = 9.05,dpi = 300)
+                width = 6.5, height = 9.05, dpi = 300)
 
 # asso_g |> 
 #   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
