@@ -1,0 +1,28 @@
+---
+title: "demo formula"
+author: "Yangyang LEI & Wenbo LYU"
+output: 
+  officedown::rdocx_document:
+    mapstyles:
+      Normal: ['First Paragraph']
+---
+
+$$
+H(x) = -\sum\limits_{i=1}^{9} p(x_i) \log_2 p(x_i) = 2.854
+$$
+
+$$
+H(y) = -\sum\limits_{j=1}^{8} p(y_j) \log_2 p(y_j) = 2.737
+$$
+
+$$
+H(x,y) = -\sum\limits_{k=1}^{22} p(\left[x,y\right]_k) \log_2 p(\left[x,y\right]_k) = 4.289
+$$
+
+$$
+I(x;y) = H(x) + H(y) - H(x,y) = 1.302
+$$
+
+$$
+Asso(x;y) = \frac{I(x;y)}{\text{min}\left[{H(x),H(y)}\right]}  = 0.476
+$$
