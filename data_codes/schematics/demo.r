@@ -150,7 +150,7 @@ fig_signal = detect_nature_global(pat,1,2) |>
   dplyr::mutate(
     type = factor(type,
                   levels = c("pro_p", "inh_p"),
-                  labels = c("promote", "inhibit"))
+                  labels = c("positive", "negative"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
   ggplot2::geom_col(width = 1, color = "white") +
@@ -158,8 +158,8 @@ fig_signal = detect_nature_global(pat,1,2) |>
   ggplot2::xlim(0.5, 2.5) +
   ggplot2::scale_fill_manual(
     name = "",
-    values = c("promote" = "#8cced4", 
-               "inhibit" = "#c3e0b1")
+    values = c("positive" = "#8cced4", 
+               "negative" = "#c3e0b1")
   ) +
   ggplot2::theme_void(base_family = "serif") +
   ggplot2::theme(
