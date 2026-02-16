@@ -1,4 +1,4 @@
-# Reproducibility Instructions for GCMC
+# Reproducibility Instructions for SPE
 
 This repository provides all the necessary materials to **fully reproduce all findings** (figures and assessment metrics) reported in the manuscript on the **Spatial Pattern Entropy** submitted to *International Journal of Geographical Information Science (IJGIS)*.
 
