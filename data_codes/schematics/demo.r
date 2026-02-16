@@ -56,8 +56,8 @@ spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
 fig_fnn = tibble::tibble(E = 2:5,
                fnn = spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))) |> 
   ggplot2::ggplot(ggplot2::aes(x = E, y =fnn)) +
-  ggplot2::geom_point(size = 2.5) +
-  ggplot2::geom_line(lwd = 1.5) +
+  ggplot2::geom_point(size = 2.5, color = "#34adb9") +
+  ggplot2::geom_line(lwd = 1.5, color = "#34adb9") +
   ggplot2::scale_x_continuous(name = "Embedding Dimension",
                               breaks = 2:5,
                               limits = c(2,5)) +
