@@ -71,7 +71,8 @@ asso_g = tibble::tibble(var = var_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
-        dplyr::mutate(asso = asso * signal)
+        dplyr::mutate(asso = asso * signal,
+                      var = forcats::fct_relevel(var,var_combn))
 readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
 
 fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
@@ -84,8 +85,7 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
   dplyr::mutate(
     type = factor(type,
                   levels = c("pro_p", "inh_p"),
-                  labels = c("positive", "negative")),
-    var = forcats::fct_relevel(var, var_combn)
+                  labels = c("positive", "negative"))
   ) |> 
    ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
     ggplot2::geom_col(width = 1, color = "white") +
