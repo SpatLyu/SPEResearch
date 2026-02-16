@@ -141,8 +141,6 @@ fig_prob = tibble::tibble(
 fig_prob + ggview::canvas(5.25,6.55)
 ggview::save_ggplot(fig_prob + ggview::canvas(5.25,6.55,dpi = 300),
                     "./schematics/prob_demo.png")
-  
-apply(pat,2,infosp_entropy)
 
 fig_signal = detect_nature_global(pat,1,2) |> 
   tibble::as_tibble_row() |> 
@@ -173,4 +171,7 @@ fig_signal + ggview::canvas(2.5,2.75)
 ggview::save_ggplot(fig_signal + ggview::canvas(2.5,2.75,dpi = 300),
                     "./schematics/signal_demo.png")
 
+apply(pat,2,infosp_entropy)
+infosp_je(pat,1:2)
 infosp_mi(pat,1,2)
+infosp_mi(pat,1,2,normalize = T)
