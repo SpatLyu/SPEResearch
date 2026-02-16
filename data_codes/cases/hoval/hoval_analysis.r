@@ -96,6 +96,8 @@ fig_asso_l = tmap::tm_shape(asso_l) +
     panel.label.size = 2.95,
     legend.text.size = 1.75
   )
+tmap::tmap_save(fig_asso_l,"./cases/hoval/hoval_local_asso.png",
+                width = 6.5, height = 9.05,dpi = 300)
 
 # asso_g |> 
 #   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
