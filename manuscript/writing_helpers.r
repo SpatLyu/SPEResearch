@@ -4,16 +4,19 @@
 }
 
 .pdf2png("./data_codes/schematics/schematic.pdf",
-         './manuscript/origin/figure/figure1.png')
+         "./manuscript/origin/figure/figure1.png")
 
-.pdf2png('./data_codes/benchmark/benchmark.pdf',
-         './manuscript/origin/figure/figure2.png')
+.pdf2png("./data_codes/schematics/illustrative.pdf",
+         "./manuscript/origin/figure/figure2.png")
 
-.pdf2png('./data_codes/cases/ntl/case_ntl.pdf',
-         './manuscript/origin/figure/figure3.png')
+.pdf2png("./data_codes/benchmark/benchmark.pdf",
+         "./manuscript/origin/figure/figure3.png")
 
-.pdf2png('./data_codes/cases/hoval/case_hoval.pdf',
-         './manuscript/origin/figure/figure4.png')
+.pdf2png("./data_codes/cases/ntl/case_ntl.pdf",
+         "./manuscript/origin/figure/figure4.png")
+
+.pdf2png("./data_codes/cases/hoval/case_hoval.pdf",
+         "./manuscript/origin/figure/figure5.png")
 
 
 
