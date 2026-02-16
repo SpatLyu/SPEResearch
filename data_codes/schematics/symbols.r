@@ -131,7 +131,7 @@ obsp = tibble::tibble(x = Px,
   dplyr::mutate(
     pattern = forcats::fct_relevel(pattern, 
         c("11", "12", "13", "21", "22", "23", "31", "32", "33")),
-    pattern_arrow = dplyr::case_match(
+    pattern_arrow = dplyr::recode_values(
         pattern,
         "11" ~ "\u21d8\u21d8",   # ⇘⇘
         "12" ~ "\u21d8\u21d2",   # ⇘⇒
