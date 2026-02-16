@@ -72,7 +72,9 @@ install.packages(c("readr", "dplyr", "purrr", "tidyr", "tibble",
 
 1.  Open the project root directory in Positron.
 
-2.  All data paths in scripts are **relative paths** to ensure portability.
+2.  The `utils` folder contains core functions implementing our proposed **spatial pattern entropy** computation; 
+    all other folders house R scripts for generating study-specific figures. 
+    All scripts use **relative paths** for data to ensure full project portability.
 
 3.  Run the R scripts in the corresponding folder to generate subfigures and assemble the final composite figure.
 
