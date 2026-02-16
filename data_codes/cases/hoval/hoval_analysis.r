@@ -133,10 +133,12 @@ fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
 
-fig_asso_l = readr::read_rds("./cases/hoval/asso_l.rds") |> 
+loadNamespace("sf")
+asso_l = readr::read_rds("./cases/hoval/asso_l.rds")
+fig_asso_l =  asso_l |> 
   tmap::tm_shape() +
   tmap::tm_polygons(
-    fill = var_combn, col = "grey40",
+    fill = names(sf::st_drop_geometry(asso_l)), col = "grey40",
     fill.scale = tmap::tm_scale(values = c("#c7e9b4",
                                            "#7fcdbb",
                                            "#41b6c4",
