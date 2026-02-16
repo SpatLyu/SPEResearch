@@ -48,9 +48,9 @@ The folder is organized by case studies and corresponding figures:
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
-│   ├── symbolize.r
-│   ├── infotheo.r
-│   └── naturedetector.r
+│   ├── symbolize.r                # Symbolic Dynamics
+│   ├── infotheo.r                 # Information-Theoretic Measures
+│   └── naturedetector.r           # Nature of Spatial Association
 |
 └── README.md
 ```
