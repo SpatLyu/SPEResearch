@@ -75,31 +75,6 @@ asso_g = tibble::tibble(var = var_combn,
                       var = forcats::fct_relevel(var,var_combn))
 readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
 
-asso_l = purrr::map_dfc(var_indices_combn,
-                        \(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
-  purrr::set_names(var_combn) |> 
-  sf::st_set_geometry(sf::st_geometry(colu))
-
-fig_asso_l = tmap::tm_shape(asso_l) +
-  tmap::tm_polygons(
-    fill = var_combn, col = "grey40",
-    fill.scale = tmap::tm_scale(values = c("#c7e9b4",
-                                           "#7fcdbb",
-                                           "#41b6c4",
-                                           "#2c7fb8",
-                                           "#253494"),
-                                n = 5, style = "jenks",
-                                label.na = "Embedding deficit"),
-    fill.legend = tmap::tm_legend(title = "")
-  ) +
-  tmap::tm_layout(
-    panel.label.fontfamily = "serif",
-    panel.label.size = 2.95,
-    legend.text.size = 1.75
-  )
-tmap::tmap_save(fig_asso_l,"./cases/hoval/hoval_local_asso.png",
-                width = 6.5, height = 9.05, dpi = 300)
-
 # asso_g |> 
 #   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
 #   dplyr::select(var1, var2, mi, asso, cor) |> 
@@ -117,6 +92,12 @@ tmap::tmap_save(fig_asso_l,"./cases/hoval/hoval_local_asso.png",
 #     cor  = "correlation"
 #   ) |>  
 #   gt::as_latex()
+
+asso_l = purrr::map_dfc(var_indices_combn,
+                        \(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
+  purrr::set_names(var_combn) |> 
+  sf::st_set_geometry(sf::st_geometry(colu))
+readr::write_rds(asso_l,"./cases/hoval/asso_l.rds")
 
 fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   dplyr::select(var, pro_p, inh_p) |> 
@@ -151,3 +132,24 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
 fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
                     "./cases/hoval/global_signal.png")
+
+fig_asso_l = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
+  tmap::tm_shape() +
+  tmap::tm_polygons(
+    fill = var_combn, col = "grey40",
+    fill.scale = tmap::tm_scale(values = c("#c7e9b4",
+                                           "#7fcdbb",
+                                           "#41b6c4",
+                                           "#2c7fb8",
+                                           "#253494"),
+                                n = 5, style = "jenks",
+                                label.na = "Embedding deficit"),
+    fill.legend = tmap::tm_legend(title = "")
+  ) +
+  tmap::tm_layout(
+    panel.label.fontfamily = "serif",
+    panel.label.size = 2.95,
+    legend.text.size = 1.75
+  )
+tmap::tmap_save(fig_asso_l,"./cases/hoval/hoval_local_asso.png",
+                width = 6.5, height = 9.05, dpi = 300)
