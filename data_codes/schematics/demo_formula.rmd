@@ -1,6 +1,5 @@
 ---
 title: "demo formula"
-author: "Yangyang LEI & Wenbo LYU"
 output: 
   officedown::rdocx_document:
     mapstyles:
