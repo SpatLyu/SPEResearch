@@ -102,8 +102,7 @@ source("./schematics/symbols.r")
 1.  Generate synthetic demo data (Figure 2a).
 2.  Demonstrate FNN methodology and generate corresponding plot (Figure 2b).
 3.  Illustrate symbolic dynamics pattern recording (Figure 2c).
-4.  Compute entropy, mutual information (Figure 2d), 
-            normalized mutual information, and association types (Figure 2e).
+4.  Compute entropy, mutual information (Figure 2d), normalized mutual information, and association types (Figure 2e).
 
 **Reproduce with**:
 
