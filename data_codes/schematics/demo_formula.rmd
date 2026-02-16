@@ -24,5 +24,5 @@ I(x;y) = H(x) + H(y) - H(x,y) = 1.302
 $$
 
 $$
-Asso(x;y) = \frac{I(x;y)}{\text{min}\left[{H(x),H(y)}\right]}  = 0.476
+I_\text{Normalized}(x;y) = \frac{I(x;y)}{\text{min}\left[{H(x),H(y)}\right]}  = 0.476
 $$
