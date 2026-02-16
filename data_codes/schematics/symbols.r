@@ -111,18 +111,6 @@ Px = apply(Sx[,c(1,4)], 1, GenSymbolicPatterns)
 Py = apply(Sy[,c(1,4)], 1, GenSymbolicPatterns)
 Pz = apply(Sz[,c(1,4)], 1, GenSymbolicPatterns)
 
-table(Px) / length(Px)
-table(Py) / length(Py)
-table(Pz) / length(Pz)
-
-infotheo::entropy(Px)
-infotheo::entropy(Py)
-infotheo::entropy(Pz)
-
-infotheo::mutinformation(Px,Py)
-infotheo::mutinformation(Px,Pz)
-infotheo::mutinformation(Py,Pz)
-
 # ps = obs
 # terra::values(ps[[1]]) = Px
 # terra::values(ps[[2]]) = Py
@@ -143,7 +131,7 @@ obsp = tibble::tibble(x = Px,
   dplyr::mutate(
     pattern = forcats::fct_relevel(pattern, 
         c("11", "12", "13", "21", "22", "23", "31", "32", "33")),
-    pattern_arrow = dplyr::case_match(
+    pattern_arrow = dplyr::recode_values(
         pattern,
         "11" ~ "\u21d8\u21d8",   # ⇘⇘
         "12" ~ "\u21d8\u21d2",   # ⇘⇒
@@ -176,7 +164,7 @@ fig_p = ggplot2::ggplot(obsp, ggplot2::aes(x = pattern_arrow, y = prob, fill = v
     y = "Probability",
     fill = NULL
   ) +
-  ggplot2::theme_bw(base_size = 20, base_family = "serif") +
+  ggplot2::theme_bw(base_family = "serif", base_size = 15) +
   ggplot2::theme(
     panel.grid.minor = ggplot2::element_blank(),
     legend.position = "none",  
