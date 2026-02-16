@@ -94,7 +94,10 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
     ggplot2::facet_wrap(~var, ncol = 1) +
     ggplot2::scale_fill_manual(
       name = "",
-      values = c("promote" = "#f37252", "inhibit" = "#7ecdd2")
+      values = c("promote" = "#8cced4", 
+                 "inhibit" = "#c3e0b1")
+      # values = c("promote" = "#f37252", 
+      #            "inhibit" = "#7ecdd2")
     ) +
     ggplot2::theme_void(base_family = "serif") +
     ggplot2::theme(
