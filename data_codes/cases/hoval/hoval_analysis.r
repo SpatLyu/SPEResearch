@@ -12,7 +12,11 @@ plot(colu)
 map_colu = tmap::tm_shape(colu) +
   tmap::tm_polygons(
     fill = c("hoval", "inc", "crime"), col = "grey40",
-    fill.scale = tmap::tm_scale(values = "-matplotlib.rd_yl_bu",
+    fill.scale = tmap::tm_scale(values = c("#c7e9b4",
+                                           "#7fcdbb",
+                                           "#41b6c4",
+                                           "#2c7fb8",
+                                           "#253494"),
                                 n = 5, style = "jenks"),
     fill.legend = tmap::tm_legend(title = "")
   ) +
