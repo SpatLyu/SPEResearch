@@ -111,18 +111,6 @@ Px = apply(Sx[,c(1,4)], 1, GenSymbolicPatterns)
 Py = apply(Sy[,c(1,4)], 1, GenSymbolicPatterns)
 Pz = apply(Sz[,c(1,4)], 1, GenSymbolicPatterns)
 
-table(Px) / length(Px)
-table(Py) / length(Py)
-table(Pz) / length(Pz)
-
-infotheo::entropy(Px)
-infotheo::entropy(Py)
-infotheo::entropy(Pz)
-
-infotheo::mutinformation(Px,Py)
-infotheo::mutinformation(Px,Pz)
-infotheo::mutinformation(Py,Pz)
-
 # ps = obs
 # terra::values(ps[[1]]) = Px
 # terra::values(ps[[2]]) = Py
