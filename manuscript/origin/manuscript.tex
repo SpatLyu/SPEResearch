@@ -108,7 +108,7 @@ Information Theory \sep Symbolic Dynamics \sep Spatial Pattern \sep Spatial Entr
 
 \linenumbers
 
-\section{Introduction}
+\section{Introduction}\label{sec1}
 
 The remainder of this manuscript is structured as follows: Section~\ref{sec2} outlines the theoretical foundations and methodology of the proposed SPE method, including its rationale and validation design. Section~\ref{sec3} reports the experimental results from synthetic and real-world datasets. Section~\ref{sec4} discusses key findings, and Section~\ref{sec5} concludes this study.
 
@@ -116,16 +116,64 @@ The remainder of this manuscript is structured as follows: Section~\ref{sec2} ou
 
 \subsection{Spatial pattern entropy}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure1.png}
+\caption{Workflow for computing spatial pattern entropy.}
+\label{fig_workflow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure2.png}
+\caption{An example illustrating the computation of spatial pattern entropy.
+\textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
+\textbf{b} FNN analysis of variables $x$ and $y$ with identical FNN ratios.
+\textbf{c} Symbolic transition patterns of variables $x$ and $y$.
+\textbf{d} Individual and joint entropy calculations.
+\textbf{e} Mutual information and pattern association strength (quantified by normalized mutual information), and association type determination.}
+\label{fig_demo}
+\end{figure}
+
 \subsection{Validation strategy and experimental design}
 
 \section{Results}\label{sec3} 
 
 \subsection{Performance on synthetic experiment}\label{benchmark}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure3.png}
+\caption{Comparison of spatial pattern entropy, geographical detector, and Pearson correlation coefficient in quantifying spatial associations on the synetic dataset. 
+\textbf{a} Generation mechanisms of three spatial variables $x1$, $x2$, and $x3$. 
+\textbf{b} Spatial distributions of the three variables $x1$, $x2$, and $x3$ generated according to panel \textbf{a}. 
+\textbf{c} Exploration of the absolute strength of spatial association among the simulated variables $x1$, $x2$, and $x3$. The pattern association is calculated using the normalized mutual information from the proposed spatial pattern entropy, the power of determinant quantifies spatial associations via the geographical detector, and the correlation represents the results of the Pearson correlation coefficient.}
+\label{fig_benchmark}
+\end{figure}
+
+
 \subsection{Urban morphology dynamics of shanghai}\label{case_ntl}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure4.png}
+\caption{Comparison of different spatial entropy measures in quantifying the complexity of spatial data using Shanghai night-time light data as an example.
+\textbf{a} Maps of average night-time light intensity in Shanghai for the years 2005, 2010, 2015, and 2020.
+\textbf{b} Comparison of the complexity of Shanghai night-time light intensity from 2000 to 2024. Discrete entropy is Shannon entropy calculated after discretizing the data into 10 classes using the natural breaks method; symbolic entropy is Shannon entropy calculated after binarizing a \(7 \times 7\) neighborhood window by median value and summing the results.}
+\label{fig_case_ntl}
+\end{figure}
 
 \subsection{Spatial association of housing value, income, and crime in columbus neighborhoods}\label{case_hoval}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure5.png}
+\caption{Demonstration of the ability of spatial pattern entropy to quantify spatial association using the \textit{hoval}, \textit{inc}, and \textit{crime} variables from the Columbus, OH spatial analysis dataset.
+\textbf{a} Maps of the \textit{hoval}, \textit{inc}, and \textit{crime} variables in the Columbus, OH spatial analysis dataset.
+\textbf{b} Proportions of identical (positive association) and opposite (negative association) sign change patterns among the three variables \textit{hoval}, \textit{inc}, and \textit{crime}.
+\textbf{c} Local spatial association strength of the three variables \textit{hoval}, \textit{inc}, and \textit{crime} quantified by spatial pattern entropy.}
+\label{fig_case_hoval}
+\end{figure}
 
 \section{Discussion}\label{sec4} 
 
@@ -138,11 +186,11 @@ No conflict of interest exists in this manuscript.
 \section*{Data availability statement}
 
 All data and codes supporting the findings of this study are publicly available at \\
-\url{https://figshare.com/s/a1a9af2cafdf33581c55}. 
+\url{https://figshare.com/s/250c379a89b0c906a080}. 
 % A high-performance and concurrency-enabled C++ implementation of the GCMC method is provided, which is wrapped as an R package named \texttt{spEDM} to support user-friendly access and integration with spatial empirical dynamic modeling workflows. The package is available at \url{https://github.com/stscl/spEDM}.
 
 % All data and codes supporting the findings of this study are publicly available at \\
-% \url{https://github.com/SpatLyu/GCMC_IJGIS}.
+% \url{https://github.com/SpatLyu/InfoSPResearch}.
 
 % \section*{Funding}
 
