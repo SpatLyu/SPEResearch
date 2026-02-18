@@ -157,12 +157,11 @@ The remainder of this manuscript is structured as follows: Section~\ref{sec2} ou
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure4.png}
-\caption{An example illustrating the computation of spatial pattern entropy.
-\textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
-\textbf{b} FNN analysis of variables $x$ and $y$ with identical FNN ratios.}
+\caption{Comparison of different spatial entropy measures in quantifying the complexity of spatial data using Shanghai night-time light data as an example.
+\textbf{a} Maps of average night-time light intensity in Shanghai for the years 2005, 2010, 2015, and 2020.
+\textbf{b} Comparison of the complexity of Shanghai night-time light intensity from 2000 to 2024. Discrete entropy is Shannon entropy calculated after discretizing the data into 10 classes using the natural breaks method; symbolic entropy is Shannon entropy calculated after binarizing a \(7 \times 7\) neighborhood window by median value and summing the results.}
 \label{fig_case_ntl}
 \end{figure}
-
 
 \subsection{Spatial association of housing value, income, and crime in columbus neighborhoods}\label{case_hoval}
 
