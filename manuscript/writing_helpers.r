@@ -41,17 +41,20 @@ doi2bib("10.1080/24694452.2023.2223700")       # Information Consistency-Based M
 doi2bib("10.1111/tgis.12315")                  # Boltzmann entropy for Point Patterns
 doi2bib("10.3390/e23121616")                   # Boltzmann entropy for landscape gradient
 
-doi2bib("10.2307/1912791")                # Granger Test
-doi2bib("10.1111/pirs.12144")             # Spatial Granger Test
-doi2bib("10.1103/PhysRevLett.85.461")     # Transfer Entropy
-doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
-doi2bib("10.1103/PhysRevLett.88.174102")  # Permutation Entropy
-doi2bib("10.1016/j.chaos.2020.109962")    # Permutation Transition Entropy
-doi2bib("10.1073/pnas.2423297122")        # Integrated Information Decomposition
-doi2bib("10.1038/s41467-024-53373-4")     # Synergistic-Unique-Redundant Decomposition of Causality
-doi2bib("10.1103/PhysRevLett.95.244101")  # Liang-Kleeman information flow 1
-doi2bib("10.1103/PhysRevE.78.031113")     # Liang-Kleeman information flow 2
-doi2bib("10.1103/PhysRevE.94.052201")     # Liang-Kleeman information flow 3
+doi2bib("10.2307/1912791")                   # Granger Test
+doi2bib("10.1111/pirs.12144")                # Spatial Granger Test
+doi2bib("10.1103/PhysRevLett.85.461")        # Transfer Entropy
+doi2bib("10.1103/PhysRevLett.100.158101")    # Symbolic Transfer Entropy
+doi2bib("10.1103/PhysRevLett.88.174102")     # Permutation Entropy
+doi2bib("10.1016/j.chaos.2020.109962")       # Permutation Transition Entropy
+doi2bib("10.1073/pnas.88.6.2297")            # Approximate Entropy
+doi2bib("10.1152/ajpheart.2000.278.6.H2039") # Sample Entropy
+doi2bib("10.1073/pnas.2423297122")           # Integrated Information Decomposition
+doi2bib("10.1038/s41467-024-53373-4")        # Synergistic-Unique-Redundant Decomposition of Causality
+doi2bib("10.1103/PhysRevLett.95.244101")     # Liang-Kleeman information flow 1
+doi2bib("10.1103/PhysRevE.78.031113")        # Liang-Kleeman information flow 2
+doi2bib("10.1103/PhysRevE.94.052201")        # Liang-Kleeman information flow 3
+
 
 doi2bib("10.1073/pnas.1819449116")       # pattern causality 1
 doi2bib("10.1073/pnas.1918269117")       # pattern causality 2
