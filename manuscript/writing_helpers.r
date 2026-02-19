@@ -47,6 +47,7 @@ doi2bib("10.1103/PhysRevLett.85.461")     # Transfer Entropy
 doi2bib("10.1103/PhysRevLett.100.158101") # Symbolic Transfer Entropy
 doi2bib("10.1103/PhysRevLett.88.174102")  # Permutation Entropy
 doi2bib("10.1016/j.chaos.2020.109962")    # Permutation Transition Entropy
+doi2bib("10.1073/pnas.88.6.2297")         # Approximate Entropy
 doi2bib("10.1073/pnas.2423297122")        # Integrated Information Decomposition
 doi2bib("10.1038/s41467-024-53373-4")     # Synergistic-Unique-Redundant Decomposition of Causality
 doi2bib("10.1103/PhysRevLett.95.244101")  # Liang-Kleeman information flow 1
