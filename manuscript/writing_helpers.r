@@ -21,8 +21,8 @@
 
 
 # references: doi -> bibtex
-doi2bib = \(doi,style = "nature"){
-  return(rcrossref::cr_cn(dois = doi, style = style, format = "bibtex"))
+doi2bib = \(doi){
+  return(rcrossref::cr_cn(dois = doi, format = "bibtex"))
 }
 
 doi2bib("10.1098/rspl.1895.0041")           # pearson correlation
