@@ -141,6 +141,18 @@ Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial lo
 
 \noindent where $\{\mathbf{s}_{i_1},\dots,\mathbf{s}_{i_m}\}$ denotes the ordered spatial neighborhood associated with location $\mathbf{s}_i$. 
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure2.png}
+\caption{An example illustrating the computation of spatial pattern entropy.
+\textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
+\textbf{b} FNN analysis of variables $x$ and $y$ with identical FNN ratios.
+\textbf{c} Symbolic transition patterns of variables $x$ and $y$.
+\textbf{d} Individual and joint entropy calculations.
+\textbf{e} Mutual information and pattern association strength (quantified by normalized mutual information), and association type determination.}
+\label{fig_demo}
+\end{figure}
+
 For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 
 \begin{equation}\label{eq_diff}
@@ -218,18 +230,6 @@ At the local level, the local mutual information (LMI) for each spatial unit is 
 \end{equation}
 
 \noindent which quantifies the strength of local structural association between variables. Positive values indicate local concordance, whereas negative values indicate local structural divergence.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure2.png}
-\caption{An example illustrating the computation of spatial pattern entropy.
-\textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
-\textbf{b} FNN analysis of variables $x$ and $y$ with identical FNN ratios.
-\textbf{c} Symbolic transition patterns of variables $x$ and $y$.
-\textbf{d} Individual and joint entropy calculations.
-\textbf{e} Mutual information and pattern association strength (quantified by normalized mutual information), and association type determination.}
-\label{fig_demo}
-\end{figure}
 
 \subsection{Validation strategy and experimental design}
 
