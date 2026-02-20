@@ -98,7 +98,7 @@ source("./utils/naturedetector.r")
 
 pat = infosp_symbolize(sim,
                        names(sim),
-                       E = 3) 
+                       E = 4) 
 pat = pat[apply(pat,1,\(.x) all(!is.na(.x))),,drop = FALSE]  
 
 pattern = gen_pat_matrix(pat,1,2)
