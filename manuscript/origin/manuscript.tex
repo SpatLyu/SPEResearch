@@ -133,17 +133,11 @@ The overall computational procedure of spatial pattern entropy is illustrated in
 \label{fig_workflow}
 \end{figure}
 
-
-Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations 
-$\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space 
-reconstruction is performed to incorporate neighborhood context. Given an embedding 
-dimension $m$ and a predefined spatial embedding scheme, the reconstructed state vector is defined as
-\begin{equation}
+Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to incorporate neighborhood context. Given an embedding dimension $m$ and a predefined spatial embedding scheme, the reconstructed state vector is defined as
+\begin{equation}\label{eq_embed}
 \mathbf{X}_i = \big[ Z(\mathbf{s}_{i_1}), Z(\mathbf{s}_{i_2}), \dots, Z(\mathbf{s}_{i_m}) \big],
 \end{equation}
-where $\{\mathbf{s}_{i_1},\dots,\mathbf{s}_{i_m}\}$ denotes the ordered spatial neighborhood 
-associated with location $\mathbf{s}_i$. This embedding transforms the original scalar field 
-into a set of local structural state vectors.
+\noident where $\{\mathbf{s}_{i_1},\dots,\mathbf{s}_{i_m}\}$ denotes the ordered spatial neighborhood associated with location $\mathbf{s}_i$. 
 
 For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 \begin{equation}
