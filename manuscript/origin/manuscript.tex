@@ -166,16 +166,14 @@ yielding a symbolic pattern vector
 \boldsymbol{\pi}_i = \big[ \sigma_{i,1}, \sigma_{i,2}, \dots, \sigma_{i,m-1} \big].
 \end{equation}
 
-The set of all distinct symbolic patterns is denoted by $\mathcal{P}$.
-
-Let $p(\pi)$ denote the empirical probability of observing pattern 
-$\pi \in \mathcal{P}$ over the study area,
+Let $\mathcal{P}$ denote the set of all distinct symbolic patterns. The empirical probability of observing a specific pattern $\pi \in \mathcal{P}$ over the study area is defined as
 
 \begin{equation}\label{eq_probability}
-p(\pi) = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}(\boldsymbol{\pi}_i = \pi),
+p(\pi) = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1}\!\left( \boldsymbol{\pi}_i = \pi \right),
 \end{equation}
 
-\noindent where $N$ is the number of spatial units and $\mathbf{1}(\cdot)$ is the indicator function.
+\noindent where $N$ denotes the total number of spatial units, $\boldsymbol{\pi}_i$ is the symbolic pattern associated with location $i$, and $\mathbf{1}(\cdot)$ represents the indicator function, which equals 1 when the condition is satisfied and 0 otherwise.
 
 The global spatial pattern entropy is defined as
 
