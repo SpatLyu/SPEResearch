@@ -25,7 +25,7 @@ fig_sim =  sim.df |>
                              levels = c("simx", "simy"),
                              labels = c("x", "y"))) |>  
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = val)) +
-  ggplot2::geom_tile(color = "white", size = 0.8) +
+  ggplot2::geom_tile(color = "white", linewidth = 0.8) +
   ggplot2::facet_wrap(~var, nrow = 1) +
   ggplot2::scale_fill_manual(
     values = c("#c7e9b4","#7fcdbb","#41b6c4","#2c7fb8","#253494"), 
