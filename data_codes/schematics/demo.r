@@ -51,11 +51,14 @@ ggview::save_ggplot(fig_sim + ggview::canvas(6.05,2.75,dpi = 300),
                     "./schematics/sim_demo.png")
 
 fig_fnn = tibble::tibble(
-  E = 2:5,
+  E = 1:4,
   fnn_x = spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx)),
   fnn_y = spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
 ) |> 
-  ggplot2::ggplot(ggplot2::aes(x = E, y = fnn)) +
+  tidyr::pivot_longer(cols = c(fnn_x, fnn_y),
+                      names_to = "var", 
+                      values_to = "fnn") |> 
+  ggplot2::ggplot(ggplot2::aes(x = E, y = fnn, color = var)) +
   ggplot2::geom_point(size = 2.5, color = "#6e7fbe") + 
   ggplot2::geom_line(lwd = 1.5, color = "#6e7fbe") +
   ggplot2::scale_x_continuous(name = "Embedding Dimension",
