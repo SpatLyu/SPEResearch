@@ -167,7 +167,7 @@ For each reconstructed vector $\mathbf{X}_i$, successive differences are compute
 \begin{equation}\label{eq_diff}
 \mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
 \quad
-d_{i,k} = Z(\mathbf{s}_{i_{k+1}}) - Z(\mathbf{s}_{i_k}).
+d_{i,k} = \bar{Z}^{(k+1)}(\mathbf{s}_i) - \bar{Z}^{(k)}(\mathbf{s}_i).
 \end{equation}
 
 Each differential component is then symbolically encoded according to its sign,
