@@ -150,19 +150,21 @@ Z(\mathbf{s}_j),
 
 \noindent and $\mathcal{N}^{(k)}(\mathbf{s}_i)$ denotes the set of $k$-th order neighbors of location $\mathbf{s}_i$, and $|\mathcal{N}^{(k)}(\mathbf{s}_i)|$ is the cardinality of that neighborhood set.
 
+The embedding dimension $m$ can be determined by the false nearest neighbors method (FNN), which provides a lower bound for an appropriate embedding dimension \citep{kennel1992fnn}. For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ are shown in Figure~\ref{fig_demo}b. The false nearest neighbors ratio decreases to zero when $m = 3$, indicating that an embedding dimension of three is sufficient to unfold the underlying dynamics. However, in the construction of spatial pattern entropy, the formation of symbolic patterns reduces the effective dimension by one relative to the original embedding, as shown in Eqs.~\ref{eq_diff}--\ref{eq_patvec}. Therefore, in the illustrative example, the embedding dimension is set to $m = 4$ to ensure that the resulting symbolic pattern representation retains a dimension of three.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure2.png}
 \caption{An example illustrating the computation of spatial pattern entropy.
 \textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
-\textbf{b} FNN analysis of variables $x$ and $y$ with identical FNN ratios.
+\textbf{b} False nearest neighbors analysis of variables $x$ and $y$.
 \textbf{c} Symbolic transition patterns of variables $x$ and $y$.
 \textbf{d} Individual and joint entropy calculations.
 \textbf{e} Mutual information and pattern association strength (quantified by normalized mutual information), and association type determination.}
 \label{fig_demo}
 \end{figure}
 
-For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
+To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures ordinal transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated spatial influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 
 \begin{equation}\label{eq_diff}
 \mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
@@ -181,7 +183,7 @@ Each differential component is then symbolically encoded according to its sign,
 \end{cases}
 \end{equation}
 
-yielding a symbolic pattern vector
+yielding a symbolic pattern vector (see Figure~\ref{fig_demo}c for an illustrative example)
 
 \begin{equation}\label{eq_patvec}
 \boldsymbol{\pi}_i = \big[ \sigma_{i,1}, \sigma_{i,2}, \dots, \sigma_{i,m-1} \big].
@@ -196,13 +198,13 @@ p(\pi) = \frac{1}{N} \sum_{i=1}^{N}
 
 \noindent where $N$ denotes the total number of spatial units, $\boldsymbol{\pi}_i$ is the symbolic pattern associated with location $i$, and $\mathbf{1}(\cdot)$ represents the indicator function, which equals 1 when the condition is satisfied and 0 otherwise.
 
-The global spatial pattern entropy is defined as
+The global spatial pattern entropy is defined as (an illustrative example is provided in Figure~\ref{fig_demo}d)
 
 \begin{equation}\label{entropy}
 H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi),
 \end{equation}
 
-For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (equations \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
+For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (Eqs. \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
 
 \begin{equation}\label{eq_mi}
 I = \sum_{\pi^{(1)},\pi^{(2)}} 
@@ -212,33 +214,49 @@ p(\pi^{(1)},\pi^{(2)})
 {p(\pi^{(1)})p(\pi^{(2)})}.
 \end{equation}
 
-To facilitate comparability, a normalized mutual information (NMI) measure is defined as
+Building upon the mutual information defined in Eq.~\ref{eq_mi}, we propose the metric of ``pattern aassociation'' to characterize the interdependence between the underlying spatial processes. To quantify the strength of this association, we employ a normalized mutual information (NMI) measure, defined as
 
 \begin{equation}\label{eq_nmi}
 \text{NMI} = \frac{I}{\max \big( H^{(1)}, H^{(2)} \big)},
 \end{equation}
 
-\noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal SPE values of the two variables. This normalization constrains the association strength to a bounded range.
+\noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal entropies of the symbolic patterns for the two variables. This normalization constrains the association strength to the bounded interval $[0, 1]$.
 
-To characterize the global spatial relationship type, the proportion of spatial units exhibiting identical symbolic patterns is computed:
+Beyond strength, the pattern association is categorized into \textit{positive}, \textit{negative} and \textit{dark} types, determined by the alignment of the ordinal pattern pairs (see Figure~\ref{fig_demo}e for an illustrative example). Specifically, identical pattern encodings indicate a positive association, corresponding to synchronous dynamics, whereas inverse configurations, such as opposing ordinal symbols $1 \leftrightarrow 3$, signify a negative association. To distinguish these situations, we define the proportions of identical and inverse pattern pairs as
 
 \begin{equation}\label{eq_natureofassociation}
-R = \frac{1}{N} \sum_{i=1}^{N} 
-\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big).
+R_{\mathrm{pos}} = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big),
+\qquad
+R_{\mathrm{neg}} = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \tilde{\boldsymbol{\pi}}_i^{(2)} \big),
 \end{equation}
 
-A predominance of matching patterns indicates a positive global spatial relationship, whereas a predominance of mismatched patterns suggests a negative relationship.
+\noindent where $\tilde{\boldsymbol{\pi}}_i^{(2)}$ denotes the inverse configuration of $\boldsymbol{\pi}_i^{(2)}$, obtained by reversing the ordinal symbols such that $1 \leftrightarrow 3$ and $2$ remains unchanged. 
 
-At the local level, the local mutual information (LMI) for each spatial unit is defined as
+The pattern association type is then determined as follows. When $R_{\mathrm{pos}} > R_{\mathrm{neg}}$, the association is classified as positive. When $R_{\mathrm{pos}} < R_{\mathrm{neg}}$, the association is classified as negative. Otherwise, when $R_{\mathrm{pos}} = R_{\mathrm{neg}}$, the interaction is characterized as a dark association, consistent with the notion of dark causality described in \cite{stavroglou2020pattern_causality2}.
+
+In addition to the global characterization of pattern association, a local measure can be derived based on local mutual information (LMI), thereby extending the framework to a local version of spatial association. Specifically, for each spatial unit, the local pattern association strength is defined as
 
 \begin{equation}\label{eq_lmi}
-\text{LMI}_i = 
+\mathrm{LPA}_i = 
 \log 
 \frac{p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)}
 {p\big(\boldsymbol{\pi}_i^{(1)}\big)p\big(\boldsymbol{\pi}_i^{(2)}\big)},
 \end{equation}
 
-\noindent which quantifies the strength of local structural association between variables. Positive values indicate local concordance, whereas negative values indicate local structural divergence.
+\noindent where $p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)$ denotes the joint probability of the paired symbolic patterns at location $i$, and $p\big(\boldsymbol{\pi}_i^{(1)}\big)$ and $p\big(\boldsymbol{\pi}_i^{(2)}\big)$ are the corresponding marginal probabilities.
+
+The local pattern association $\mathrm{LPA}_i$ may take negative values when the joint occurrence probability of the paired patterns is smaller than that expected under independence. Such negative values indicate local structural repulsion or under representation rather than simple inverse alignment \citep{varley2025infotheo}. Therefore, at the local scale, we focus on the magnitude of structural dependence and do not further distinguish the association type into positive, negative or dark categories.
+
+An important property of this formulation is that the expectation of the local pattern association over all spatial units equals the global pattern association. That is,
+
+\begin{equation}\label{eq_expectation}
+\mathbb{E}\big[\mathrm{LPA}_i\big] = 
+I\big(\boldsymbol{\pi}^{(1)};\boldsymbol{\pi}^{(2)}\big),
+\end{equation}
+
+\noindent which ensures theoretical consistency between the local and global measures and provides a coherent multiscale description of spatial pattern association.
 
 \subsection{Validation strategy and experimental design}
 
