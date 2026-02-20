@@ -150,7 +150,8 @@ d_{i,k} = Z(\mathbf{s}_{i_{k+1}}) - Z(\mathbf{s}_{i_k}).
 \end{equation}
 
 Each differential component is then symbolically encoded according to its sign,
-\begin{equation}
+
+\begin{equation}\label{eq_sign}
 \sigma_{i,k} =
 \begin{cases}
 3, & d_{i,k} > 0, \\
@@ -158,10 +159,13 @@ Each differential component is then symbolically encoded according to its sign,
 1, & d_{i,k} < 0,
 \end{cases}
 \end{equation}
+
 yielding a symbolic pattern vector
-\begin{equation}
+
+\begin{equation}\label{eq_patvec}
 \boldsymbol{\pi}_i = \big[ \sigma_{i,1}, \sigma_{i,2}, \dots, \sigma_{i,m-1} \big].
 \end{equation}
+
 The set of all distinct symbolic patterns is denoted by $\mathcal{P}$.
 
 \subsubsection*{Univariate spatial pattern entropy}
