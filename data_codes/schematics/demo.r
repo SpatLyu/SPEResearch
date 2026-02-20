@@ -78,7 +78,8 @@ fig_fnn = tibble::tibble(
   ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
     legend.position = "inside",
-    legend.justification = c("right","top"),
+    legend.justification = c(0.9,0.95),
+    #legend.justification = c("right","top"),
     legend.direction = "vertical", #"horizontal"   
     legend.text = ggplot2::element_text(size = 15),    
     legend.background = ggplot2::element_blank(),
