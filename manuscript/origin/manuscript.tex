@@ -124,6 +124,98 @@ By bridging nonlinear dynamics and information theory within a spatial analytica
 
 \subsection{Spatial pattern entropy}
 
+Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations 
+$\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space 
+reconstruction is performed to incorporate neighborhood context. Given an embedding 
+dimension $m$ and a predefined spatial embedding scheme, the reconstructed state vector is defined as
+\begin{equation}
+\mathbf{X}_i = \big[ Z(\mathbf{s}_{i_1}), Z(\mathbf{s}_{i_2}), \dots, Z(\mathbf{s}_{i_m}) \big],
+\end{equation}
+where $\{\mathbf{s}_{i_1},\dots,\mathbf{s}_{i_m}\}$ denotes the ordered spatial neighborhood 
+associated with location $\mathbf{s}_i$. This embedding transforms the original scalar field 
+into a set of local structural state vectors.
+
+For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
+\begin{equation}
+\mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
+\quad
+d_{i,k} = Z(\mathbf{s}_{i_{k+1}}) - Z(\mathbf{s}_{i_k}).
+\end{equation}
+Each differential component is then symbolically encoded according to its sign,
+\begin{equation}
+\sigma_{i,k} =
+\begin{cases}
++1, & d_{i,k} > 0, \\
+0,  & d_{i,k} = 0, \\
+-1, & d_{i,k} < 0,
+\end{cases}
+\end{equation}
+yielding a symbolic pattern vector
+\begin{equation}
+\boldsymbol{\pi}_i = \big[ \sigma_{i,1}, \sigma_{i,2}, \dots, \sigma_{i,m-1} \big].
+\end{equation}
+The set of all distinct symbolic patterns is denoted by $\mathcal{P}$.
+
+\subsubsection*{Univariate spatial pattern entropy}
+
+Let $p(\pi)$ denote the empirical probability of observing pattern 
+$\pi \in \mathcal{P}$ over the study area,
+\begin{equation}
+p(\pi) = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}(\boldsymbol{\pi}_i = \pi),
+\end{equation}
+where $N$ is the number of spatial units and $\mathbf{1}(\cdot)$ is the indicator function.
+The global Spatial Pattern Entropy (SPE) is defined as
+\begin{equation}
+H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi),
+\end{equation}
+which quantifies the structural complexity of the spatial field through the diversity 
+of symbolic patterns.
+
+\subsubsection*{Bivariate association and normalized mutual information}
+
+For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, 
+symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ 
+are constructed separately following the above procedure. 
+Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. 
+The mutual information between the two variables is defined as
+\begin{equation}
+I = \sum_{\pi^{(1)},\pi^{(2)}} 
+p(\pi^{(1)},\pi^{(2)}) 
+\log 
+\frac{p(\pi^{(1)},\pi^{(2)})}
+{p(\pi^{(1)})p(\pi^{(2)})}.
+\end{equation}
+
+To facilitate comparability, a normalized mutual information (NMI) measure is defined as
+\begin{equation}
+\text{NMI} = \frac{I}{\max \big( H^{(1)}, H^{(2)} \big)},
+\end{equation}
+where $H^{(1)}$ and $H^{(2)}$ denote the marginal SPE values of the two variables.
+This normalization constrains the association strength to a bounded range.
+
+\subsubsection*{Global relationship type and local association}
+
+To characterize the global spatial relationship type, the proportion of spatial units 
+exhibiting identical symbolic patterns is computed:
+\begin{equation}
+R = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big).
+\end{equation}
+A predominance of matching patterns indicates a positive global spatial relationship, 
+whereas a predominance of mismatched patterns suggests a negative relationship.
+
+At the local level, the Local Mutual Information (LMI) for each spatial unit is defined as
+\begin{equation}
+\text{LMI}_i = 
+\log 
+\frac{p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)}
+{p\big(\boldsymbol{\pi}_i^{(1)}\big)p\big(\boldsymbol{\pi}_i^{(2)}\big)},
+\end{equation}
+which quantifies the strength of local structural association between variables. 
+Positive values indicate local concordance, whereas negative values indicate local structural divergence.
+
+
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure1.png}
