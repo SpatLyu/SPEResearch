@@ -124,8 +124,7 @@ By bridging nonlinear dynamics and information theory within a spatial analytica
 
 \subsection{Spatial pattern entropy}
 
-The overall computational procedure of spatial pattern entropy is illustrated in 
-Figure~\ref{fig_workflow}, which consists of three sequential components. Starting from a continuous spatial data, the method first reconstructs local state vectors to represent spatial configurations rather than isolated observations. Differences are then computed along the ordered embedding to characterize directional variation. The resulting differential components are encoded into ascending, descending, or stationary symbols, forming a spatial pattern vector for each spatial unit. Finally, information theoretic measures are derived from the distribution of these pattern vectors to quantify structural complexity and intervariable association.
+The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from a continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{gao2023gccm,zhang2025gpc}, thereby transforming isolated observations into local structural state vectors. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
 
 \begin{figure}[htbp]
 \centering
@@ -133,6 +132,7 @@ Figure~\ref{fig_workflow}, which consists of three sequential components. Starti
 \caption{Workflow for computing spatial pattern entropy.}
 \label{fig_workflow}
 \end{figure}
+
 
 Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations 
 $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space 
