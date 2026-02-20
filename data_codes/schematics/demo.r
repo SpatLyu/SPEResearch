@@ -59,14 +59,19 @@ fig_fnn = tibble::tibble(
                       names_to = "var", 
                       values_to = "fnn") |> 
   ggplot2::ggplot(ggplot2::aes(x = E, y = fnn, color = var)) +
-  ggplot2::geom_point(size = 2.5, color = "#6e7fbe") + 
-  ggplot2::geom_line(lwd = 1.5, color = "#6e7fbe") +
+  ggplot2::geom_point(size = 2.5) + 
+  ggplot2::geom_line(lwd = 1.5) +
   ggplot2::scale_x_continuous(name = "Embedding Dimension",
-                              breaks = 2:5,
-                              limits = c(2,5)) +
+                              breaks = 1:4,
+                              limits = c(1,4)) +
   ggplot2::scale_y_continuous(name = "FNN Ratio",
                               breaks = seq(0,0.65,by = 0.1),
                               limits = c(0,0.65)) +
+  ggplot2::scale_color_manual(
+    name = "",
+    values = c("fnn_x" = "#6e7fbe",
+               "fnn_y" = "#07c0c5")
+  ) +
   ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
     axis.text.x = ggplot2::element_text(size = 15),
