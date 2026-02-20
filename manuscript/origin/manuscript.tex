@@ -125,13 +125,7 @@ By bridging nonlinear dynamics and information theory within a spatial analytica
 \subsection{Spatial pattern entropy}
 
 The overall computational procedure of spatial pattern entropy is illustrated in 
-Figure~\ref{fig_workflow}. The framework consists of four sequential components: 
-(1) spatial phase space reconstruction to incorporate neighborhood context, 
-(2) differential transformation within each reconstructed embedding, 
-(3) symbolic encoding of local structural variations into discrete pattern vectors, 
-and (4) information theoretic quantification based on the empirical distribution of symbolic patterns. 
-
-Starting from a continuous spatial data, the method first reconstructs local state vectors to represent spatial configurations rather than isolated observations. Differences are then computed along the ordered embedding to characterize directional variation. The resulting differential components are encoded into ascending, descending, or stationary symbols, forming a spatial pattern vector for each spatial unit. Finally, information theoretic measures are derived from the distribution of these pattern vectors to quantify structural complexity and intervariable association.
+Figure~\ref{fig_workflow}, which consists of three sequential components. Starting from a continuous spatial data, the method first reconstructs local state vectors to represent spatial configurations rather than isolated observations. Differences are then computed along the ordered embedding to characterize directional variation. The resulting differential components are encoded into ascending, descending, or stationary symbols, forming a spatial pattern vector for each spatial unit. Finally, information theoretic measures are derived from the distribution of these pattern vectors to quantify structural complexity and intervariable association.
 
 \begin{figure}[htbp]
 \centering
