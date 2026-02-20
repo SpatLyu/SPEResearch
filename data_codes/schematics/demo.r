@@ -58,6 +58,9 @@ fig_fnn = tibble::tibble(
   tidyr::pivot_longer(cols = c(fnn_x, fnn_y),
                       names_to = "var", 
                       values_to = "fnn") |> 
+  dplyr::mutate(var = factor(var,
+                             levels = c("fnn_x", "fnn_y"),
+                             labels = c("x","y"))) |> 
   ggplot2::ggplot(ggplot2::aes(x = E, y = fnn, color = var)) +
   ggplot2::geom_point(size = 2.5) + 
   ggplot2::geom_line(lwd = 1.5) +
@@ -69,12 +72,13 @@ fig_fnn = tibble::tibble(
                               limits = c(0,0.65)) +
   ggplot2::scale_color_manual(
     name = "",
-    values = c("fnn_x" = "#6e7fbe",
-               "fnn_y" = "#07c0c5")
+    values = c("x" = "#6e7fbe",
+               "y" = "#07c0c5")
   ) +
   ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
-    legend.position = c("right","top"),
+    legend.position = "inside",
+    legend.justification = c("right","top"),
     legend.direction = "vertical", #"horizontal"   
     legend.text = ggplot2::element_text(size = 15),    
     legend.background = ggplot2::element_blank(),
