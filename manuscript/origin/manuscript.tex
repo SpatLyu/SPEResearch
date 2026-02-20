@@ -320,6 +320,23 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 \label{fig_case_hoval}
 \end{figure}
 
+\begin{table}[htbp]
+\centering
+\caption{Comparison of dependency measures across variable pairs. The table reports mutual information, the proposed pattern association metric, and Pearson correlation coefficients.}
+\label{tab_hoval}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc}
+\toprule
+\textbf{Variable 1} & \textbf{Variable 2} & \textbf{Mutual Information} & \textbf{Pattern Association} & \textbf{Correlation} \\
+\midrule
+hoval & inc   & 2.8377 &  0.7493 &  0.4999 \\
+\addlinespace
+hoval & crime & 2.5940 & -0.7194 & -0.5745 \\
+\addlinespace
+inc   & crime & 2.4397 & -0.6766 & -0.6956 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
 \section{Discussion}\label{sec4} 
 
 \section{Conclusion}\label{sec5} 
