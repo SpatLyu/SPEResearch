@@ -133,13 +133,22 @@ The overall computational procedure of spatial pattern entropy is illustrated in
 \label{fig_workflow}
 \end{figure}
 
-Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to incorporate neighborhood context. Given an embedding dimension $m$ and a predefined spatial embedding scheme, the reconstructed state vector is defined as
+Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to incorporate neighborhood context. Given an embedding dimension $m$ and a predefined spatial embedding scheme based on neighborhood order, the reconstructed state vector is defined as
 
 \begin{equation}\label{eq_embed}
-\mathbf{X}_i = \big[ Z(\mathbf{s}_{i_1}), Z(\mathbf{s}_{i_2}), \dots, Z(\mathbf{s}_{i_m}) \big],
+\mathbf{X}_i = \big[ \bar{Z}^{(1)}(\mathbf{s}_i), \bar{Z}^{(2)}(\mathbf{s}_i), \dots, \bar{Z}^{(m)}(\mathbf{s}_i) \big],
 \end{equation}
 
-\noindent where $\{\mathbf{s}_{i_1},\dots,\mathbf{s}_{i_m}\}$ denotes the ordered spatial neighborhood associated with location $\mathbf{s}_i$. 
+\noindent where
+
+\begin{equation}\label{eq_lag}
+\bar{Z}^{(k)}(\mathbf{s}_i) = 
+\frac{1}{|\mathcal{N}^{(k)}(\mathbf{s}_i)|}
+\sum_{\mathbf{s}_j \in \mathcal{N}^{(k)}(\mathbf{s}_i)}
+Z(\mathbf{s}_j),
+\end{equation}
+
+\noindent and $\mathcal{N}^{(k)}(\mathbf{s}_i)$ denotes the set of $k$-th order neighbors of location $\mathbf{s}_i$, and $|\mathcal{N}^{(k)}(\mathbf{s}_i)|$ is the cardinality of that neighborhood set.
 
 \begin{figure}[htbp]
 \centering
