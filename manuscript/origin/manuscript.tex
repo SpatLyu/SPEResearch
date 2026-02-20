@@ -184,7 +184,8 @@ H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi),
 \end{equation}
 
 For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (equations \ref{eq_embedd}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
-\begin{equation}
+
+\begin{equation}\label{eq_mi}
 I = \sum_{\pi^{(1)},\pi^{(2)}} 
 p(\pi^{(1)},\pi^{(2)}) 
 \log 
@@ -193,22 +194,21 @@ p(\pi^{(1)},\pi^{(2)})
 \end{equation}
 
 To facilitate comparability, a normalized mutual information (NMI) measure is defined as
-\begin{equation}
+
+\begin{equation}\label{eq_nmi}
 \text{NMI} = \frac{I}{\max \big( H^{(1)}, H^{(2)} \big)},
 \end{equation}
-where $H^{(1)}$ and $H^{(2)}$ denote the marginal SPE values of the two variables.
-This normalization constrains the association strength to a bounded range.
 
-\subsubsection*{Global relationship type and local association}
+\noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal SPE values of the two variables. This normalization constrains the association strength to a bounded range.
 
-To characterize the global spatial relationship type, the proportion of spatial units 
-exhibiting identical symbolic patterns is computed:
+To characterize the global spatial relationship type, the proportion of spatial units exhibiting identical symbolic patterns is computed:
+
 \begin{equation}
 R = \frac{1}{N} \sum_{i=1}^{N} 
 \mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big).
 \end{equation}
-A predominance of matching patterns indicates a positive global spatial relationship, 
-whereas a predominance of mismatched patterns suggests a negative relationship.
+
+A predominance of matching patterns indicates a positive global spatial relationship, whereas a predominance of mismatched patterns suggests a negative relationship.
 
 At the local level, the Local Mutual Information (LMI) for each spatial unit is defined as
 \begin{equation}
