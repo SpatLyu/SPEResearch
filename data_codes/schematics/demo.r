@@ -25,7 +25,7 @@ fig_sim =  sim.df |>
                              levels = c("simx", "simy"),
                              labels = c("x", "y"))) |>  
   ggplot2::ggplot(ggplot2::aes(x = x, y = y, fill = val)) +
-  ggplot2::geom_tile(color = "white", size = 0.8) +
+  ggplot2::geom_tile(color = "white", linewidth = 0.8) +
   ggplot2::facet_wrap(~var, nrow = 1) +
   ggplot2::scale_fill_manual(
     values = c("#c7e9b4","#7fcdbb","#41b6c4","#2c7fb8","#253494"), 
@@ -50,22 +50,39 @@ fig_sim + ggview::canvas(6.05,2.75)
 ggview::save_ggplot(fig_sim + ggview::canvas(6.05,2.75,dpi = 300),
                     "./schematics/sim_demo.png")
 
-spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))
-spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
-
-fig_fnn = tibble::tibble(E = 2:5,
-               fnn = spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx))) |> 
-  ggplot2::ggplot(ggplot2::aes(x = E, y =fnn)) +
-  ggplot2::geom_point(size = 2.5, color = "#6e7fbe") + 
-  ggplot2::geom_line(lwd = 1.5, color = "#6e7fbe") +
+fig_fnn = tibble::tibble(
+  E = 1:4,
+  fnn_x = spEDM::fnn(sim,"simx",eps = stats::sd(sim.df$simx)),
+  fnn_y = spEDM::fnn(sim,"simy",eps = stats::sd(sim.df$simy))
+) |> 
+  tidyr::pivot_longer(cols = c(fnn_x, fnn_y),
+                      names_to = "var", 
+                      values_to = "fnn") |> 
+  dplyr::mutate(var = factor(var,
+                             levels = c("fnn_x", "fnn_y"),
+                             labels = c("x","y"))) |> 
+  ggplot2::ggplot(ggplot2::aes(x = E, y = fnn, color = var)) +
+  ggplot2::geom_point(size = 2.5) + 
+  ggplot2::geom_line(lwd = 1.5) +
   ggplot2::scale_x_continuous(name = "Embedding Dimension",
-                              breaks = 2:5,
-                              limits = c(2,5)) +
+                              breaks = 1:4,
+                              limits = c(1,4)) +
   ggplot2::scale_y_continuous(name = "FNN Ratio",
                               breaks = seq(0,0.65,by = 0.1),
                               limits = c(0,0.65)) +
+  ggplot2::scale_color_manual(
+    name = "",
+    values = c("x" = "#6e7fbe",
+               "y" = "#07c0c5")
+  ) +
   ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
+    legend.position = "inside",
+    legend.justification = c(0.9,0.95),
+    #legend.justification = c("right","top"),
+    legend.direction = "vertical", #"horizontal"   
+    legend.text = ggplot2::element_text(size = 15),    
+    legend.background = ggplot2::element_blank(),
     axis.text.x = ggplot2::element_text(size = 15),
     axis.text.y = ggplot2::element_text(size = 15),
     axis.title.x = ggplot2::element_text(size = 15),
