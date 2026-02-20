@@ -74,6 +74,10 @@ fig_fnn = tibble::tibble(
   ) +
   ggplot2::theme_bw(base_family = "serif", base_size = 12.5) +
   ggplot2::theme(
+    legend.position = c("right","top"),
+    legend.direction = "vertical", #"horizontal"   
+    legend.text = ggplot2::element_text(size = 15),    
+    legend.background = ggplot2::element_blank(),
     axis.text.x = ggplot2::element_text(size = 15),
     axis.text.y = ggplot2::element_text(size = 15),
     axis.title.x = ggplot2::element_text(size = 15),
