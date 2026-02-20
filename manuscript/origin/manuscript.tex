@@ -145,9 +145,9 @@ Each differential component is then symbolically encoded according to its sign,
 \begin{equation}
 \sigma_{i,k} =
 \begin{cases}
-+1, & d_{i,k} > 0, \\
-0,  & d_{i,k} = 0, \\
--1, & d_{i,k} < 0,
+3, & d_{i,k} > 0, \\
+2, & d_{i,k} = 0, \\
+1, & d_{i,k} < 0,
 \end{cases}
 \end{equation}
 yielding a symbolic pattern vector
@@ -213,7 +213,6 @@ At the local level, the Local Mutual Information (LMI) for each spatial unit is 
 \end{equation}
 which quantifies the strength of local structural association between variables. 
 Positive values indicate local concordance, whereas negative values indicate local structural divergence.
-
 
 
 \begin{figure}[htbp]
