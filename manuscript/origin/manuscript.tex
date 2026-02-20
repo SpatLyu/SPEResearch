@@ -168,15 +168,17 @@ yielding a symbolic pattern vector
 
 The set of all distinct symbolic patterns is denoted by $\mathcal{P}$.
 
-\subsubsection*{Univariate spatial pattern entropy}
-
 Let $p(\pi)$ denote the empirical probability of observing pattern 
 $\pi \in \mathcal{P}$ over the study area,
-\begin{equation}
+
+\begin{equation}\label{eq_probability}
 p(\pi) = \frac{1}{N} \sum_{i=1}^{N} \mathbf{1}(\boldsymbol{\pi}_i = \pi),
 \end{equation}
-where $N$ is the number of spatial units and $\mathbf{1}(\cdot)$ is the indicator function.
+
+\noindent where $N$ is the number of spatial units and $\mathbf{1}(\cdot)$ is the indicator function.
+
 The global spatial pattern entropy is defined as
+
 \begin{equation}
 H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi),
 \end{equation}
