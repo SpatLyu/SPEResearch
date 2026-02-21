@@ -164,7 +164,7 @@ The embedding dimension $m$ can be determined by the false nearest neighbors met
 \label{fig_demo}
 \end{figure}
 
-For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
+To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures ordinal transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated spatial influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 
 \begin{equation}\label{eq_diff}
 \mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
