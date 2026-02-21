@@ -150,6 +150,12 @@ Z(\mathbf{s}_j),
 
 \noindent and $\mathcal{N}^{(k)}(\mathbf{s}_i)$ denotes the set of $k$-th order neighbors of location $\mathbf{s}_i$, and $|\mathcal{N}^{(k)}(\mathbf{s}_i)|$ is the cardinality of that neighborhood set.
 
+The embedding dimension $m$ can be determined by the false nearest neighbors method, which provides a lower bound for an appropriate embedding dimension. 
+For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ are shown in Figure~\ref{fig_demo}b. 
+The false nearest neighbors ratio decreases to zero when $m = 3$, indicating that an embedding dimension of three is sufficient to unfold the underlying dynamics. 
+However, in the construction of spatial pattern entropy, the formation of symbolic patterns reduces the effective dimension by one relative to the original embedding, as shown in Equations~\ref{eq_diff}--\ref{eq_patvec}. 
+Therefore, in the illustrative example, the embedding dimension is set to $m = 4$ to ensure that the resulting symbolic pattern representation retains a dimension of three.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure2.png}
