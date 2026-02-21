@@ -239,16 +239,27 @@ When $R_{\mathrm{pos}} > R_{\mathrm{neg}}$, the association is classified as pos
 When $R_{\mathrm{pos}} < R_{\mathrm{neg}}$, the association is classified as negative. 
 Otherwise, when $R_{\mathrm{pos}} = R_{\mathrm{neg}}$, the interaction is characterized as a dark association, consistent with the notion of dark causality described in \cite{stavroglou2020pattern_causality2}.
 
-At the local level, the local mutual information (LMI) for each spatial unit is defined as
+In addition to the global characterization of pattern association, a local measure can be derived based on local mutual information (LMI), thereby extending the framework to a local version of spatial association. Specifically, for each spatial unit, the local pattern association strength is defined as
 
 \begin{equation}\label{eq_lmi}
-\text{LMI}_i = 
+\mathrm{LPA}_i = 
 \log 
 \frac{p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)}
 {p\big(\boldsymbol{\pi}_i^{(1)}\big)p\big(\boldsymbol{\pi}_i^{(2)}\big)},
 \end{equation}
 
-\noindent which quantifies the strength of local structural association between variables. Positive values indicate local concordance, whereas negative values indicate local structural divergence.
+\noindent where $p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)$ denotes the joint probability of the paired symbolic patterns at location $i$, and $p\big(\boldsymbol{\pi}_i^{(1)}\big)$ and $p\big(\boldsymbol{\pi}_i^{(2)}\big)$ are the corresponding marginal probabilities. This quantity evaluates the degree to which the observed local pattern pair deviates from statistical independence.
+
+The local pattern association $\mathrm{LPA}_i$ may take negative values when the joint occurrence probability of the paired patterns is smaller than that expected under independence. Such negative values indicate local structural repulsion or under representation rather than simple inverse alignment. Therefore, at the local scale, we focus on the magnitude of structural dependence and do not further distinguish the association type into positive or negative categories.
+
+An important property of this formulation is that the expectation of the local pattern association over all spatial units equals the global mutual information between the two symbolic pattern fields. That is,
+
+\begin{equation}\label{eq_expectation}
+\mathbb{E}\big[\mathrm{LPA}_i\big] = 
+I\big(\boldsymbol{\pi}^{(1)};\boldsymbol{\pi}^{(2)}\big),
+\end{equation}
+
+\noindent which ensures theoretical consistency between the local and global measures and provides a coherent multiscale description of spatial pattern association.
 
 \subsection{Validation strategy and experimental design}
 
