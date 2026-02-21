@@ -150,7 +150,7 @@ Z(\mathbf{s}_j),
 
 \noindent and $\mathcal{N}^{(k)}(\mathbf{s}_i)$ denotes the set of $k$-th order neighbors of location $\mathbf{s}_i$, and $|\mathcal{N}^{(k)}(\mathbf{s}_i)|$ is the cardinality of that neighborhood set.
 
-The embedding dimension $m$ can be determined by the false nearest neighbors method, which provides a lower bound for an appropriate embedding dimension \citep{kennel1992fnn}. For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ are shown in Figure~\ref{fig_demo}b. The false nearest neighbors ratio decreases to zero when $m = 3$, indicating that an embedding dimension of three is sufficient to unfold the underlying dynamics. However, in the construction of spatial pattern entropy, the formation of symbolic patterns reduces the effective dimension by one relative to the original embedding, as shown in equations~\ref{eq_diff}--\ref{eq_patvec}. Therefore, in the illustrative example, the embedding dimension is set to $m = 4$ to ensure that the resulting symbolic pattern representation retains a dimension of three.
+The embedding dimension $m$ can be determined by the false nearest neighbors method, which provides a lower bound for an appropriate embedding dimension \citep{kennel1992fnn}. For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ are shown in Figure~\ref{fig_demo}b. The false nearest neighbors ratio decreases to zero when $m = 3$, indicating that an embedding dimension of three is sufficient to unfold the underlying dynamics. However, in the construction of spatial pattern entropy, the formation of symbolic patterns reduces the effective dimension by one relative to the original embedding, as shown in Eqs.~\ref{eq_diff}--\ref{eq_patvec}. Therefore, in the illustrative example, the embedding dimension is set to $m = 4$ to ensure that the resulting symbolic pattern representation retains a dimension of three.
 
 \begin{figure}[htbp]
 \centering
@@ -204,7 +204,7 @@ The global spatial pattern entropy is defined as
 H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi),
 \end{equation}
 
-For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (equations \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
+For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (Eqs. \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
 
 \begin{equation}\label{eq_mi}
 I = \sum_{\pi^{(1)},\pi^{(2)}} 
