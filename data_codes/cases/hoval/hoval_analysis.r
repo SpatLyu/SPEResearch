@@ -1,6 +1,9 @@
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
+
+set.seed(2026)
 
 vars = c("hoval","inc","crime")
 
@@ -64,9 +67,32 @@ cor_g = colu |>
   dplyr::select(var,cor)
 #ppcor::pcor(colu_df)
 
+# asso_real = purrr::map_dbl(var_indices_combn,
+#                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
+
+# blocks = colu |> 
+#   sdsfun::spdep_nb() |> 
+#   spEDM:::RcppDivideLattice(b = 4)
+
+# boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
+#   sf::st_drop_geometry(colu)[infosp_sbp(blocks,seq_along(blocks)),],
+#   sf::st_geometry(colu))) |> 
+#   purrr::map(\(.s) {
+#     .p = infosp_symbolize(.s,
+#                           c("hoval", "inc", "crime"),
+#                           E = 6)
+#     asso = purrr::map_dbl(var_indices_combn,
+#                           \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
+#     return(asso)
+#   })
+
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+                        # asso = asso_real,
+                        # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
+                        #             do.call(rbind, args = _) |> 
+                        #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
