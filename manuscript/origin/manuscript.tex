@@ -296,6 +296,11 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 \label{fig_benchmark}
 \end{figure}
 
+Figure~\ref{fig_benchmark} presents the quantitative comparison of spatial association strength among the simulated variables. Figure~\ref{fig_benchmark}a and Figure~\ref{fig_benchmark}b , previously introduced, illustrate the data generation mechanism and the resulting spatial data. Here we focus on the comparative performance shown in Figure~\ref{fig_benchmark}c.
+
+The results clearly demonstrate the superior capability of the proposed pattern association measure derived from spatial pattern entropy in capturing nonlinear spatial association. In particular, although $x_2$ and $x_3$ are deterministically linked through trigonometric transformations of $x_1$, forming an exact nonlinear functional relationship, both the Pearson correlation coefficient and the optimal parameters-based geographical detector yield very weak association strengths between $x_2$ and $x_3$ ($0.0775$ and $0.0499$, respectively). Moreover, the Pearson correlation coefficient is statistically insignificant, reflecting its inability to detect the nonlinear structural dependency embedded in the data. In contrast, the pattern association measure reports a substantially stronger association strength ($0.379$), correctly identifying the pronounced structural coupling induced by the shared nonlinear generating process.
+
+A similar pattern is observed for the relationships between $x_1$ and its nonlinear transformations $x_2$ and $x_3$. While correlation and geographical detector capture only limited dependence due to their reliance on linear or stratified variance-based mechanisms, the pattern association derived from spatial pattern entropy consistently yields relatively high strength values. This indicates that the proposed method effectively captures structural similarity in spatial configuration rather than merely value co-variation.
 
 \subsection{Urban morphology dynamics of shanghai}\label{case_ntl}
 
@@ -308,6 +313,12 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 \label{fig_case_ntl}
 \end{figure}
 
+Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures. Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is sensitive to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
+
+In contrast, the symbolic entropy based on focal median binarization produces a comparatively narrow range of values. Although it demonstrates temporal stability, its limited variability reduces its ability to distinguish subtle structural transformations in urban morphology. The discretization-based Shannon entropy shows somewhat improved discriminatory capacity relative to symbolic entropy. However, because the classification thresholds are determined independently for each year, the resulting entropy values exhibit weaker interannual comparability and noticeable temporal instability. This reflects a fundamental limitation of binning-dependent entropy measures, where complexity estimates are sensitive to arbitrary classification schemes.
+
+Importantly, the temporal trajectory of spatial pattern entropy closely mirrors the three-phase evolution of Shanghai's urban spatial structure from 2000 to 2024. During the initial expansion phase (approximately 2000--2013), entropy increased rapidly, reflecting extensive outward growth and the proliferation of fragmented urban patches at the periphery \citep{gao2023fifty,xiao2024urban}. This was followed by a period of relative stabilization (approximately 2013--2022), during which entropy plateaued as boundary expansion decelerated under policy-driven land-use constraints \citep{tian2016urban,zheng2023spatial}. In recent years (post-2022), entropy has exhibited a renewed but more moderate increase, driven primarily by infill development and functional intensification within existing urban boundaries rather than greenfield expansion \citep{gao2023fifty}. Such trends have been widely reported in studies of urban growth and night-time light dynamics, which associate increasing spatial heterogeneity and structural integration with sustained urbanization processes. The ability of spatial pattern entropy to coherently reflect these non-monotonic structural transitions, characterized by a shift from extensive spatial expansion to intensive urban infill, without relying on explicit discretization underscores its suitability as a configuration-sensitive measure of spatial complexity in continuous urban spatial data.
+
 \subsection{Spatial association of housing value, income, and crime in columbus neighborhoods}\label{case_hoval}
 
 \begin{figure}[htbp]
@@ -316,9 +327,11 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 \caption{Demonstration of the ability of spatial pattern entropy to quantify spatial association using the \textit{hoval}, \textit{inc}, and \textit{crime} variables from the Columbus, OH spatial analysis dataset.
 \textbf{a} Maps of the \textit{hoval}, \textit{inc}, and \textit{crime} variables in the Columbus, OH spatial analysis dataset.
 \textbf{b} Proportions of identical (positive association) and opposite (negative association) sign change patterns among the three variables \textit{hoval}, \textit{inc}, and \textit{crime}.
-\textbf{c} Local spatial association strength of the three variables \textit{hoval}, \textit{inc}, and \textit{crime} quantified by spatial pattern entropy.}
+\textbf{c} Local spatial association of the three variables \textit{hoval}, \textit{inc}, and \textit{crime} quantified by spatial pattern entropy.}
 \label{fig_case_hoval}
 \end{figure}
+
+The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. The spatial distributions of \textit{hoval}, \textit{inc}, and \textit{crime} (Figure~\ref{fig_case_hoval}a) reveal substantial heterogeneity and partially overlapping spatial structures across neighborhoods. As reported in Table~\ref{tab_hoval}, spatial pattern association distinguishes the strength of intervariable relationships more clearly than conventional correlation analysis. In particular, the association strength between \textit{hoval} and \textit{inc} ($0.7493$) is stronger than that between \textit{hoval} and \textit{crime} ($-0.7194$ in signed form, $0.7194$ in absolute magnitude), indicating that income exhibits a more dominant structural linkage with housing value. This finding aligns well with urban economic theory, where income level fundamentally constrains purchasing power and thus directly shapes housing value, while crime primarily exerts an indirect or moderating influence \citep{gibbons2004costs,pope2008fear}. In contrast, the Pearson correlation coefficients do not clearly reflect this relative dominance, as the absolute correlation between \textit{hoval} and \textit{crime} ($0.5745$) exceeds that between \textit{hoval} and \textit{inc} ($0.4999$), potentially obscuring the underlying structural hierarchy of influence.
 
 \begin{table}[htbp]
 \centering
@@ -336,6 +349,10 @@ inc   & crime & 2.4397 & -0.6766 & -0.6956 \\
 \bottomrule
 \end{tabular*}
 \end{table}
+
+The identified association types are also consistent with theoretical expectations. The global spatial pattern association detects a positive association between \textit{hoval} and \textit{inc}, and negative associations involving \textit{crime}, which accords with the corresponding symbolic pattern proportions shown in Figure~\ref{fig_case_hoval}b. These signs are consistent with those of the Pearson correlation coefficients, supporting the validity of the proposed association type classification while providing a structurally grounded interpretation (Table~\ref{tab_hoval}). 
+
+Beyond global summaries, the method further produces local mutual information maps (Figure~\ref{fig_case_hoval}c), enabling the identification of neighborhoods where structural coupling is particularly strong or weak. This multiscale capability demonstrates that spatial pattern association not only improves global strength discrimination but also offers detailed local insights into spatial interaction patterns among socioeconomic variables.
 
 \section{Discussion}\label{sec4} 
 
