@@ -3,6 +3,8 @@ source("./utils/infotheo.r")
 source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
 
+set.seed(2026)
+
 vars = c("hoval","inc","crime")
 
 colu = system.file("case/columbus.gpkg",package="spEDM") |> 
@@ -83,9 +85,6 @@ boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
                           \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
     return(asso)
   })
-
-do.call(rbind,boots) |> 
-  apply(2, \(.x) stats::quantile(.x,probs = c(0.01,0.99)))
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
