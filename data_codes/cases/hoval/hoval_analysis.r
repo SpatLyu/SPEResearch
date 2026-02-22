@@ -84,6 +84,9 @@ boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
     return(asso)
   })
 
+do.call(rbind,boots) |> 
+  apply(2, \(.x) stats::quantile(.x,probs = c(0.01,0.99)))
+
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
