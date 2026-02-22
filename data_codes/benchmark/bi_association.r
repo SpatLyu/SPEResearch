@@ -115,32 +115,34 @@ ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |>
   dplyr::mutate(var = "x2 - x3") |> 
   dplyr::bind_rows(ssh_g)
 
-asso_real = purrr::map_dbl(var_indices_combn,
-                           \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
+# asso_real = purrr::map_dbl(var_indices_combn,
+#                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
 
-blocks = matrix(1:400,nrow = 20,byrow = TRUE) |> 
-  apply(1, rev) |> 
-  spEDM:::RcppDivideGrid(b = 10)
+# blocks = matrix(1:400,nrow = 20,byrow = TRUE) |> 
+#   apply(1, rev) |> 
+#   spEDM:::RcppDivideGrid(b = 10)
 
-boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
-  sf::st_drop_geometry(sim)[infosp_sbp(blocks,1:400),],
-  sf::st_geometry(sim))) |> 
-  purrr::map(\(.s) {
-    .p = infosp_symbolize(.s,
-                          c("x1","x2","x3"),
-                          E = 6)
-    asso = purrr::map_dbl(var_indices_combn,
-                          \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
-    return(asso)
-  })
+# boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
+#   sf::st_drop_geometry(sim)[infosp_sbp(blocks,1:400),],
+#   sf::st_geometry(sim))) |> 
+#   purrr::map(\(.s) {
+#     .p = infosp_symbolize(.s,
+#                           c("x1","x2","x3"),
+#                           E = 6)
+#     asso = purrr::map_dbl(var_indices_combn,
+#                           \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
+#     return(asso)
+#   })
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
-                        asso = asso_real,
-                        asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
-                                    do.call(rbind, args = _) |> 
-                                    apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1))) |> 
+                        # asso = asso_real,
+                        # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
+                        #             do.call(rbind, args = _) |> 
+                        #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
+                        asso = purrr::map_dbl(var_indices_combn,
+                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(ssh_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
