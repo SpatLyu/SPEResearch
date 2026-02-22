@@ -1,5 +1,6 @@
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
 
 vars = c("hoval","inc","crime")
@@ -63,6 +64,22 @@ cor_g = colu |>
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
 #ppcor::pcor(colu_df)
+
+blocks = colu |> 
+  sdsfun::spdep_nb() |> 
+  spEDM:::RcppDivideLattice(b = 5)
+
+boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
+  sf::st_drop_geometry(colu)[infosp_sbp(blocks,seq_along(blocks)),],
+  sf::st_geometry(colu))) |> 
+  purrr::map(\(.s) {
+    .p = infosp_symbolize(.s,
+                          c("hoval", "inc", "crime"),
+                          E = 6)
+    asso = purrr::map_dbl(var_indices_combn,
+                          \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
+    return(asso)
+  })
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
