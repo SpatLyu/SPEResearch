@@ -8,19 +8,15 @@ infosp_sbp = \(block, indice, seed = NULL) {
     set.seed(seed)
   }
   
-  block = as.factor(block)
-  unique_blocks = levels(block)
+  block = block
+  unique_blocks = unique(block)
   n_blocks = length(unique_blocks)
-  permuted_indice = rep(NA, length(indice))
   permuted_block_ids = sample(unique_blocks, size = n_blocks, replace = FALSE)
-  block_mapping = setNames(permuted_block_ids, unique_blocks)
+  permuted_indice = c()
   
-  for (i in seq_along(unique_blocks)) {
-    orig_block = unique_blocks[i]
-    perm_block = block_mapping[orig_block]
-    orig_idx = which(block == orig_block)
-    perm_idx = which(block == perm_block)
-    permuted_indice[perm_idx] = indice[orig_idx]
+  for (i in seq_len(n_blocks)) {
+    orig_idx = which(block == permuted_block_ids[i])
+    permuted_indice = c(permuted_indice, indice[orig_idx])
   }
   
   return(permuted_indice)
