@@ -26,8 +26,9 @@ infosp_sbp = \(block, indice, seed = NULL) {
   return(permuted_indice)
 }
 
-set.seed(123)
-block = rep(letters[1:5], each = 4)
-indice = 1:20
-permuted = infosp_sbp(block, indice)
-split(permuted, block)
+# # example
+# set.seed(123)
+# block = rep(letters[1:5], each = 4)
+# indice = 1:20
+# permuted = infosp_sbp(block, indice)
+# split(permuted, block)
