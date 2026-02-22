@@ -115,6 +115,11 @@ ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |>
   dplyr::mutate(var = "x2 - x3") |> 
   dplyr::bind_rows(ssh_g)
 
+blocks = matrix(1:400,nrow = 20,byrow = TRUE) |> 
+  apply(1, rev) |> 
+  spEDM:::RcppDivideGrid(b = 10)
+as.matrix(sf::st_drop_geometry(sim))
+
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
