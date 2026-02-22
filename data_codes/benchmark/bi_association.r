@@ -121,7 +121,15 @@ blocks = matrix(1:400,nrow = 20,byrow = TRUE) |>
 
 boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
   sf::st_drop_geometry(sim)[infosp_sbp(blocks,1:400),],
-  sf::st_geometry(sim)))
+  sf::st_geometry(sim))) |> 
+  purrr::map(\(.s) {
+    .p = infosp_symbolize(.s,
+                          c("x1","x2","x3"),
+                          E = 6)
+    asso = purrr::map_dbl(var_indices_combn,
+                          \(.l) infosp_mi(.p,.l[1],.l[2],normalize = T))
+    return(asso)
+  })
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
