@@ -118,7 +118,10 @@ ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |>
 blocks = matrix(1:400,nrow = 20,byrow = TRUE) |> 
   apply(1, rev) |> 
   spEDM:::RcppDivideGrid(b = 10)
-as.matrix(sf::st_drop_geometry(sim))
+
+boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
+  sf::st_drop_geometry(sim)[infosp_sbp(blocks,1:400),],
+  sf::st_geometry(sim)))
 
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
