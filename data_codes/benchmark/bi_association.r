@@ -50,7 +50,6 @@ ggplot2::ggplot(ggplot2::aes(x = lon, y = lat, fill = val)) +
     legend.key.height = ggplot2::unit(0.5, "cm"),
   )
 fig_sim + ggview::canvas(4.35,2.75,dpi = 300)
-
 ggview::save_ggplot(fig_sim + ggview::canvas(4.35,2.75,dpi = 300),
                     "./benchmark/sim_bi.png")
 
@@ -60,6 +59,7 @@ spEDM::fnn(sim,"x3",eps = stats::sd(sim$x3))
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
 
 vars = paste0("x",1:3)
