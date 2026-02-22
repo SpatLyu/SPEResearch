@@ -65,11 +65,14 @@ cor_g = colu |>
   dplyr::select(var,cor)
 #ppcor::pcor(colu_df)
 
+asso_real = purrr::map_dbl(var_indices_combn,
+                           \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
+
 blocks = colu |> 
   sdsfun::spdep_nb() |> 
-  spEDM:::RcppDivideLattice(b = 5)
+  spEDM:::RcppDivideLattice(b = 4)
 
-boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
+boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
   sf::st_drop_geometry(colu)[infosp_sbp(blocks,seq_along(blocks)),],
   sf::st_geometry(colu))) |> 
   purrr::map(\(.s) {
@@ -84,8 +87,10 @@ boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
 asso_g = tibble::tibble(var = var_combn,
                         mi = purrr::map_dbl(var_indices_combn,
                                             \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
-                        asso = purrr::map_dbl(var_indices_combn,
-                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+                        asso = asso_real,
+                        asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
+                                    do.call(rbind, args = _) |> 
+                                    apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal,
