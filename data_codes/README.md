@@ -50,7 +50,7 @@ The folder is organized by case studies and corresponding figures:
 ├── utils
 │   ├── symbolize.r                # Symbolic Dynamics
 │   ├── infotheo.r                 # Information-Theoretic Measures
-│   ├── bootstrap.r                 # Spatial Block Bootstrap Permutation
+│   ├── bootstrap.r                # Spatial Block Bootstrap Permutation
 │   └── naturedetector.r           # Nature of Spatial Association
 |
 └── README.md
