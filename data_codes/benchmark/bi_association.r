@@ -122,7 +122,7 @@ blocks = matrix(1:400,nrow = 20,byrow = TRUE) |>
   apply(1, rev) |> 
   spEDM:::RcppDivideGrid(b = 10)
 
-boots = purrr::map(1:99, \(.i) sf::st_set_geometry(
+boots = purrr::map(1:999, \(.i) sf::st_set_geometry(
   sf::st_drop_geometry(sim)[infosp_sbp(blocks,1:400),],
   sf::st_geometry(sim))) |> 
   purrr::map(\(.s) {
