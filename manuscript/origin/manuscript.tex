@@ -315,6 +315,14 @@ More broadly, this result aligns with a substantial body of literature demonstra
 \label{fig_case_ntl}
 \end{figure}
 
+Figure~\ref{fig_case_ntl} illustrates the temporal evolution of Shanghai’s urban spatial structure as reflected by night-time light intensity and compares different entropy-based complexity measures. Panel~\textbf{a} shows representative spatial patterns for selected years, revealing a clear process of outward expansion, densification of the urban core, and progressive integration of peripheral areas. Panel~\textbf{b} summarizes the temporal trajectories of spatial complexity from 2000 to 2024 derived from different entropy formulations.
+
+The proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures. Its values increase steadily over time, capturing the gradual intensification and structural reorganization of urban space. The relatively wide interval of entropy variation indicates that spatial pattern entropy is sensitive to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
+
+In contrast, the symbolic entropy based on focal median binarization produces a comparatively narrow range of values. Although it demonstrates temporal stability, its limited variability reduces its ability to distinguish subtle structural transformations in urban morphology. The discretization-based Shannon entropy shows somewhat improved discriminatory capacity relative to symbolic entropy. However, because the classification thresholds are determined independently for each year, the resulting entropy values exhibit weaker interannual comparability and noticeable temporal instability. This reflects a fundamental limitation of binning-dependent entropy measures, where complexity estimates are sensitive to arbitrary classification schemes.
+
+Importantly, the increasing trajectory of spatial pattern entropy aligns with the documented evolution of Shanghai’s urban spatial structure, characterized by rapid expansion in the early 2000s, subsequent consolidation of built-up areas, and continued polycentric development in recent years. Such trends have been widely reported in studies of urban growth and night-time light dynamics, which associate increasing spatial heterogeneity and structural integration with sustained urbanization processes. The ability of spatial pattern entropy to coherently reflect these structural transitions without explicit discretization underscores its suitability as a configuration-sensitive measure of spatial complexity in continuous urban data.
+
 \subsection{Spatial association of housing value, income, and crime in columbus neighborhoods}\label{case_hoval}
 
 \begin{figure}[htbp]
