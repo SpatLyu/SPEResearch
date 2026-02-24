@@ -164,7 +164,7 @@ The embedding dimension $m$ can be determined by the false nearest neighbors met
 \label{fig_demo}
 \end{figure}
 
-To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures ordinal transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated spatial influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
+To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated spatial influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 
 \begin{equation}\label{eq_diff}
 \mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
@@ -222,7 +222,7 @@ Building upon the mutual information defined in Eq.~\ref{eq_mi}, we propose the 
 
 \noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal entropies of the symbolic patterns for the two variables. This normalization constrains the association strength to the bounded interval $[0, 1]$.
 
-Beyond strength, the pattern association is categorized into \textit{positive}, \textit{negative} and \textit{dark} types, determined by the alignment of the ordinal pattern pairs (see Figure~\ref{fig_demo}e for an illustrative example). Specifically, identical pattern encodings indicate a positive association, corresponding to synchronous dynamics, whereas inverse configurations, such as opposing ordinal symbols $1 \leftrightarrow 3$, signify a negative association. To distinguish these situations, we define the proportions of identical and inverse pattern pairs as
+Beyond strength, the pattern association is categorized into \textit{positive}, \textit{negative} and \textit{dark} types, determined by the alignment of the symbolic pattern pairs (see Figure~\ref{fig_demo}e for an illustrative example). Specifically, identical pattern encodings indicate a positive association, corresponding to synchronous dynamics, whereas inverse configurations, such as opposing pattern symbols $1 \leftrightarrow 3$, signify a negative association. To distinguish these situations, we define the proportions of identical and inverse pattern pairs as
 
 \begin{equation}\label{eq_natureofassociation}
 R_{\mathrm{pos}} = \frac{1}{N} \sum_{i=1}^{N} 
@@ -232,7 +232,7 @@ R_{\mathrm{neg}} = \frac{1}{N} \sum_{i=1}^{N}
 \mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \tilde{\boldsymbol{\pi}}_i^{(2)} \big),
 \end{equation}
 
-\noindent where $\tilde{\boldsymbol{\pi}}_i^{(2)}$ denotes the inverse configuration of $\boldsymbol{\pi}_i^{(2)}$, obtained by reversing the ordinal symbols such that $1 \leftrightarrow 3$ and $2$ remains unchanged. 
+\noindent where $\tilde{\boldsymbol{\pi}}_i^{(2)}$ denotes the inverse configuration of $\boldsymbol{\pi}_i^{(2)}$, obtained by reversing the pattern symbols such that $1 \leftrightarrow 3$ and $2$ remains unchanged. 
 
 The pattern association type is then determined as follows. When $R_{\mathrm{pos}} > R_{\mathrm{neg}}$, the association is classified as positive. When $R_{\mathrm{pos}} < R_{\mathrm{neg}}$, the association is classified as negative. Otherwise, when $R_{\mathrm{pos}} = R_{\mathrm{neg}}$, the interaction is characterized as a dark association, consistent with the notion of dark causality described in \cite{stavroglou2020pattern_causality2}.
 
