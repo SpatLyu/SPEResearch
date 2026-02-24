@@ -67,18 +67,21 @@
 % \author[b,c]{Wenbo Lyu\fnref{cofirst}}
 % % \ead{wenbolyu@hkust-gz.edu.cn}
 
+% \author[c]{Pengcheng Zhang}
+% % \ead{pengcheng.zhang@connect.polyu.hk}
+
 % \author[a]{Daming Xu\corref{cor}}
 
 % \author[d]{Zehua Zhang}
 % % \ead{zehua.zhang@curtin.edu.au}
 
-% \author[c,e,f]{Xiao Li}
+% \author[e,f,g]{Xiao Li}
 % % \ead{xiao-shaw.li@polyu.edu.hk}
 
 % \author[d]{Yongze Song}
 % % \ead{yongze.song@curtin.edu.au}
 
-% \author[g]{Yiming Qin}
+% \author[h]{Yiming Qin}
 % % \ead{ymqin@eitech.edu.cn}
 
 % \author[b]{Wufan Zhao}
@@ -86,11 +89,12 @@
 
 % \address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
 % \address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
-% \address[c]{Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[c]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
 % \address[d]{School of Design and the Built Environment, Curtin University, Perth, Australia}
-% \address[e]{Transport Studies Unit, University of Oxford, Oxford, UK}
-% \address[f]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[g]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
+% \address[e]{Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
+% \address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[h]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
 
 % \fntext[cofirst]{These authors contributed equally to this work.}
 
@@ -321,6 +325,8 @@ Importantly, the temporal trajectory of spatial pattern entropy closely mirrors 
 
 \subsection{Spatial association of housing value, income, and crime in columbus neighborhoods}\label{case_hoval}
 
+The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. The spatial distributions of \textit{hoval}, \textit{inc}, and \textit{crime} (Figure~\ref{fig_case_hoval}a) reveal substantial heterogeneity and partially overlapping spatial structures across neighborhoods. As reported in Table~\ref{tab_hoval}, spatial pattern association distinguishes the strength of intervariable relationships more clearly than conventional correlation analysis. In particular, the association strength between \textit{hoval} and \textit{inc} ($0.7493$) is stronger than that between \textit{hoval} and \textit{crime} ($-0.7194$ in signed form, $0.7194$ in absolute magnitude), indicating that income exhibits a more dominant structural linkage with housing value. This finding aligns well with urban economic theory, where income level fundamentally constrains purchasing power and thus directly shapes housing value, while crime primarily exerts an indirect or moderating influence \citep{gibbons2004costs,pope2008fear}. In contrast, the Pearson correlation coefficients do not clearly reflect this relative dominance, as the absolute correlation between \textit{hoval} and \textit{crime} ($0.5745$) exceeds that between \textit{hoval} and \textit{inc} ($0.4999$), potentially obscuring the underlying structural hierarchy of influence.
+
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure5.png}
@@ -330,8 +336,6 @@ Importantly, the temporal trajectory of spatial pattern entropy closely mirrors 
 \textbf{c} Local spatial association of the three variables \textit{hoval}, \textit{inc}, and \textit{crime} quantified by spatial pattern entropy.}
 \label{fig_case_hoval}
 \end{figure}
-
-The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. The spatial distributions of \textit{hoval}, \textit{inc}, and \textit{crime} (Figure~\ref{fig_case_hoval}a) reveal substantial heterogeneity and partially overlapping spatial structures across neighborhoods. As reported in Table~\ref{tab_hoval}, spatial pattern association distinguishes the strength of intervariable relationships more clearly than conventional correlation analysis. In particular, the association strength between \textit{hoval} and \textit{inc} ($0.7493$) is stronger than that between \textit{hoval} and \textit{crime} ($-0.7194$ in signed form, $0.7194$ in absolute magnitude), indicating that income exhibits a more dominant structural linkage with housing value. This finding aligns well with urban economic theory, where income level fundamentally constrains purchasing power and thus directly shapes housing value, while crime primarily exerts an indirect or moderating influence \citep{gibbons2004costs,pope2008fear}. In contrast, the Pearson correlation coefficients do not clearly reflect this relative dominance, as the absolute correlation between \textit{hoval} and \textit{crime} ($0.5745$) exceeds that between \textit{hoval} and \textit{inc} ($0.4999$), potentially obscuring the underlying structural hierarchy of influence.
 
 \begin{table}[htbp]
 \centering
