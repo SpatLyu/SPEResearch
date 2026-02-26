@@ -101,9 +101,12 @@ asso_g = tibble::tibble(var = var_combn,
                       var = forcats::fct_relevel(var,var_combn))
 readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
 
-# asso_g |> 
-#   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
-#   dplyr::select(var1, var2, mi, asso, cor) |> 
+table1 = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
+  tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
+  dplyr::select(var1, var2, mi, asso, cor)
+readr::write_csv(table1,"./cases/hoval/table1_data.csv")
+
+# table1 |> 
 #   gt::gt() |>
 #   gt::fmt_number(
 #     columns = c("mi", "asso", "cor"),
