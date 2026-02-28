@@ -208,6 +208,22 @@ The global spatial pattern entropy is defined as (an illustrative example is pro
 H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi).
 \end{equation}
 
+A distinctive property of SPE arises from the symbolic construction based on differential vectors in the reconstructed phase space. Since each differential component is encoded into three discrete states, the total number of theoretically possible symbolic patterns is bounded by $3^{m-1}$ for an embedding dimension $m$. Consequently, the cardinality of the admissible pattern set satisfies
+
+\begin{equation}
+|\mathcal{P}| \le \min \left( N, 3^{m-1} \right),
+\end{equation}
+
+\noindent where $N$ denotes the number of spatial units. 
+
+This structural constraint implies that the entropy value is bounded as
+
+\begin{equation}
+0 \le H_{\text{SPE}} \le \log \big( \min (N, 3^{m-1}) \big).
+\end{equation}
+
+The existence of explicit theoretical bounds ensures numerical stability and scale comparability, allowing spatial pattern entropy to provide a consistent measure for comparing spatial structural complexity across different datasets.
+
 For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (Eqs. \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
 
 \begin{equation}\label{eq_mi}
