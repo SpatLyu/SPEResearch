@@ -7,7 +7,7 @@ The materials cover:
 - **Schematic Illustrations in Figures 1–2**
 - **Synthetic Benchmark Experiment (Figure 3)** 
 - **Case Study 1: Shanghai's Luminous Morphology, 2000–2024 (Figure 4)** 
-- **Case Study 2: The Columbus Triad: Housing, Income, and Crime (Figure 5)** 
+- **Case Study 2: The Columbus Triad: Housing, Income, and Crime (Figure 5 and Table 1)** 
 
 All reproduction workflows start from the **shared source data** in this repository and end with the **analysis/modeling outputs** and **visualizations** presented in the manuscript.
 
@@ -17,7 +17,7 @@ The code has been tested and verified in the following environment:
 
 -   **Operating System**: Windows 11
 -   **R version**: 4.5.2
--   **spEDM version**: 1.12
+-   **spEDM version**: 1.11
 
 To ensure full reproducibility, it is recommended to match the environment above as closely as possible.
 
@@ -74,7 +74,7 @@ install.packages(c("readr", "dplyr", "purrr", "tidyr", "tibble",
 1.  Open the project root directory in Positron.
 
 2.  The `utils` folder contains core functions implementing our proposed **spatial pattern entropy** computation; 
-    all other folders house R scripts for generating study-specific figures. 
+    all other folders house R scripts for generating study-specific figures and tables. 
     All scripts use **relative paths** for data to ensure full project portability.
 
 3.  Run the R scripts in the corresponding folder to generate subfigures and assemble the final composite figure.
