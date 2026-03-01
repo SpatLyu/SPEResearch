@@ -147,14 +147,14 @@ source("./cases/ntl/ntl_analysis.r")
 
 ------------------------------------------------------------------------
 
-### The Columbus Triad: Housing, Income, and Crime (Figure 5)
+### The Columbus Triad: Housing, Income, and Crime (Figure 5 and Table 1)
 
 **Workflow**:
 
 1.  Load spatial data (`columbus.gpkg`).
 2.  Apply comparative models and our spe model.
 3.  Save model outputs (stored in `.rds`).
-4.  Plot and combine results into Figure 5.
+4.  Generate visualizations for Figure 5 and export statistical summaries for Table 1.
 
 **Reproduce with**:
 
