@@ -44,7 +44,7 @@ The folder is organized by case studies and corresponding figures:
 |   |   └── *.rds, *.png, *.pdf, etc.
 |   |
 │   └── hoval
-│       ├── hoval_analysis.r       # Related to Figure 5
+│       ├── hoval_analysis.r       # Related to Figure 5, Table 1
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
