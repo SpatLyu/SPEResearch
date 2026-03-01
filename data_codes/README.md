@@ -161,3 +161,5 @@ source("./cases/ntl/ntl_analysis.r")
 ``` r
 source("./cases/hoval/hoval_analysis.r")
 ```
+
+> Note on Table 1: Table 1 shares the same data source and analysis workflow as Figure 5. Running the script above will generate the figure outputs and save the numerical results required for Table 1 (stored as table1_data.csv in the `cases/hoval/` directory).
