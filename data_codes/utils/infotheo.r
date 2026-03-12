@@ -11,7 +11,7 @@ infosp_je = \(m,target,base = 2,normalize = FALSE){
   m = m[apply(m,1,\(.x) all(!is.na(.x))),,drop = FALSE]
   if (nrow(m) <= 0) return(NA)
   target = unique(target[target > 0 & target <= ncol(m)])
-  v = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  v = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = "-"))
   p = table(v) / length(v)
   h = -sum(p*log(p,base))
   if (normalize) {
