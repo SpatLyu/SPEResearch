@@ -67,9 +67,9 @@ infosp_lmi = \(m,target,interact,base = 2) {
   lmi[nonan] = 0
   target = unique(target[target > 0 & target <= ncol(m)])
   interact = unique(interact[interact > 0 & interact <= ncol(m)])
-  joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
-  state_x = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
-  state_y = apply(m[,interact,drop = FALSE],1,\(.x) paste0(.x,collapse = ""))
+  joint_state = apply(m[,c(target,interact),drop = FALSE],1,\(.x) paste0(.x,collapse = "-"))
+  state_x = apply(m[,target,drop = FALSE],1,\(.x) paste0(.x,collapse = "-"))
+  state_y = apply(m[,interact,drop = FALSE],1,\(.x) paste0(.x,collapse = "-"))
   p_joint = table(joint_state) / length(joint_state)
   p_x = table(state_x) / length(state_x)
   p_y = table(state_y) / length(state_y)
