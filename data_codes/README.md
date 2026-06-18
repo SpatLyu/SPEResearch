@@ -63,7 +63,7 @@ Please install the following packages before running the scripts:
 
 ``` r
 install.packages(c("readr", "dplyr", "purrr", "tidyr", "tibble", 
-                   "ggplot2", "ggsave", "plot3D", "viridis", 
+                   "ggplot2", "ggview", "plot3D", "viridis", 
                    "sf", "terra", "tmap", "psych", "gstat", 
                    "gdverse", "spEDM"), dep = TRUE)
 ```
