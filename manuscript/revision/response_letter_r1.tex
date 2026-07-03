@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{lipsum} 
+\usepackage{fullpage}
+\usepackage{mathrsfs}
+\usepackage{svg}
+\usepackage{xr}
+\usepackage{amsthm,cite,natbib,url,graphicx,booktabs,lipsum,color,bm,caption,subcaption,soul}
+\usepackage{pifont,tikz,paralist,amssymb}
+\usepackage{xifthen}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{multirow}
+\usepackage{threeparttable}
+
+\definecolor{revisionmodified}{HTML}{F2A6A6}   % red: modified text
+\definecolor{revisionadded}{HTML}{8AC1AF}      % green: newly added text
+\definecolor{revisionmoved}{HTML}{B4D9FF}      % blue: relocated/moved text
+
+% 自定义 Reviewer 计数器
+\newcounter{reviewer}
+\setcounter{reviewer}{0}
+\newcounter{point}[reviewer]
+\setcounter{point}{0}
+
+% % 将 Reviewer 的计数方式改为字母（A, B, C, D, ...）
+% \renewcommand{\thereviewer}{\Alph{reviewer}}
+
+% 定义 Reviewer 的引用格式
+\renewcommand{\thepoint}{Comment\,\thereviewer.\arabic{point}}
+
+% 定义 Associate Editor 的评论环境
+\newenvironment{point1}
+   {\refstepcounter{point} \bigskip \noindent {\textbf{Editor Comment~}} ---\ }
+   {\par }
+
+% 定义 Reviewer 的评论环境
+\newenvironment{point}
+   {\refstepcounter{point} \bigskip \noindent {\textbf{Reviewer~\thepoint} } ---\ }
+   {\par }
+
+% 定义 Reviewer 的简短评论命令
+\newcommand{\shortpoint}[1]{\refstepcounter{point}   \bigskip \noindent 
+	{\textbf{Reviewer~Point~\thepoint} } ---~#1  }
+
+% 定义回复环境
+\newenvironment{reply}
+   {\medskip \noindent \color{blue} \begin{sf}\textbf{Reply}:\  }
+   {\medskip \par \end{sf}}
+
+% 定义简短回复命令
+\newcommand{\shortreply}[2][]{\medskip \noindent \begin{sf}\textbf{Reply}:\  #2
+	\ifthenelse{\equal{#1}{}}{}{ \hfill \footnotesize (#1)}%
+	\medskip \end{sf}}
+
+% 允许跳过某些 Reviewer
+\newcommand{\skipreviewer}{\stepcounter{reviewer}}
+
+% 定义 Reviewer 部分
+\newcommand{\reviewersection}{\stepcounter{reviewer} \bigskip \hrule
+                  \section*{Reviewer \thereviewer}}
+
+\title{Response to Reviewers' comments \\ Manuscript Number: IJGIS-2026-0262}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\vspace{-30pt}
+
+The authors would like to thank the editor and reviewers for their constructive comments and suggestions, which have greatly improved the quality of this manuscript. In response, we have carefully revised the manuscript in accordance with all editorial and reviewers' comments. Our point-by-point responses are provided below. In the revised manuscript (version with tracked changes), all changes made in response to the editor's and reviewers' comments are highlighted with a colored background (e.g., \colorbox{revisionmodified}{\strut as shown here}).
+% In the revised manuscript, all changes made in response to the editor’s and reviewers’ comments are highlighted as follows: \colorbox{revisionmodified}{\strut modified content}, \colorbox{revisionadded}{\strut newly added content}, and \colorbox{revisionmoved}{\strut content relocated within the manuscript}.
+
+\begin{point1}
+
+\vspace{0.5em}
+
+Please address all reviewer comments in your revision. 
+
+Please also closely proof-read the manuscript.  Many parts of the text read like they are AI generated, for example wordy statements with too many adjectives that ultimately say nothing useful.
+
+I provide three examples here but the entire MS needs to be checked. 
+
+The first para in Section 3.1 can be deleted:
+"Figure 3 presents the quantitative comparison of spatial association strength among the simulated variables. Figure 3a and Figure 3b , previously introduced, illustrate the data generation mechanism and the resulting spatial data. Here we focus on the comparative performance shown in Figure 3c."
+
+There is no reason one would need to state that two figure panels are previously introduced when the figure is first referenced in the immediately preceding sentence.  Figure 3 can be referred to in the next para as a cross-reference:  "The results (Figure 3) demonstrate..."
+
+The Discussion section needs to be more focused.  It also contains text that reads like it is AI generated, for example unnecessarily grandiose and empty statements such as "Beyond univariate complexity measurement, this study also engages with broader information theoretic measures, particularly the application of mutual information in spatial analysis".
+
+L36.  This is not a critical challenge.  Rephrase. 
+
+In terms of the analyses, please explain how a Pearson's correlation provides a good comparison for a non-linear relationship.  Or use a different measure.  See also the comments by Reviewer 1.
+\end{point1}
+
+\begin{reply}
+
+\vspace{0.5em}
+
+We sincerely thank the Editor and the reviewers for their careful evaluation of our manuscript, for the constructive comments and suggestions, and for the clear guidance on the revision. We have carefully considered all comments and have revised the manuscript accordingly. In addition, we have conducted supplementary analyses to further examine the validity and interpretability of the proposed PaDI method.
+
+The major revisions are summarized as follows.
+
+\textbf{Introduction.} We have expanded the Introduction to better position our work within the relevant literature. In particular, we have incorporated the classical perspectives on directional influence and causal directionality, as well as related developments in spatial and spatiotemporal statistical modeling, as suggested by the reviewers. We have also clarified several expressions to improve the overall readability and conceptual precision.
+
+\textbf{Material and methods.} We have extended the methodological framework by introducing a statistical significance assessment for the estimated directional influence (PaDI values). In addition, we have included Geographical Convergent Cross Mapping (GCCM) as a benchmark method and provided a more detailed description of the corresponding experimental design.
+
+\textbf{Results.} The Results section has been updated accordingly to report the outcomes of the additional analyses, including the statistical assessment of PaDI estimates and the comparative evaluation with GCCM.
+
+\textbf{Discussion.} We have substantially revised the Discussion to clarify the relationship between PaDI and existing geostatistical approaches, to better articulate the advantages of PaDI in comparison with GCCM, and to distinguish it from related approaches such as GPC. We have also incorporated the reviewers' suggestions to outline potential directions for future research.
+
+All specific comments raised by the reviewers, including technical corrections and figure-related issues, have been carefully addressed in the revised manuscript.
+
+\end{reply}
+
+\paragraph{Note:} All line numbers mentioned in this response letter refer to the small line numbers adjacent to the text in the revised manuscript (as generated by the \LaTeX{} line-numbering package). These may not correspond to the line numbers used by the submission system, which tend to be larger and differ from those in the manuscript.
+
+% In addition, several new comparative experiments have been added in this revision, and the corresponding figures are provided in the Supplementary Material. Moreover, all original case studies have been re-analyzed using the extended algorithms implemented in the \textit{tEDM} package developed in this study, which has resulted in substantial updates to multiple figures. To facilitate the reviewers' examination of the revised results and figure changes, we provide a complete list of all figures in the revised manuscript, including both main-text figures and supplementary figures, after the point-by-point responses. For clarity, Figures~1--6 referenced in the point-by-point responses correspond to Figures~1--6 in the revised manuscript, whereas Figures~7--11 in the point-by-point responses correspond to Supplementary Figures~S1--S5 in the Supplementary Material.
+
+\newpage
+
+% \skipreviewer
+\reviewersection
+
+\begin{point}
+
+\vspace{0.5em}
+
+This manuscript presents a new method - spatial pattern entropy - which provides a spatial measure of entropy for continuous data without the need to reduce the data into categories first. This is a worthy goal as it reduces information loss arising from the classification process. I can see valid applications in several fields of application. Throughout, this manuscript is very well presented and justified - I therefore only provide relatively few minor suggestions for improvement.
+
+The introduction is clear, concise and well presented. It did, however, feel like it was going to lead into a more detailed literature review, and not straight into the method. I think that some key literature has been missed as a result, which misses the opportunity to situate this work in the broader context of spatial entropy methods. I don't have a comprehensive knowledge of the relevant literature here, but Batty's work and that drawing from it, for example, feels like it should at least be mentioned. A good overview (though far more detailed than would be required here) is given in the Alteri et al (2019) reference that you already use (\nolinkurl{https://www.sciencedirect.com/science/article/pii/S1364815221001924}). I appreciate the differentiation caused by continuous data, and the need to be careful on the word count, but I think that a bit more context would be of great value to the reader.
+
+The method is well presented - though the method is inherently complex, it is clear to follow and appears to be robust. My only suggestions here are that a few subheadings (e.g., for the global version, joint pattern distributions and the local version), and that dark association might benefit from a clear one-line definition (possibly also dark causality to avoid a lookup for the reader).
+
+The equations in Figure 1 are a little too small to read clearly - perhaps they could be removed to the text or supplementary material?
+
+It would be useful to explain the content of the variables in the Columbus OH dataset (crime could be guessed, but 'hoval' and 'inc' are less obvious). This could be carried through to the results, where replacing the variable name (inc) with a description (income?) would make be clearer.
+
+In second part of the method (the evaluation approach), why did you choose to use a Pearson's correlation for comparison as opposed to a Spatial equivalent such as:
+\begin{itemize}
+    \item Wartenberg (1985): \nolinkurl{https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1538-4632.1985.tb00849.x}
+    \item Lee (2001): \nolinkurl{https://link.springer.com/article/10.1007/s101090100064}
+    \item Wolf (2024): \nolinkurl{https://www.tandfonline.com/doi/full/10.1080/24694452.2024.2326541}
+\end{itemize}
+Would these not provide a better basis for comparison (as they would be expected to outperform Pearson's R for spatial data)? It is quite possible that it doesn't make a great deal of difference (as these methods are still looking for a linear relationship, so the advantages of the proposed method will still stand), it just stood out to me that the non-spatial approach seemed like an odd choice to compare with a spatial method. Nevertheless, the artificial surface creates a good illustration of the specific case in which this method will outperform alternative methods.
+
+The discussion and conclusion are very good, recapping the benefits and goals of this approach before considering some of the limitations and pointing to interesting directions for further development.
+
+In my view - this is a high quality paper that should be published following consideration of the minor comments provided above.
+
+NB: I have no affiliation with any of the references I have provided in this review.
+
+\end{point}
+
+\begin{reply}
+
+\vspace{0.5em}
+
+Thank you for this helpful suggestion. In response, we have incorporated comparisons with GCCM \citep{gao2023gccm} in the simulation experiments, two empirical case studies, as well as additional supplementary analyses. We have also expanded the manuscript to more clearly discuss the conceptual differences between PaDI and GCCM.
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+``... Across both synthetic benchmarks and real-world case studies, the directional influence estimates obtained using PaDI are benchmarked against those derived from Pearson correlation coefficient (PCC), Optimal Parameters-based Geographical Detector (OPGD), and Geographical Convergent Cross Mapping (GCCM) to assess empirical validity and robustness \citep{pearson1895pcc, song2020opgd, gao2023gccm}. PCC is computed using the \texttt{psych} package in R \citep{rpkg_psych}, OPGD is implemented using the \texttt{gdverse} package \citep{lyu2025gdverse}, and GCCM is implemented using the \texttt{spEDM} package \citep{lyu2026gcmc}. For PaDI, the embedding dimension $E$ is first bounded from below using the false nearest neighbors (FNN) method \citep{kennel1992fnn}. Based on this lower bound, the final parameter configuration is determined by maximizing the estimated directional influence strength, ensuring both dynamical consistency and effective characterization of interaction structures in the data. For GCCM, the embedding dimension is similarly constrained using FNN, and the final parameter configuration is selected by maximizing cross mapping skill. ... 
+
+''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~245--256.}}}
+\end{flushright}
+
+\vspace{0.5em}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of directional influence measures under simulated interaction scenarios.}
+\label{tab_benchmark}
+\begin{tabular}{lllllll}
+\toprule
+Scenario & \shortstack{Driver \\ Variable} & \shortstack{Affected \\ Variable} & PaDI & PCC & OPGD & GCCM \\
+\midrule
+\multirow{2}{*}{Positive interactions} 
+& $s_1$ & $s_2$ & $-0.0126^{\#}$ & $0.1876$ & $0.0472^{\#}$ & $0.4447$ \\
+& $s_2$ & $s_1$ & $0.9667$ & $0.1876$ & $0.0816^{\#}$ & $0.3651$ \\
+\midrule
+\multirow{2}{*}{Negative interactions} 
+& $s_1$ & $s_2$ & $-0.0714^{\#}$ & $-0.1037$ & $0.0313^{\#}$ & $0.4323$ \\
+& $s_2$ & $s_1$ & $-0.4440$ & $-0.1037$ & $0.0589^{\#}$ & $0.3343$ \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{flushleft}
+\footnotesize{$^{\#}$ indicates that the result does not pass the convergence diagnostic in PaDI, and the corresponding PCC, OPGD and GCCM estimates are not statistically significant.}
+\end{flushleft}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Directional influence measures among traffic crash count ($crash$), road speed ($speed$), and distance to traffic signals ($dist$) in the Perth traffic crash case.}
+\label{tab_case1}
+\begin{tabular}{llllll}
+\toprule
+\shortstack{Driver \\ Variable} & \shortstack{Affected \\ Variable} & PaDI & PCC & OPGD & GCCM \\
+\midrule
+$speed$ & $crash$ & $0.4997$ & $0.0689^{\#}$ & $0.1004^{\#}$ & $0.1480^{\#}$ \\
+$crash$ & $speed$ & $0.0759$ & $0.0689^{\#}$ & $0.1128^{\#}$ & $0.0794^{\#}$ \\
+\midrule
+$dist$ & $crash$ & $0.1627$ & $-0.3048$ & $0.2667$ & $0.1813$ \\
+$crash$ & $dist$ & $-0.3136$ & $-0.3048$ & $0.1667$ & $0.2734$ \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{flushleft}
+\footnotesize{$^{\#}$ indicates that the result does not pass the convergence diagnostic in PaDI, and the corresponding PCC, OPGD and GCCM estimates are not statistically significant.}
+\end{flushleft}
+\end{table}
+
+From both the numerical results (Tables \ref{tab_benchmark} and \ref{tab_case1}) and theoretical considerations, the advantages of PaDI can be summarized in two main aspects.
+
+First, PaDI enables more reliable identification of asymmetric directional influence between variables. In the benchmark simulation (Table \ref{tab_benchmark}), where only a unidirectional influence from $s_2$ to $s_1$ is imposed, PaDI correctly distinguishes this asymmetry. In contrast, GCCM tends to indicate bidirectional influence between $s_1$ and $s_2$, suggesting a potential limitation in separating true directional influences from mutual dependence induced by complex interaction \citep{lyu2026gcmc}.
+
+Second, beyond quantifying asymmetry in directional influences, PaDI is able to characterize the qualitative type of influence. For example, in Table \ref{tab_benchmark}, PaDI distinguishes positive and negative influences from $s_2$ to $s_1$, while in the traffic crash case (Table \ref{tab_case1}), it reveals more complex interaction patterns ($dist \rightarrow crash \text{ but } crash \dashv dist$) between $dist$ and $crash$. Such distinctions are not directly accessible from GCCM, which primarily focuses on the strength of bi-variable causation.
+
+We further note that these advantages may stem from the modeling strategy adopted in PaDI. Specifically, PaDI leverages a symbolic-dynamics-inspired strategy to separate influence types into positive, negative, and “dark” components, and estimates them in a structured manner. This “separation-then-estimation” strategy helps disentangle overlapping interaction signals and improves the interpretability and identifiability of complex relationships in spatial cross-sectional data.
+
+\vspace{1em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+``From a methodological perspective, a large body of existing methods for quantifying directional influence are often framed under the concept of ``causality'', including, for example, Granger causality and related predictive frameworks \citep{ gao2022causal_inference_spatial_statistics, akbari2023review_spatial_causal_inference}. These methods assess whether information from one variable improves the prediction of another, thereby interpreting predictive ability as a proxy for directional influence \citep{granger_test1, granger_test2}. In this sense, PaDI follows a similar philosophy: the extent to which the spatial dynamics of $x$ can reconstruct the state of $y$ reflects the strength of influence from $x$ to $y$. However, PaDI is specifically designed to address the inseparability issue inherent in Granger-type causality frameworks, where information in the observation space is not readily separable between the driver and the target variables \citep{lyu2026tEDM, lyu2026gcmc}, making it difficult to attribute predictive gain to a specific directional influence. To overcome this limitation, PaDI operates by reconstructing the evolving states of variables in a latent phase space, rather than relying on direct prediction in the observation space. Within this framework, directional influence is quantified based on whether, and to what extent, the variations of one variable encode recoverable information about another. In particular, if $x$ drives $y$, then the spatial dynamics of $x$, arising from inter-location interactions, induce structured variability in $y$ such that the state of $y$ can be inferred from the reconstructed states of $x$. The strength of this recoverability provides a direct measure of directional influence. 
+
+While this perspective is conceptually aligned with empirical dynamic modeling (EDM), which also leverages state-space reconstruction to assess causal relationships \citep{lorenz1969ssr, dixon1999dynamical_systems, sugihara2012ccm}, PaDI differs fundamentally in its operational formulation. Specifically, PaDI encodes variable dynamics into symbolic representations that capture deterministic change patterns (i.e., signatures) in the reconstructed state space. Directional influence is then inferred by evaluating the correspondence between predicted and observed patterns (\textit{Step 3} in Figure~\ref{fig_workflow}), rather than by directly assessing prediction accuracy in the observation space. This formulation enables the distinction of directional influence into qualitatively distinct categories: fully consistent patterns (positive influence), fully opposing patterns (negative influence), and associated but non-monotonic relationships (dark influence). Correspondingly, influence strength is quantified as a weighted ratio of the predicted signatures of the target variable to the signatures of the driver variable (Equation~\ref{eq_normalization}). In contrast to approaches such as GCCM, which rely on local projections followed by direct evaluation of predictive skill \citep{gao2023gccm}, PaDI separates the identification of influence type from its quantification. By resolving directional influence into interpretable pattern-level components, PaDI not only improves the robustness of influence detection but also provides additional insight into the nature of variable interactions, as demonstrated in both benchmark experiments and real-world case studies.''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~390--423.}}}
+\end{flushright}
+
+\vspace{1em}
+
+These additional results and discussions have been incorporated into the revised manuscript to clarify the methodological distinctions and advantages of PaDI relative to GCCM.
+
+\end{reply}
+
+\newpage
+\reviewersection
+
+\begin{point}
+
+\vspace{0.5em}
+
+I only have passing, superficial knowledge of spatial entropy so I had great difficulty making any sense of this manuscript. I will say two things however. First, I do not think it is true that spatial entropy measures only exist for categorical variables: please search for papers by Morton O'Kelly and Daniel Griffith.  Second, the application to the Columbus OH dataset does not tell us anything we didn't already know about housing value, income and crime.
+
+\end{point}
+
+\begin{reply}
+
+\vspace{0.5em}
+
+We sincerely thank the reviewer for this profound and philosophical insight. We completely agree that time possesses a unidirectional arrow, whereas space is inherently isotropic and lacks such an arrow. This fundamental difference indeed makes any direct physical analogy between temporal delay and spatial lag problematic. 
+
+Following your constructive comment, we have carefully clarified how our methodology addresses these two aspects of directionality and the true mathematical rationale behind using spatial lags. We have added a detailed description in the \textit{Material and methods} section of the revised manuscript. Our point-by-point clarifications are as follows:
+
+\vspace{0.5em}
+
+\textbf{1) On the two notions of directionality in spatial context}
+
+\vspace{0.5em}
+
+We appreciate the reviewer's precise distinction between (i) the direction of influence (A driving B) and (ii) spatial directionality (spatial dependence and spillover effects). We clarify that the primary objective of our proposed \textbf{PaDI} method is strictly to quantify the directional influence of type (i), i.e., how a potential driver variable acts upon a target variable.
+
+To ensure that these two aspects are not conflated, PaDI does not attempt to infer the direction of influence directly from the spatial propagation paths (type ii). Instead, we treat the complex spatial dynamics (including spatial dependence and spillover effects) as the \textit{underlying state information} of the system. Through phase space reconstruction and symbolic dynamics, these spatial dynamics are encoded and transformed into high-dimensional \textbf{signatures}. 
+
+In the constructed \textbf{signature space}, the directional influence (type i) is quantified purely by the \textit{asymmetric information transfer} between the driver's signature and the target's signature. By mapping the spatial context (type ii) into the topological features of the signature space, we effectively decouple the spatial directionality from the directional influence. The driving direction is then isolated and measured by evaluating whether the driver's signature space contains sufficient information to reliably predict the target's signature space, and vice versa.
+
+\vspace{0.5em}
+
+\textbf{2) On the rationale of using spatial lag: Addressing the ``time arrow vs. space'' issue}
+
+\vspace{0.5em}
+
+We deeply appreciate the reviewer pointing out the flaw in simply equating spatial lags with temporal delays. We have completely removed the misleading analogy in Line 83. The true rationale for using spatial lags in our framework is strictly rooted in the \textbf{Generalized Embedding Theorem} \citep{schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}, rather than seeking a spatial equivalent of the temporal arrow.
+
+In temporal models (e.g., Takens' theorem), temporal lags $x(t-\tau)$ are used to unfold the \textit{temporal evolution trajectory} of a dynamic system. In contrast, for spatial cross-sectional data, we use spatial lags to unfold the \textit{spatial topological context} (or local spatial state) of a focal unit. 
+
+Mathematically, according to the generalized embedding theorem, for a compact $d$-dimensional manifold $M$, a set of observation functions $h_1, h_2, \dots, h_L$ can form an embedding (a one-to-one map resolving all singularities) if $L \ge 2d+1$. In our geographical context, we define the observation functions based on the focal spatial unit $s$ and its spatial neighbors of different orders $s^{(1)}, s^{(2)}, \dots, s^{(L-1)}$. Thus, the mapping $\psi(x,s) = [h_s(x), h_{s^{(1)}}(x), \dots, h_{s^{(L-1)}}(x)]$ serves to reconstruct the shadow manifold $M_x$. 
+
+Crucially, the spatial lags do \textbf{not} imply that the neighbors ``drive'' or ``influence'' the focal unit in any directional sense. Rather, they serve purely as a set of \textit{independent observation functions} that, together with the focal unit, provide a complete and non-singular topological description of the local spatial state. 
+
+Once the shadow manifolds $M_x$ and $M_y$ are properly reconstructed via these observation functions, the topological variations within them are further encoded into the \textbf{signature spaces} $S_x$ and $S_y$. Within this high-dimensional space, the directional influence (type i) is naturally quantified by cross-mapping predictability: if the states in $S_x$ can reliably predict the states in $S_y$, it indicates that the spatial dynamics of $x$ leave a distinct imprint on $y$, which is intrinsically interpreted as the directional influence of $x$ driving $y$. This geometric and topological asymmetry in the signature spaces mathematically guarantees the identification of the driving direction, thereby elegantly bypassing the philosophical obstacle that ``space does not possess a temporal arrow.'' \textbf{We do not require a spatial analogue of the temporal arrow; rather, we rely on the asymmetric information contents embedded in the reconstructed signature spaces.}
+
+We hope these clarifications help to strengthen the theoretical foundation of our methodology. We have incorporated these explanations into the revised manuscript to provide a more rigorous justification for our approach:
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` The objective of this study is to quantify directional influence between spatial variables, specifically whether one variable drives another. In spatial contexts, however, \emph{directionality} admits two distinct but related interpretations: (i) directional influence between variables, that is, whether one variable drives another (e.g., $x \rightarrow y$); and (ii) spatial directionality, whereby the state of a variable at one location induces systematic effects on the same variable, or on other variables, at neighboring or connected locations through spatial interaction mechanisms such as spatial spillover effects. Rather than attempting to separate these two notions, the proposed method leverages spatial directionality (ii), i.e., spatial dynamics arising from inter-location interactions, as the empirical basis for inferring cross-variable directional influence (i). This perspective is rooted in dynamical systems theory and follows from generalized embedding theorems, which provide the formal foundation for state-space reconstruction by treating observed variables as partial observations of an underlying coupled system evolving on a low-dimensional manifold. These theorems further establish conditions under which the latent system state can be recovered from such observations, including those indexed over structured domains beyond canonical temporal sequences \citep{Takens1981embedding, Mane1981embedding, schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}. When variables are dynamically coupled, the system's intrinsic dynamics induce a directional imprint of the driver variable on the affected variable, such that information about the former is encoded in the structured variability of the latter \citep{sugihara2012ccm, gao2023gccm, lyu2026tEDM}. In spatial settings, this structure arises from spatial interaction processes across locations, which organize observations analogously to temporal lags in time series \citep{lyu2026gcmc}. Accordingly, if $x$ drives $y$, then the nature and strength of this influence can be quantified by the extent to which the spatial dynamics of $x$ enable accurate reconstruction of the variations of $y$, providing a basis for identifying directional (and potentially asymmetric) relationships. ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~82--104 .}}}
+\end{flushright}
+
+\vspace{0.5em}
+
+We thank the reviewer again for these insightful comments, which have helped us improve the rigor of the proposed PaDI method.
+
+\end{reply}
+
+\newpage
+\baselineskip12pt
+\bibliographystyle{elsarticle-harv} 
+\bibliography{references} 
+
+\end{document}

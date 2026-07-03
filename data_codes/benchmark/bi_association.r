@@ -115,6 +115,18 @@ ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |>
   dplyr::mutate(var = "x2 - x3") |> 
   dplyr::bind_rows(ssh_g)
 
+source("./utils/bisam.r")
+
+l_g = tibble::tibble(
+  var = var_combn,
+  l_statistic = var_indices_combn |> 
+  purrr::map_dbl(\(.l) {
+    nb =  sdsfun::spdep_nb(sim)
+    dt = sf::st_drop_geometry(sim)
+    bi_l_statistic(dt[, .l[1], drop = TRUE],
+                   dt[, .l[2], drop = TRUE], nb)
+  }))
+
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
 
@@ -143,23 +155,24 @@ asso_g = tibble::tibble(var = var_combn,
                         #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
-        dplyr::left_join(cor_g, by = "var") |> 
+        # dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(ssh_g, by = "var") |> 
+        dplyr::left_join(l_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
 readr::write_rds(asso_g,"./benchmark/bi_asso.rds")
 
 fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
-  dplyr::select(var, asso, cor, ssh_q) |>
+  dplyr::select(var, asso, ssh_q, l_statistic) |>
   tidyr::pivot_longer(
-    cols = c(asso, cor, ssh_q),
+    cols = c(asso, ssh_q, l_statistic),
     names_to = "metric",
     values_to = "value"
   ) |>
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("asso", "ssh_q", "cor"),
-                    labels = c("Pattern Association", "Power of Determinant", "Correlation"))
+                    levels = c("asso", "ssh_q", "l_statistic"),
+                    labels = c("Pattern Association", "Power of Determinant", "L statistic"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.7) +
@@ -167,7 +180,7 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
     name = "",
     values = c("Pattern Association" = "#450a67", 
                "Power of Determinant" = "#f37252", 
-               "Correlation" = "#7ecdd2")
+               "L statistic" = "#7ecdd2")
   ) +
   ggplot2::scale_x_discrete(
     name = ""
