@@ -160,7 +160,7 @@ asso_g = tibble::tibble(var = var_combn,
         dplyr::left_join(l_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal)
-readr::write_rds(asso_g,"./benchmark/bi_asso.rds")
+readr::write_rds(asso_g, "./benchmark/bi_asso.rds")
 
 fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
   dplyr::select(var, asso, ssh_q, l_statistic) |>

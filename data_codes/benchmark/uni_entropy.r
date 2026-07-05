@@ -36,7 +36,34 @@ source("./utils/infotheo.r")
 pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 8, nb = nb)
 pat[1:5,]
 
-ens = apply(pat, 2, infosp_entropy)
-round(ens, 4)
+median_symbolize_vector = \(vec, nb){
+  m = median(vec, na.rm = TRUE)
+  sym_vecs = rep(NA, length(vec))
+  for (i in seq_along(vec)) {
+    if (is.na(vec[i])) next
+    neighbor_vals = vec[unique(nb[[i]])]
+    sym_vecs[i] = sum(
+      (neighbor_vals[!is.na(neighbor_vals)] >= m) == (vec[i] >= m), 
+      na.rm = TRUE)
+  }
+  return(sym_vecs)
+}
 
-readr::write_rds(ens, "./benchmark/uni_entropy.rds")
+sym_p = sim |> 
+  sf::st_drop_geometry() |> 
+  apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
+
+disc_p = sim |> 
+  sf::st_drop_geometry() |> 
+  apply(2, \(.x) sdsfun::discretize_vector(.x, n = 10, method = "natural"))
+
+uni_entropy = tibble::tibble(rho = seq(0, 0.9, by = 0.1),
+                             spe = apply(pat, 2, infosp_entropy),
+                             syme = apply(sym_p, 2, infosp_entropy),
+                             disce = apply(disc_p, 2, infosp_entropy))
+uni_entropy
+
+readr::write_rds(uni_entropy, "./benchmark/uni_entropy.rds")
+
+readr::read_rds("./benchmark/uni_entropy.rds") |> 
+  knitr::kable(digits = 4)

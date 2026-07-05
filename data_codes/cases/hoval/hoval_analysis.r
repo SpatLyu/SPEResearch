@@ -2,12 +2,13 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
+source("./utils/bisam.r")
 
 set.seed(2026)
 
-vars = c("hoval","inc","crime")
+vars = c("hoval", "inc", "crime")
 
-colu = system.file("case/columbus.gpkg",package="spEDM") |> 
+colu = system.file("case/columbus.gpkg", package = "spEDM") |> 
   sf::read_sf() |> 
   dplyr::select(dplyr::all_of(vars))
 plot(colu)
@@ -29,17 +30,17 @@ map_colu = tmap::tm_shape(colu) +
     legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
-                width = 6.5, height = 9.05,dpi = 300)
+                width = 6.5, height = 9.05, dpi = 300)
 
-spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
-spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
-spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
+spEDM::fnn(colu, "hoval", eps = stats::sd(colu$hoval))
+spEDM::fnn(colu, "inc", eps = stats::sd(colu$inc))
+spEDM::fnn(colu, "crime", eps = stats::sd(colu$crime))
 
 pat = infosp_symbolize(colu, vars, E = 6)
 pat[1:5,]
-apply(pat,2,infosp_entropy)
+apply(pat, 2, infosp_entropy)
 
-var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
@@ -65,7 +66,27 @@ cor_g = colu |>
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
-#ppcor::pcor(colu_df)
+
+ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 6) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = paste0("hoval", " - ", var))
+
+ssh_g = gdverse::opgd("inc ~ crime", data = colu, cores = 6) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = "inc - crime") |> 
+  dplyr::bind_rows(ssh_g)
+
+l_g = tibble::tibble(
+  var = var_combn,
+  l_statistic = var_indices_combn |> 
+  purrr::map_dbl(\(.l) {
+    nb = sdsfun::spdep_nb(colu)
+    dt = sf::st_drop_geometry(colu)
+    bi_l_statistic(dt[, .l[1], drop = TRUE],
+                   dt[, .l[2], drop = TRUE], nb)
+  }))
 
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
@@ -96,15 +117,17 @@ asso_g = tibble::tibble(var = var_combn,
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(ssh_g, by = "var") |> 
+        dplyr::left_join(l_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal,
                       var = forcats::fct_relevel(var,var_combn))
-readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
+readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
 
 table1 = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
-  dplyr::select(var1, var2, mi, asso, cor)
-readr::write_csv(table1,"./cases/hoval/table1_data.csv")
+  dplyr::select(var1, var2, mi, asso, cor, ssh_q, l_statistic)
+readr::write_csv(table1, "./cases/hoval/table1_data.csv")
 
 # table1 |> 
 #   gt::gt() |>
@@ -126,7 +149,7 @@ asso_l = purrr::map_dfc(var_indices_combn,
                         \(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
   purrr::set_names(var_combn) |> 
   sf::st_set_geometry(sf::st_geometry(colu))
-readr::write_rds(asso_l,"./cases/hoval/asso_l.rds")
+readr::write_rds(asso_l, "./cases/hoval/asso_l.rds")
 
 fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   dplyr::select(var, pro_p, inh_p) |> 
@@ -164,7 +187,7 @@ ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
 
 loadNamespace("sf")
 asso_l = readr::read_rds("./cases/hoval/asso_l.rds")
-fig_asso_l =  asso_l |> 
+fig_asso_l = asso_l |> 
   tmap::tm_shape() +
   tmap::tm_polygons(
     fill = names(sf::st_drop_geometry(asso_l)), col = "grey40",

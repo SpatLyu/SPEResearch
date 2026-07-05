@@ -1,11 +1,11 @@
 ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |> 
   terra::rast()
 ntl[is.na(ntl)] = 0
-terra::global(ntl,"range")
+terra::global(ntl, "range", na.rm = TRUE)
 
 sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
-terra::plot(ntl[[1]],col = viridis::inferno(200),axes = FALSE)
-terra::plot(sh,add = TRUE,border = "white",lwd = 2)
+terra::plot(ntl[[1]], col = viridis::inferno(200), axes = FALSE)
+terra::plot(sh, add = TRUE, border = "white", lwd = 2)
 
 map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
   tmap::tm_raster(          
@@ -14,11 +14,9 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     col.legend = tmap::tm_legend(show = FALSE),
     col.free = FALSE       
   ) +
-  tmap::tm_facets(     
-    ncol = 2
-  ) +
+  tmap::tm_facets(ncol = 2) +
   tmap::tm_shape(sh) + 
-  tmap::tm_borders(lwd = 1.5,col = "white") +
+  tmap::tm_borders(lwd = 1.5, col = "white") +
   tmap::tm_layout(
     frame = FALSE,
     panel.labels = c("2005", "2010", "2015", "2020"),
@@ -28,46 +26,41 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     panel.label.bg.color = "white",
     panel.label.bg.alpha = 0.8
   )
-tmap::tmap_save(map_ntl,"./cases/ntl/ntl_map.png",
-                width = 5.5, height = 5.5,dpi = 300)
+tmap::tmap_save(map_ntl, "./cases/ntl/ntl_map.png",
+                width = 5.5, height = 5.5, dpi = 300)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
 
-pat = infosp_symbolize(ntl,
-                       names(ntl),
-                       E = 10)
+pat = infosp_symbolize(ntl, names(ntl), E = 10)
 
-sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+sym_p = seq_len(terra::nlyr(ntl)) |> 
+  purrr::map(\(.l) {
+    ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
+    m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
+    return(terra::focal(ntl[[.l]], w = matrix(1, 3, 3), 
                      fun = \(x) {
-                        if (all(is.na(x))) return(NA)
-                        m = median(x, na.rm = TRUE)
-                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
-                      }, fillvalue = 0) |>
-  terra::values(dataframe = TRUE)
-
-sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
-                     fun = \(x) {
-                        if (all(is.na(x))) return(NA)
-                        m = median(x, na.rm = TRUE)
-                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
-                      }, fillvalue = 0) |>
+                        if (is.na(x[5]) || all(is.na(x))) return(NA)
+                        sum((x[!is.na(x)] >= m) == (x[5] >= m), na.rm = TRUE) 
+                      }, fillvalue = 0))
+  }) |> 
+  terra::rast() |>
   terra::values(dataframe = TRUE)
 
 disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                     \(.i) sdsfun::discretize_vector(
-                            terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
+                            terra::values(ntl[[.i]], mat = TRUE)[,1,drop = TRUE],
                             n = 10, method = "natural"
                           )) |> 
-  do.call(cbind,args = _)
+  do.call(cbind, args = _)
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
-                                spe = apply(pat,2,infosp_entropy),
-                                spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
-                                syme = apply(sym_p,2,infosp_entropy),
-                                disce = apply(disc_p,2,infosp_entropy))
-readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
+                                spe = apply(pat, 2, infosp_entropy),
+                                spe_normalize = apply(pat, 2, infosp_entropy,normalize = TRUE),
+                                syme = apply(sym_p, 2, infosp_entropy),
+                                disce = apply(disc_p, 2, infosp_entropy))
+readr::write_rds(ntl_complexity, "./cases/ntl/ntl_complexity.rds")
 
 fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
   dplyr::select(-spe_normalize) |> 
@@ -91,7 +84,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                               limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
                               breaks = seq(0.5,7.5,by = 1),
-                              limits = c(0.5,7.5)) +
+                              limits = c(0.25,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",

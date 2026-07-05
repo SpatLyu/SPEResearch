@@ -1,7 +1,7 @@
 \documentclass[authoryear,preprint,review,12pt]{elsarticle}
 
 \textheight24cm
-\textwidth15.5cm              
+\textwidth15.5cm
 \oddsidemargin0.25cm
 \topmargin-1.8cm
 \usepackage[utf8]{inputenc}
@@ -67,19 +67,19 @@
 % \author[b,c]{Wenbo Lyu\fnref{cofirst}}
 % % \ead{wenbolyu@hkust-gz.edu.cn}
 
-% \author[c]{Pengcheng Zhang}
+% \author[d]{Pengcheng Zhang}
 % % \ead{pengcheng.zhang@connect.polyu.hk}
 
 % \author[a]{Daming Xu\corref{cor}}
 % % \ead{xudaming@hit.edu.cn}
 
-% \author[d]{Zehua Zhang}
+% \author[e]{Zehua Zhang}
 % % \ead{zehua.zhang@curtin.edu.au}
 
-% \author[e,f,g]{Xiao Li}
+% \author[c,f,g]{Xiao Li}
 % % \ead{xiao-shaw.li@polyu.edu.hk}
 
-% \author[d]{Yongze Song}
+% \author[e]{Yongze Song}
 % % \ead{yongze.song@curtin.edu.au}
 
 % \author[h]{Yiming Qin}
@@ -93,9 +93,9 @@
 
 % \address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
 % \address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
-% \address[c]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[d]{School of Design and the Built Environment, Curtin University, Perth, Australia}
-% \address[e]{Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[c]{Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[d]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[e]{School of Design and the Built Environment, Curtin University, Perth, Australia}
 % \address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
 % \address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong, China}
 % \address[h]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
@@ -133,7 +133,7 @@ By bridging nonlinear dynamics and information theory within a spatial analytica
 
 \subsection{Spatial pattern entropy}
 
-The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{gao2023gccm,zhang2025gpc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
+The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{lyu2026gcmc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2, lyu2026tEDM}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
 
 \begin{figure}[htb!]
 \centering
@@ -313,22 +313,22 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 
 \begin{table}[htbp]
   \centering
-  \caption{Spatial pattern entropy under different spatial autoregressive coefficients.}
-  \label{tab:entropy_rho}
-  \begin{tabular}{cc}
+  \caption{Simulated entropy values under varying levels of spatial autocorrelation ($\rho$), comparing the proposed spatial pattern entropy measure with symbolic entropy and discrete entropy as benchmark methods.}
+  \label{tab_uni_entropy}
+  \begin{tabular}{cccc}
     \toprule
-    $\rho$ & Spatial Pattern Entropy \\
+    $\rho$ & spatial pattern entropy & symbolic entropy & discrete entropy \\
     \midrule
-    0.0 & 6.4326 \\
-    0.1 & 6.3766 \\
-    0.2 & 6.3016 \\
-    0.3 & 6.2746 \\
-    0.4 & 6.2401 \\
-    0.5 & 6.1694 \\
-    0.6 & 6.0664 \\
-    0.7 & 5.9548 \\
-    0.8 & 5.7307 \\
-    0.9 & 5.2754 \\
+    0.0 & 6.4326 & 2.7097 & 3.0986 \\
+    0.1 & 6.3766 & 2.6581 & 3.1061 \\
+    0.2 & 6.3016 & 2.6298 & 3.0985 \\
+    0.3 & 6.2746 & 2.6135 & 3.0960 \\
+    0.4 & 6.2401 & 2.5804 & 3.1544 \\
+    0.5 & 6.1694 & 2.5434 & 3.1527 \\
+    0.6 & 6.0664 & 2.4496 & 3.1941 \\
+    0.7 & 5.9548 & 2.3527 & 3.2055 \\
+    0.8 & 5.7307 & 2.2083 & 3.1969 \\
+    0.9 & 5.2754 & 1.9994 & 3.2068 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -351,7 +351,7 @@ A similar pattern is observed for the relationships between $x_1$ and its nonlin
 
 \subsection{Urban morphology dynamics of Shanghai}\label{case_ntl}
 
-Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures (Spatial Pattern Entropy: $5.2873$--$7.1397$; Symbolic Entropy: $0.6405$--$1.1811$; Discrete Entropy: $0.9999$--$2.2595$). Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is discriminative to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
+Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures (Spatial Pattern Entropy: $5.2873$--$7.1397$; Symbolic Entropy: $0.3564$--$1.0707$; Discrete Entropy: $0.9999$--$2.2595$). Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is discriminative to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
 
 \begin{figure}[htb!]
 \centering
