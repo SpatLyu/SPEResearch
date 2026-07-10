@@ -22,10 +22,12 @@
 \usepackage{amsmath}
 \usepackage{multirow}
 \usepackage{threeparttable}
+\usepackage[dvipsnames]{xcolor}
 
-\definecolor{revisionmodified}{HTML}{F2A6A6}   % red: modified text
-\definecolor{revisionadded}{HTML}{8AC1AF}      % green: newly added text
-\definecolor{revisionmoved}{HTML}{B4D9FF}      % blue: relocated/moved text
+\definecolor{revisionmodified}{HTML}{F2A6A6}   
+\definecolor{revisionadded}{HTML}{8AC1AF}    
+\definecolor{revisionmoved}{HTML}{B4D9FF}   
+\definecolor{revisionchanged}{HTML}{8EDDF9} 
 
 % 自定义 Reviewer 计数器
 \newcounter{reviewer}
@@ -79,7 +81,7 @@
 
 \vspace{-30pt}
 
-The authors would like to thank the editor and reviewers for their constructive comments and suggestions, which have greatly improved the quality of this manuscript. In response, we have carefully revised the manuscript in accordance with all editorial and reviewers' comments. Our point-by-point responses are provided below. In the revised manuscript (version with tracked changes), all changes made in response to the editor's and reviewers' comments are highlighted with a colored background (e.g., \colorbox{revisionmodified}{\strut as shown here}).
+The authors would like to thank the editor and reviewers for their constructive comments and suggestions, which have greatly improved the quality of this manuscript. In response, we have carefully revised the manuscript in accordance with all editorial and reviewers' comments. Our point-by-point responses are provided below. In the revised manuscript (version with tracked changes), all changes made in response to the editor's and reviewers' comments are highlighted with a colored background (e.g., \colorbox{revisionchanged}{\strut as shown here}).
 % In the revised manuscript, all changes made in response to the editor’s and reviewers’ comments are highlighted as follows: \colorbox{revisionmodified}{\strut modified content}, \colorbox{revisionadded}{\strut newly added content}, and \colorbox{revisionmoved}{\strut content relocated within the manuscript}.
 
 \begin{point1}
@@ -113,75 +115,16 @@ The manuscript has been revised following the reviewer comments, with changes im
 
 \vspace{0.5em}
 
-In the Introduction, the literature review on spatial entropy has been revised to improve accuracy and balance. Classical spatial entropy formulations, including those of Batty, are now explicitly acknowledged in the main text. In addition, spatial entropy measures for continuous variables, which were previously underrepresented, have been incorporated to better position the contribution of this study. 
+In the Introduction, the literature review on spatial entropy has been revised to improve accuracy and balance. Classical spatial entropy formulations, including those of Batty, are now explicitly acknowledged in the main text. In addition, spatial entropy measures for continuous variables, which were previously underrepresented, have been incorporated to better position the contribution of this study.  (See lines~25--69 in revised manuscript.)
 
 \vspace{0.5em}
 
-\begingroup
-\color{red}\itshape
-\begin{quote}
-`` A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association \citep{batty1974spatial, batty2014entropy}. Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences \citep{o1988indices, leibovici2009defining}, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes \citep{altieri2019advances, altieri2019measuring}. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
-
-Entropy-based approaches have also been extended to continuous spatial variables. Notably, entropy maximization frameworks have been formulated in continuous space to model spatial interaction patterns \citep{o2010entropy}, and spatial filtering techniques have been employed to derive empirical entropy measures by controlling for spatial autocorrelation \citep{griffith2022moran}. However, these existing approaches exhibit notable limitations when characterizing complex spatial patterns. Specifically, differential entropy relies heavily on accurate probability density function (PDF) estimation, which is inherently difficult for spatially dependent data and often fails to explicitly capture the topological structure of local spatial configurations \citep{batty2010space, altieri2021spatentropy}. Meanwhile, spatial filtering-based empirical entropies are typically constrained by linear spatial dependence assumptions, making them less effective at characterizing the nonlinear spatial interactions and multi-scale structural complexities inherent in continuous fields \citep{griffith2014spatial, griffith2022moran}. Consequently, in practice, many applications still resort to discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails severe information loss regarding the continuous spatial gradients \citep{cang2018spade, lyu2025gdverse}. Accordingly, developing an entropy based framework capable of directly characterizing the structural information of continuous spatial data without relying on arbitrary discretization remains an open methodological issue.
-
-To address this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial structures without explicit binning. Beyond quantifying the complexity of individual spatial variables, SPE also provides a framework for assessing spatial associations between variables. The capability of SPE to quantify spatial complexity is first evaluated using synthetic data generated under different levels of spatial autocorrelation and further examined using nighttime light imagery of Shanghai, where SPE is applied to characterize spatial complexity in a real-world continuous spatial dataset and compared with existing entropy-based measures. Its ability to quantify spatial associations is then assessed using simulated nonlinear spatial relationships and further investigated using the Columbus, OH spatial analysis dataset.
-
-''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
-  see revised manuscript, Lines~25--69.}}}
-\end{flushright}
+In the methodological and empirical sections, the benchmarking strategy has been revised. Pearson's correlation has been replaced with a spatial correlation coefficient (L-statistic), which provides a more appropriate comparison framework in the presence of spatial structure. Additional simulated spatial datasets have been introduced to evaluate univariate complexity measurement. Furthermore, following Reviewer 2's suggestion, our analysis using the Columbus, OH dataset has been expanded to incorporate a broader set of its existing variables, moving beyond the initial focus on housing value, household income, and crime rate. This enables a more comprehensive assessment of the ability of spatial pattern entropy to quantify multivariate spatial associations. (See lines~183--223 in revised manuscript.)
 
 \vspace{0.5em}
 
-In the methodological and empirical sections, the benchmarking strategy has been revised. Pearson's correlation has been replaced with a spatial correlation coefficient (L-statistic), which provides a more appropriate comparison framework in the presence of spatial structure. Additional simulated spatial datasets have been introduced to evaluate univariate complexity measurement. Furthermore, following Reviewer 2's suggestion, our analysis using the Columbus, OH dataset has been expanded to incorporate a broader set of its existing variables, moving beyond the initial focus on housing value, household income, and crime rate. This enables a more comprehensive assessment of the ability of spatial pattern entropy to quantify multivariate spatial associations.
+The Discussion section has been substantially restructured to improve focus and remove overly general or non-informative statements. The revised version emphasizes methodological implications and empirical findings in a more concise and targeted manner. (See lines~326--404 in revised manuscript.)
 
-\vspace{0.5em}
-
-\begingroup
-\color{red}\itshape
-\begin{quote}
-``  For the rigorous evaluation of the proposed spatial pattern entropy method, a comprehensive set of experiments was designed, placing separate emphasis on univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings.  ...... The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches.
-
-Further validation in empirical settings is conducted using two real-world datasets following the same experimental workflow. First, to assess the ability of SPE to characterize univariate spatial complexity, we use annual mean nighttime light intensity data of Shanghai from 2000 to 2024 \citep{chen2021ntl_data}, evaluating its capacity to capture long-term urban structural evolution. Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage housing units without plumbing), and $discbd$ (distance to the central business district). The pattern association derived from spatial pattern entropy is applied to quantify and compare spatial associations between these variables and housing value, providing insights into spatial association structures in an urban context.
-
-''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
-  see revised manuscript, Lines~183--223.}}}
-\end{flushright}
-
-The Discussion section has been substantially restructured to improve focus and remove overly general or non-informative statements. The revised version emphasizes methodological implications and empirical findings in a more concise and targeted manner. 
-
-\vspace{0.5em}
-
-\begingroup
-\color{red}\itshape
-\begin{quote}
-``  Entropy provides a rigorous quantitative language for describing complexity and uncertainty in complex systems \citep{varley2025infotheo}. Within the information theoretic framework, it measures the degree to which system states are diversified and unpredictably arranged, offering insights that are not captured by moment-based statistics \citep{kinney2014equitability}. When applied to spatial data, however, the interpretation of entropy becomes more nuanced, as spatial data are not merely collections of independent values but structured configurations shaped by neighborhood interactions and spatial dependence. Capturing such configuration-driven complexity requires entropy measures that explicitly account for spatial structure rather than relying only on value distributions.
-
-Most established spatial entropy measures require categorical inputs, thereby imposing a quantization step that may obscure intrinsic continuous variations \citep{altieri2021spatentropy}. Such preprocessing may introduce classification bias and reduce comparability across space and time \citep{altman2006categorizing}. Moreover, certain spatial entropy formulations, such as spatial Boltzmann entropy, are inherently restricted to raster representations, limiting their applicability to vector-based spatial data \citep{gao2018spatial_boltzmann_entropy1, cushman2021spatial_boltzmann_entropy2}. To address these limitations, this study proposes spatial pattern entropy, specifically designed for continuous spatial data and applicable to both vector and raster formats. By integrating phase space reconstruction with symbolic dynamics, the proposed method captures configurational structure directly from continuous spatial data without explicit binning. A key theoretical advantage of this formulation lies in the finite symbolic state space induced by differential encoding. Because the number of admissible patterns is explicitly bounded by the embedding dimension, the resulting entropy measure possesses well-defined numerical limits. This boundedness enhances interpretability and allows comparison across datasets with different scales and sample sizes. In contrast to discretization-based approaches, the symbolic phase space construction preserves relative structural transitions while avoiding classification-induced distortions. Its effectiveness in quantifying spatial complexity is demonstrated through the measurement of simulated data complexity under varying degrees of spatial autocorrelation, followed by an empirical analysis of annual nighttime light intensity in Shanghai from 2000 to 2024, where spatial pattern entropy provides a stable yet discriminative characterization of urban structural evolution.
-
-Spatial pattern entropy is not limited to measuring the complexity of a single variable, but can be used to quantify spatial associations between variables. Specifically, a normalized mutual information-based measure is constructed on the same pattern representation used in entropy estimation, ensuring consistency between univariate and multivariate analyses. In addition, the symbolic patterns generated during entropy computation are used to distinguish different types of spatial association. The proposed pattern association measure is evaluated using both synthetic data and the Columbus, OH spatial analysis dataset. The results are consistent with previous studies showing that mutual information-based approaches are effective in detecting general statistical dependence beyond linear relationships \citep{reshef2011mic, kinney2014equitability}. By combining mutual information with spatial pattern representations derived from phase space reconstruction, the method captures statistical dependence while incorporating spatial structural information.
-
-A useful property of spatial pattern entropy is that it is model-free and does not impose parametric assumptions on the underlying spatial process. The only parameter that requires prior determination is the embedding dimension, which can be selected using the false nearest neighbors method \citep{kennel1992fnn}, as demonstrated in Figure~2b. This data-driven procedure ensures that the reconstructed spatial phase space sufficiently unfolds the intrinsic dynamics while avoiding over-embedding. Despite its effectiveness, the current embedding construction primarily relies on spatial lag-based neighborhood ordering, which may not fully capture anisotropic spatial dependencies or directional heterogeneity present in complex geographical systems \citep{gneiting2002anisotropy}. In settings where spatial processes exhibit strong directional structure or multi-scale interactions, a fixed lag-based embedding may provide only a partial unfolding of the underlying spatial dynamics \citep{getis2009swm}. Future research may explore more adaptive embedding strategies, including anisotropy-aware neighborhood constructions or data-driven embedding schemes learned from sample characteristics \citep{janowicz2019geoai}. Incorporating such approaches could further enhance the representational capacity of the reconstructed phase space and improve the sensitivity of symbolic pattern extraction to subtle spatial structural variations.
-
-Finally, the information-theoretic foundation of spatial pattern entropy offers a direct pathway for spatial causal discovery. Information flow is widely interpreted as suggestive of causal influence \citep{schreiber2000}, and in time series analysis information-theoretic methods have led to numerous causal discovery methods, including measures based on information transfer and information decomposition for identifying directional dependencies \citep{liang2005inflow, martinez2024surd, mediano2025iid}. In spatial analysis, however, the development of causal discovery tools remains comparatively limited. Recent studies have begun integrating information theory with classical spatial analytical frameworks, resulting in methodological advances such as entropy-based measures of spatial stratified heterogeneity \citep{bai2023sshicm}, entropy-based local indicators of spatial association \citep{naimi2019elsa}, and the information-theoretical V-measure for map comparison \citep{nowosad2018infotheo_vmeasure}. Building on spatial pattern entropy, future research could develop spatial causal entropy or information decomposition measures to identify causal influences and interaction structures in geographic processes, extending the current framework from association to causation.
-
-''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
-  see revised manuscript, Lines~326--392.}}}
-\end{flushright}
 
 \vspace{0.5em}
 
@@ -245,7 +188,7 @@ Following the reviewer's suggestion, the Introduction has been revised to provid
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association \citep{batty1974spatial, batty2014entropy}. Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences \citep{o1988indices, leibovici2009defining}, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes \citep{altieri2019advances, altieri2019measuring}. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
 
@@ -256,7 +199,7 @@ Entropy-based approaches have also been extended to continuous spatial variables
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~25--58.}}}
 \end{flushright}
 
@@ -271,7 +214,7 @@ The organization of the Methods section has been improved by adding additional s
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` \paragraph{Global spatial pattern entropy}
 
@@ -314,7 +257,7 @@ An important property of this formulation is that the expectation of the local p
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~126--181.}}}
 \end{flushright}
 
@@ -337,19 +280,19 @@ The equations previously included in Figure~1 primarily served as placeholders, 
 
 \vspace{0.5em}
 
-The description of the Columbus, OH spatial analysis dataset has been expanded to clarify the meaning of each variable used in the analysis (this analysis has been expanded to incorporate a broader set of its existing variables, moving beyond the initial focus on $hoval$, $inc$, and $crime$):
+The description of the Columbus, OH spatial analysis dataset has been expanded to clarify the meaning of each variable used in the analysis (this analysis has been expanded to incorporate a broader set of its existing variables, moving beyond the initial focus on $hoval$, $inc$ and $crime$):
 
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` ... Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage housing units without plumbing), and $discbd$ (distance to the central business district). ... ''
 \end{quote}
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~215--220 .}}}
 \end{flushright}
 
@@ -362,14 +305,14 @@ The reviewer's suggestion regarding the use of spatial measures instead of Pears
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
-`` ... The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches ... ''
+`` ... The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches   ... ''
 \end{quote}
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~206--211 .}}}
 \end{flushright}
 
@@ -388,14 +331,14 @@ As detailed in the main text, these results demonstrate the capability of spatia
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` Figure~3 presents the quantitative comparison of spatial association strength among the simulated variables $x_1$, $x_2$, and $x_3$. This result demonstrates the capability of the proposed pattern association measure derived from spatial pattern entropy in capturing nonlinear spatial association. In particular, although $x_2$ and $x_3$ are deterministically linked through trigonometric transformations of $x_1$, forming an exact nonlinear functional relationship, both the spatial correlation coefficient and the optimal parameters-based geographical detector yield very weak association strengths between $x_2$ and $x_3$ ($0.0717$ and $0.0499$, respectively). In contrast, the pattern association measure reports a substantially stronger association strength ($0.3791$), correctly identifying their strong structural coupling. Similarly, the pattern association measure accurately quantifies the strong nonlinear dependencies between $x_1$ and its nonlinear transformations $x_2$ and $x_3$. While spatial correlation and geographical detector capture only limited dependence due to their reliance on linear or stratified variance-based mechanisms, the pattern association derived from spatial pattern entropy consistently yields relatively high strength values. This indicates that the proposed method effectively captures structural similarity in spatial configuration rather than merely value co-variation. ''
 \end{quote}
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~237--250 .}}}
 \end{flushright}
 
@@ -429,21 +372,19 @@ We agree with the reviewer that our previous statement regarding spatial entropy
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association \citep{batty1974spatial, batty2014entropy}. Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences \citep{o1988indices, leibovici2009defining}, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes \citep{altieri2019advances, altieri2019measuring}. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
 
 Entropy-based approaches have also been extended to continuous spatial variables. Notably, entropy maximization frameworks have been formulated in continuous space to model spatial interaction patterns \citep{o2010entropy}, and spatial filtering techniques have been employed to derive empirical entropy measures by controlling for spatial autocorrelation \citep{griffith2022moran}. However, these existing approaches exhibit notable limitations when characterizing complex spatial patterns. Specifically, differential entropy relies heavily on accurate probability density function (PDF) estimation, which is inherently difficult for spatially dependent data and often fails to explicitly capture the topological structure of local spatial configurations \citep{batty2010space, altieri2021spatentropy}. Meanwhile, spatial filtering-based empirical entropies are typically constrained by linear spatial dependence assumptions, making them less effective at characterizing the nonlinear spatial interactions and multi-scale structural complexities inherent in continuous fields \citep{griffith2014spatial, griffith2022moran}. Consequently, in practice, many applications still resort to discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails severe information loss regarding the continuous spatial gradients \citep{cang2018spade, lyu2025gdverse}. Accordingly, developing an entropy based framework capable of directly characterizing the structural information of continuous spatial data without relying on arbitrary discretization remains an open methodological issue.
-
-To address this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial structures without explicit binning. Beyond quantifying the complexity of individual spatial variables, SPE also provides a framework for assessing spatial associations between variables. The capability of SPE to quantify spatial complexity is first evaluated using synthetic data generated under different levels of spatial autocorrelation and further examined using nighttime light imagery of Shanghai, where SPE is applied to characterize spatial complexity in a real-world continuous spatial dataset and compared with existing entropy-based measures. Its ability to quantify spatial associations is then assessed using simulated nonlinear spatial relationships and further investigated using the Columbus, OH spatial analysis dataset.
 
 ''
 \end{quote}
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~25--69.}}}
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~25--58.}}}
 \end{flushright}
 
 
@@ -451,25 +392,21 @@ To address this gap, this study proposes a spatial pattern entropy (SPE) method 
 
 \vspace{0.5em}
 
-We agree that the Columbus, OH dataset is a well-established benchmark with known relationships among housing value, household income, crime rate, and other socioeconomic factors. Initially, we included this dataset primarily as a \textbf{methodological benchmark} to verify whether the proposed spatial pattern entropy (SPE) can accurately capture known spatial associations. \textbf{However, inspired by your comment, we realized that the true ``new contribution'' of this case study lies not in rediscovering known empirical facts, but in revealing the \textit{limitations of conventional measures in quantifying multivariate spatial associations (specifically, identifying reliable association types (positive or negative) and providing a more theoretically consistent ranking)}, and demonstrating the \textit{unique analytical capability of SPE} in this regard.}
+We agree that the Columbus, OH dataset is a well-established benchmark with known relationships among housing value, household income, crime rate, and other socioeconomic factors. Initially, we included this dataset primarily as a \textbf{methodological benchmark} to verify whether the proposed spatial pattern entropy (SPE) can accurately capture known spatial associations. The contribution of this case study therefore lies not in \textit{discovering new empirical relationships}, but in demonstrating the capability of SPE to simultaneously characterize (1) \textbf{the type of spatial association (positive or negative)}, (2) \textbf{the strength of pattern associations among multiple variables (providing a theoretically consistent ranking)}, and (3) \textbf{multivariate spatial relationships without relying on predefined predictive models or stratification schemes}. To better examine this capability, we extended the analysis beyond the commonly discussed relationships between housing value, household income, and crime to a multivariate setting. The revised analysis considers the associations between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district).
 
 \vspace{0.5em}
 
-To substantiate this, we have expanded the empirical investigation by incorporating additional variables beyond housing value, income, and crime. Specifically, the revised manuscript considers the associations between $hoval$ (housing value) and multiple explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district). The pattern associations derived from SPE are used to quantify and compare the spatial relationships between these variables and housing value, thereby providing a more comprehensive assessment of the method in a multivariate spatial context. 
+The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively).
 
 \vspace{0.5em}
 
-\begingroup
-\color{red}\itshape
-\begin{quote}
-`` Further validation in empirical settings is conducted using two real-world datasets following the same experimental workflow. First, to assess the ability of SPE to characterize univariate spatial complexity, we use annual mean nighttime light intensity data of Shanghai from 2000 to 2024 \citep{chen2021ntl_data}, evaluating its capacity to capture long-term urban structural evolution. Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage housing units without plumbing), and $discbd$ (distance to the central business district). The pattern association derived from spatial pattern entropy is applied to quantify and compare spatial associations between these variables and housing value, providing insights into spatial association structures in an urban context. ''
-\end{quote}
-\endgroup
+By comparing the results across different methods, we highlight a critical \textbf{new methodological insight}: \textbf{conventional measures exhibit limitations in providing reliable, type-aware rankings of spatial associations, whereas SPE offers a more robust and theoretically grounded alternative.} 
+\begin{itemize}
+    \item \textbf{Limitations of conventional measures:} The geographical detector quantifies spatial association strength without distinguishing its influence type (positive or negative). In addition, due to its variance-based formulation, it may also provide limited discrimination when comparing the relative importance of variables, which can lead to ambiguous or potentially misleading rankings. For instance, it ranks \textit{crime} as the strongest determinant ($q = 0.4645$), which contradicts the well-known negative impact of crime on housing values. Meanwhile, the L-statistic is constrained by its reliance on linear assumptions, leading to a less discriminative ranking.
+    \item \textbf{The ``New Thing'' provided by SPE:} The pattern association derived from SPE not only correctly identifies the \textit{type} of the associations (positive for \textit{inc}, \textit{discbd} and \textit{open}, negative for \textit{crime} and \textit{plumb}) but also provides a \textbf{robust and theoretically consistent ranking} of the relative association strengths of these variables (i.e., \textit{inc} [0.2722] $>$ \textit{crime} [-0.2514] $>$ \textit{discbd} [0.1604] $>$ \textit{open} [0.1467] $>$ \textit{plumb} [-0.1243]). 
+\end{itemize}
 
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~212--223 .}}}
-\end{flushright}
+Therefore, the application of the Columbus dataset does not aim to tell us ``\textit{that} income affects housing value'' (which we already know), but rather demonstrates ``\textit{how} SPE can serve as a useful tool for \textbf{quantifying multivariate spatial associations}'' where traditional methods fall short.
 
 \begin{table}[htb!]
 \centering
@@ -492,40 +429,9 @@ plumb  & -0.1243 & 0.2704 & -0.0838 \\
 \end{tabular*}
 \end{table}
 
-\begin{figure}[htb!]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure5.jpeg}
-\caption{Demonstrating the capability of spatial pattern entropy to quantify spatial associations using the Columbus, OH dataset. 
-\textbf{a} Maps of the \textit{hoval}, \textit{inc}, \textit{crime}, \textit{open}, \textit{plumb}, and \textit{discbd} variables in the Columbus, OH dataset. 
-\textbf{b} Proportions of identical (indicating positive association) and opposite (indicating negative association) sign patterns among these variables.}
-\label{fig_case_hoval}
-\end{figure}
-
-The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively):
-
 \vspace{0.5em}
 
-\begingroup
-\color{red}\itshape
-\begin{quote}
-`` As reported in Table~2, the quantitative comparison reveals differences among the three measures in quantifying the spatial associations with \textit{hoval}. All three measures identify strong associations between \textit{hoval} and \textit{inc} as well as \textit{crime}. However, the geographical detector quantifies the spatial association without distinguishing its type (positive or negative), whereas both the pattern association and L-statistic indicate a positive relationship with \textit{inc} and a negative relationship with \textit{crime}. The pattern association further provides a ranking of the spatial relationships between housing value and the explanatory variables.
-
-Among all variables, \textit{inc} exhibits the strongest association with \textit{hoval} ($0.2722$), which is consistent with the fundamental role of household income in determining housing affordability and residential choice. Higher-income neighborhoods generally support higher housing values through greater purchasing capacity and demand. The negative association between \textit{crime} and \textit{hoval} ($-0.2514$) represents the second strongest relationship, suggesting that higher crime rates are spatially associated with lower housing values, likely due to their effects on residential desirability, perceived safety, and rental or property market conditions. Other variables, including \textit{discbd}, \textit{open}, and \textit{plumb}, show relatively weaker associations with \textit{hoval} ($0.1604$, $0.1467$, and $-0.1243$, respectively). These factors may influence housing values through accessibility, neighborhood amenities, and housing conditions, but their spatial relationships appear less pronounced than those of socioeconomic status and crime characteristics in this dataset. The associations identified by SPE are consistent with expected urban housing dynamics and provide a quantitative characterization of the relative importance of different spatial factors. ''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~305--324 .}}}
-\end{flushright}
-
-By comparing the results across different methods, we highlight a critical \textbf{new methodological insight}: \textbf{conventional measures exhibit limitations in providing reliable, type-aware rankings of spatial associations, whereas SPE offers a more robust and theoretically grounded alternative.} 
-\begin{itemize}
-    \item \textbf{Limitations of conventional measures:} The geographical detector quantifies spatial association strength without distinguishing its influence type (positive or negative). In addition, due to its variance-based formulation, it may also provide limited discrimination when comparing the relative importance of variables, which can lead to ambiguous or potentially misleading rankings. For instance, it ranks \textit{crime} as the strongest determinant ($q = 0.4645$), which contradicts the well-known negative impact of crime on housing values. Meanwhile, the L-statistic is constrained by its reliance on linear assumptions, leading to a less discriminative ranking.
-    \item \textbf{The ``New Thing'' provided by SPE:} The pattern association derived from SPE not only correctly identifies the \textit{type} of the associations (positive for \textit{inc}, \textit{discbd} and \textit{open}, negative for \textit{crime} and \textit{plumb}) but also provides a \textbf{robust and theoretically consistent ranking} of the relative association strengths of these variables (i.e., \textit{inc} [0.2722] $>$ \textit{crime} [-0.2514] $>$ \textit{discbd} [0.1604] $>$ \textit{open} [0.1467] $>$ \textit{plumb} [-0.1243]). 
-\end{itemize}
-
-Therefore, the application of the Columbus dataset does not aim to tell us ``\textit{that} income affects housing value'' (which we already know), but rather demonstrates ``\textit{how} SPE can serve as a useful tool for \textbf{quantifying multivariate spatial associations}'' where traditional methods fall short.
+We also acknowledge the relevance of recent interpretable spatial methods, such as GeoShapley \citep{li2024geoshapley}. However, GeoShapley and SPE address different analytical objectives. GeoShapley explains predictor contributions within a fitted spatial prediction model, whereas SPE characterizes intrinsic spatial associations without requiring a predefined response variable or predictive model. Moreover, the Columbus dataset contains only 49 spatial units, which limits the reliability of training and interpreting complex predictive models. Therefore, a model-free association framework is more appropriate for this case study, while GeoShapley and SPE should be considered complementary approaches for different research questions. This distinction between model-based interpretation approaches and model-free spatial association measures has been further discussed in the revised manuscript (see Discussion section, Lines~379--390).
 
 \vspace{0.5em}
 
@@ -534,16 +440,25 @@ Furthermore, we have clarified the role of the Columbus, OH dataset in the revis
 \vspace{0.5em}
 
 \begingroup
-\color{red}\itshape
+\color{RoyalBlue}\itshape
 \begin{quote}
 `` The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures. ''
 \end{quote}
 \endgroup
 
 \begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~292--297 .}}}
 \end{flushright}
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=1\textwidth]{./figure/figure5.jpeg}
+\caption{Demonstrating the capability of spatial pattern entropy to quantify spatial associations using the Columbus, OH dataset. 
+\textbf{a} Maps of the \textit{hoval}, \textit{inc}, \textit{crime}, \textit{open}, \textit{plumb}, and \textit{discbd} variables in the Columbus, OH dataset. 
+\textbf{b} Proportions of identical (indicating positive association) and opposite (indicating negative association) sign patterns among these variables.}
+\label{fig_case_hoval}
+\end{figure}
 
 \end{reply}
 

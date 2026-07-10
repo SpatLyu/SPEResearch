@@ -438,6 +438,8 @@ Spatial pattern entropy is not limited to measuring the complexity of a single v
 
 A useful property of spatial pattern entropy is that it is model-free and does not impose parametric assumptions on the underlying spatial process. The only parameter that requires prior determination is the embedding dimension, which can be selected using the false nearest neighbors method \citep{kennel1992fnn}, as demonstrated in Figure~\ref{fig_demo}b. This data-driven procedure ensures that the reconstructed spatial phase space sufficiently unfolds the intrinsic dynamics while avoiding over-embedding. Despite its effectiveness, the current embedding construction primarily relies on spatial lag-based neighborhood ordering, which may not fully capture anisotropic spatial dependencies or directional heterogeneity present in complex geographical systems \citep{gneiting2002anisotropy}. In settings where spatial processes exhibit strong directional structure or multi-scale interactions, a fixed lag-based embedding may provide only a partial unfolding of the underlying spatial dynamics \citep{getis2009swm}. Future research may explore more adaptive embedding strategies, including anisotropy-aware neighborhood constructions or data-driven embedding schemes learned from sample characteristics \citep{janowicz2019geoai}. Incorporating such approaches could further enhance the representational capacity of the reconstructed phase space and improve the sensitivity of symbolic pattern extraction to subtle spatial structural variations.
 
+This model-free property also distinguishes spatial pattern entropy from recent interpretable spatial modeling approaches, such as GeoShapley, which provide valuable insights by decomposing the contribution of predictors within a fitted spatial prediction model \citep{li2024geoshapley}. Such model-based methods are particularly useful for understanding how individual variables contribute to predictive outcomes. In contrast, spatial pattern entropy does not require a predefined response-prediction relationship or a trained model, but directly characterizes the intrinsic spatial association  embedded in observed geographic data. Therefore, these approaches address complementary analytical objectives: model-based interpretation methods explain variable contributions conditional on a predictive framework, whereas spatial pattern entropy quantifies spatial relationships without imposing assumptions on the underlying functional form. This distinction enables spatial pattern entropy to be applied in exploratory analyses where the objective is to characterize spatial structures rather than optimize prediction or attribute model outputs.
+
 Finally, the information-theoretic foundation of spatial pattern entropy offers a direct pathway for spatial causal discovery. Information flow is widely interpreted as suggestive of causal influence \citep{schreiber2000}, and in time series analysis information-theoretic methods have led to numerous causal discovery methods, including measures based on information transfer and information decomposition for identifying directional dependencies \citep{liang2005inflow, martinez2024surd, mediano2025iid}. In spatial analysis, however, the development of causal discovery tools remains comparatively limited. Recent studies have begun integrating information theory with classical spatial analytical frameworks, resulting in methodological advances such as entropy-based measures of spatial stratified heterogeneity \citep{bai2023sshicm}, entropy-based local indicators of spatial association \citep{naimi2019elsa}, and the information-theoretical V-measure for map comparison \citep{nowosad2018infotheo_vmeasure}. Building on spatial pattern entropy, future research could develop spatial causal entropy or information decomposition measures to identify causal influences and interaction structures in geographic processes, extending the current framework from association to causation.
 
 \section{Conclusion}\label{sec5}
@@ -448,26 +450,26 @@ This study develops spatial pattern entropy (SPE) as an information theoretic me
 
 No potential conflict of interest was reported by the author(s).
 
-\section*{Data availability statement}
+\section*{Data and code availability statement}
 
 All data and codes supporting the findings of this study are publicly available at \\
 \url{https://figshare.com/s/250c379a89b0c906a080}. 
 % A high-performance and concurrency-enabled C++ implementation of the GCMC method is provided, which is wrapped as an R package named \texttt{spEDM} to support user-friendly access and integration with spatial empirical dynamic modeling workflows. The package is available at \url{https://github.com/stscl/spEDM}.
 
 % All data and codes supporting the findings of this study are publicly available at \\
-% \url{https://github.com/SpatLyu/InfoSPResearch}.
+% \url{https://github.com/SpatLyu/SPEResearch}.
 
-% \section*{AI Disclosure statement}
+\section*{AI Disclosure statement}
 
-% The authors used ChatGPT (GPT-5.1) solely for the purpose of language editing and polishing the manuscript.
+The authors used ChatGPT (GPT-5.5) solely for the purpose of language editing and polishing the manuscript.
 
 % \section*{Funding}
 
 % This work was supported by the National Natural Science Foundation of China [Grant Nos. 72201229, 72361137006] and Centre for Infrastructure Delivery Research Funding P0055981.
 
-% \section*{Acknowledgments}
+\section*{Acknowledgments}
 
-% We sincerely thank the anonymous reviewers for their valuable comments and constructive suggestions, which significantly contributed to refining the conceptual framework of the model, enhancing its application clarity, and elevating the overall quality of the manuscript.
+We sincerely thank the editor and anonymous reviewers for their valuable comments and constructive suggestions, which significantly contributed to enhancing the application clarity and elevating the overall quality of the manuscript.
 
 %\section*{References}
 \baselineskip12pt
