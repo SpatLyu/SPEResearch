@@ -139,7 +139,7 @@ All specific comments raised by the reviewers, including technical corrections a
 
 This manuscript presents a new method - spatial pattern entropy - which provides a spatial measure of entropy for continuous data without the need to reduce the data into categories first. This is a worthy goal as it reduces information loss arising from the classification process. I can see valid applications in several fields of application. Throughout, this manuscript is very well presented and justified - I therefore only provide relatively few minor suggestions for improvement.
 
-The introduction is clear, concise and well presented. It did, however, feel like it was going to lead into a more detailed literature review, and not straight into the method. I think that some key literature has been missed as a result, which misses the opportunity to situate this work in the broader context of spatial entropy methods. I don't have a comprehensive knowledge of the relevant literature here, but Batty's work and that drawing from it, for example, feels like it should at least be mentioned. A good overview (though far more detailed than would be required here) is given in the Alteri et al (2019) reference that you already use (https://www.sciencedirect.com/science/article/pii/S1364815221001924). I appreciate the differentiation caused by continuous data, and the need to be careful on the word count, but I think that a bit more context would be of great value to the reader.
+The introduction is clear, concise and well presented. It did, however, feel like it was going to lead into a more detailed literature review, and not straight into the method. I think that some key literature has been missed as a result, which misses the opportunity to situate this work in the broader context of spatial entropy methods. I don't have a comprehensive knowledge of the relevant literature here, but Batty's work and that drawing from it, for example, feels like it should at least be mentioned. A good overview (though far more detailed than would be required here) is given in the Alteri et al (2019) reference that you already use (\nolinkurl{https://www.sciencedirect.com/science/article/pii/S1364815221001924}). I appreciate the differentiation caused by continuous data, and the need to be careful on the word count, but I think that a bit more context would be of great value to the reader.
 
 The method is well presented - though the method is inherently complex, it is clear to follow and appears to be robust. My only suggestions here are that a few subheadings (e.g., for the global version, joint pattern distributions and the local version), and that dark association might benefit from a clear one-line definition (possibly also dark causality to avoid a lookup for the reader).
 
@@ -148,9 +148,11 @@ The equations in Figure 1 are a little too small to read clearly - perhaps they 
 It would be useful to explain the content of the variables in the Columbus OH dataset (crime could be guessed, but 'hoval' and 'inc' are less obvious). This could be carried through to the results, where replacing the variable name (inc) with a description (income?) would make be clearer.
 
 In second part of the method (the evaluation approach), why did you choose to use a Pearson's correlation for comparison as opposed to a Spatial equivalent such as:
- - Wartenberg (1985): https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1538-4632.1985.tb00849.x
- - Lee (2001): https://link.springer.com/article/10.1007/s101090100064
- - Wolf (2024): https://www.tandfonline.com/doi/full/10.1080/24694452.2024.2326541
+\begin{itemize}
+    \item Wartenberg (1985): \nolinkurl{https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1538-4632.1985.tb00849.x}
+    \item Lee (2001): \nolinkurl{https://link.springer.com/article/10.1007/s101090100064}
+    \item Wolf (2024): \nolinkurl{https://www.tandfonline.com/doi/full/10.1080/24694452.2024.2326541}
+\end{itemize}
 Would these not provide a better basis for comparison (as they would be expected to outperform Pearson's R for spatial data)? It is quite possible that it doesn't make a great deal of difference (as these methods are still looking for a linear relationship, so the advantages of the proposed method will still stand), it just stood out to me that the non-spatial approach seemed like an odd choice to compare with a spatial method. Nevertheless, the artificial surface creates a good illustration of the specific case in which this method will outperform alternative methods.
 
 The discussion and conclusion are very good, recapping the benefits and goals of this approach before considering some of the limitations and pointing to interesting directions for further development.
@@ -158,6 +160,7 @@ The discussion and conclusion are very good, recapping the benefits and goals of
 In my view - this is a high quality paper that should be published following consideration of the minor comments provided above.
 
 NB: I have no affiliation with any of the references I have provided in this review.
+
 \end{point}
 
 \begin{reply}
