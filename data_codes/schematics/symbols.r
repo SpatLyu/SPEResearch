@@ -203,7 +203,7 @@ p_low = ggplot2::ggplot(df_low, ggplot2::aes(x = x, y = y)) +
     x = "Symbolic patterns",
     y = "Probability"
   ) +
-  ggplot2::theme_classic(base_family = "serif", base_size = 15) + 
+  ggplot2::theme_classic(base_family = "serif", base_size = 25) + 
   ggplot2::theme(
     plot.title = ggtext::element_markdown(hjust = 0.5, margin = ggplot2::margin(b = 15)),
     axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 15)),
@@ -221,7 +221,7 @@ p_high = ggplot2::ggplot(df_high, ggplot2::aes(x = x, y = y)) +
     x = "Symbolic patterns",
     y = "Probability"
   ) +
-  ggplot2::theme_classic(base_family = "serif", base_size = 15) +
+  ggplot2::theme_classic(base_family = "serif", base_size = 25) +
   ggplot2::theme(
     plot.title = ggtext::element_markdown(hjust = 0.5, margin = ggplot2::margin(b = 15)),
     axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 15)),
