@@ -187,7 +187,7 @@ x_vals = 1:6
 y_low = c(0.75, 0.10, 0.05, 0.06, 0.03, 0.01)
 df_low = data.frame(x = x_vals, y = y_low)
 
-y_high = rep(0.1, 6) + runif(10, -0.04, 0.04)
+y_high = rep(0.1, 6) + runif(6, -0.04, 0.04)
 y_high = y_high / sum(y_high) 
 df_high = data.frame(x = x_vals, y = y_high)
 
