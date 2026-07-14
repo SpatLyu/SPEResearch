@@ -24,9 +24,9 @@ dev.off()
 
 # --- reconstructed attractors ---
 
-Mx = spEDM::embedded(obs,"x",E = 10,tau = 1)
-My = spEDM::embedded(obs,"y",E = 10,tau = 1)
-Mz = spEDM::embedded(obs,"z",E = 10,tau = 1)
+Mx = spEDM::embedded(obs,"x", E = 10, tau = 1)
+My = spEDM::embedded(obs,"y", E = 10, tau = 1)
+Mz = spEDM::embedded(obs,"z", E = 10, tau = 1)
 
 png(filename = paste0(schematic_dir, "Mx.png"), 
     width = 800, height = 800, res = 150, bg = "white")
