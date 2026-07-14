@@ -211,6 +211,9 @@ p_low = ggplot2::ggplot(df_low, ggplot2::aes(x = x, y = y)) +
     # axis.title.y = ggplot2::element_text(margin = ggplot2::margin(r = 10)),
     panel.grid.major.x = ggplot2::element_blank()
   )
+p_low + ggview::canvas(5.25,4.55)
+ggview::save_ggplot(p_low + ggview::canvas(5.25,4.55),
+                    paste0(schematic_dir,"/low_entropy.png"), dpi = 600)
 
 p_high = ggplot2::ggplot(df_high, ggplot2::aes(x = x, y = y)) +
   ggplot2::geom_col(fill = bar_color, width = 0.4) +
