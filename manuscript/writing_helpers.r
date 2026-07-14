@@ -1,22 +1,22 @@
-# figures: pdf -> png
-.pdf2png = \(pdfname,pngname,dpi = 300){
-  pdftools::pdf_convert(pdf = pdfname, filenames = pngname, dpi = dpi)
+# figures: pdf -> jpeg
+.pdf2jpeg = \(pdfname, jpegname, dpi = 600){
+  pdftools::pdf_convert(pdf = pdfname, format = "jpeg", filenames = jpegname, dpi = dpi)
 }
 
-.pdf2png("./data_codes/schematics/schematic.pdf",
-         "./manuscript/origin/figure/figure1.png")
+.pdf2jpeg("./data_codes/schematics/schematic.pdf",
+         "./manuscript/revision/figure/figure1.jpeg")
 
-.pdf2png("./data_codes/schematics/illustrative.pdf",
-         "./manuscript/origin/figure/figure2.png")
+.pdf2jpeg("./data_codes/schematics/illustrative.pdf",
+         "./manuscript/revision/figure/figure2.jpeg")
 
-.pdf2png("./data_codes/benchmark/benchmark.pdf",
-         "./manuscript/origin/figure/figure3.png")
+.pdf2jpeg("./data_codes/benchmark/benchmark.pdf",
+         "./manuscript/revision/figure/figure3.jpeg")
 
-.pdf2png("./data_codes/cases/ntl/case_ntl.pdf",
-         "./manuscript/origin/figure/figure4.png")
+.pdf2jpeg("./data_codes/cases/ntl/case_ntl.pdf",
+         "./manuscript/revision/figure/figure4.jpeg")
 
-.pdf2png("./data_codes/cases/hoval/case_hoval.pdf",
-         "./manuscript/origin/figure/figure5.png")
+.pdf2jpeg("./data_codes/cases/hoval/case_hoval.pdf",
+         "./manuscript/revision/figure/figure5.jpeg")
 
 
 
