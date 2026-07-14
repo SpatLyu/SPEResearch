@@ -178,7 +178,61 @@ ggview::save_ggplot(fig_p + ggview::canvas(5.25,6.55,dpi = 300),
 # --- information theory ---
 
 ##############################################################
-# 1. Two variable Venn diagram for X and Y (see infotheo.tex)
+# 1. Entropy for X, that is H(X)
+##############################################################
+
+set.seed(2026)
+
+x_vals = 1:10
+y_low = c(0.85, 0.05, 0.03, 0.02, 0.015, 0.01, rep(0.005, 4))
+df_low = data.frame(x = x_vals, y = y_low)
+
+y_high = rep(0.1, 10) + runif(10, -0.04, 0.04)
+y_high = y_high / sum(y_high) 
+df_high = data.frame(x = x_vals, y = y_high)
+
+bar_color = "#9e3636"  
+title_red = "#8B0000" 
+
+p_low = ggplot2::ggplot(df_low, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_col(fill = bar_color, width = 0.4) +
+  ggplot2::scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1.0)) +
+  ggplot2::scale_x_continuous(breaks = x_vals, labels = rep("\u25a1", 10)) + 
+  ggplot2::labs(
+    title = paste0("<b style='color:", title_red, "; font-size:14pt'>Low entropy</b><br>(more certain)"),
+    x = "Symbolic patterns",
+    y = "Probability"
+  ) +
+  ggplot2::theme_classic(base_family = "serif") + # 使用衬线字体
+  ggplot2::theme(
+    plot.title = ggtext::element_markdown(hjust = 0.5, margin = ggplot2::margin(b = 15)),
+    axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 15)),
+    axis.text.x = ggplot2::element_text(size = 10, margin = ggplot2::margin(t = 5)),
+    axis.title.y = ggplot2::element_text(margin = ggplot2::margin(r = 10)),
+    panel.grid.major.x = ggplot2::element_blank()
+  )
+
+p_high = ggplot2::ggplot(df_high, ggplot2::aes(x = x, y = y)) +
+  ggplot2::geom_col(fill = bar_color, width = 0.4) +
+  ggplot2::scale_y_continuous(limits = c(0, 1), breaks = c(0, 0.5, 1.0)) +
+  ggplot2::scale_x_continuous(breaks = x_vals, labels = rep("\u25a1", 10)) +
+  ggplot2::labs(
+    title = paste0("<b style='color:", title_red, "; font-size:14pt'>High entropy</b><br>(more uncertain)"),
+    x = "Symbolic patterns",
+    y = "Probability"
+  ) +
+  ggplot2::theme_classic(base_family = "serif") +
+  ggplot2::theme(
+    plot.title = ggtext::element_markdown(hjust = 0.5, margin = ggplot2::margin(b = 15)),
+    axis.title.x = ggplot2::element_text(margin = ggplot2::margin(t = 15)),
+    axis.text.x = ggplot2::element_text(size = 10, margin = ggplot2::margin(t = 5)),
+    axis.title.y = ggplot2::element_blank(), 
+    axis.text.y = ggplot2::element_blank(),
+    panel.grid.major.x = ggplot2::element_blank()
+  )
+
+##############################################################
+# 2. Two variable Venn diagram for X and Y (see infotheo.tex)
 #    Terms shown: H(X), H(Y), I(X;Y), H(X|Y), H(Y|X)
 ##############################################################
 
@@ -192,7 +246,7 @@ ggVennDiagram::ggVennDiagram(
   ggplot2::theme(legend.position = "none")
 
 ################################################################
-# 2. Three variable Venn diagram for X, Y, Z (see infotheo.tex)
+# 3. Three variable Venn diagram for X, Y, Z (see infotheo.tex)
 #    Terms shown: H(X|Y,Z), H(Y|X,Z), H(Z|X,Y),
 #                 I(X;Y), I(X;Z), I(Y;Z),
 #                 I(X;Y|Z), I(X;Z|Y), I(Y;Z|X), I(X;Y;Z)
