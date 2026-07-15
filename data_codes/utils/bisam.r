@@ -1,4 +1,5 @@
-bi_l_statistic = \(x, y, listw){
+bi_l_statistic = \(x, y, nb){
+  listw = spdep::nb2listw(nb)
   xl = spdep::lag.listw(listw, x)
   yl = spdep::lag.listw(listw, x)
   xbar = mean(x, na.rm = TRUE)
@@ -59,3 +60,5 @@ grid_sf$C = c(
       2, 2, 2, 3, 2,               
         1, 3, 2, 1               
 )
+
+nb = spdep::poly2nb(grid_sf)
