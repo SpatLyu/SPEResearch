@@ -163,16 +163,16 @@ asso_g = tibble::tibble(var = var_combn,
 readr::write_rds(asso_g,"./benchmark/bi_asso.rds")
 
 fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
-  dplyr::select(var, asso, cor, ssh_q) |>
+  dplyr::select(var, asso, ssh_q, l_statistic) |>
   tidyr::pivot_longer(
-    cols = c(asso, cor, ssh_q),
+    cols = c(asso, ssh_q, l_statistic),
     names_to = "metric",
     values_to = "value"
   ) |>
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("asso", "ssh_q", "cor"),
-                    labels = c("Pattern Association", "Power of Determinant", "Correlation"))
+                    levels = c("asso", "ssh_q", "l_statistic"),
+                    labels = c("Pattern Association", "Power of Determinant", "L statistic"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = var, y = abs(value), fill = metric)) +
   ggplot2::geom_col(position = ggplot2::position_dodge(width = 0.8), width = 0.7) +
@@ -180,7 +180,7 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
     name = "",
     values = c("Pattern Association" = "#450a67", 
                "Power of Determinant" = "#f37252", 
-               "Correlation" = "#7ecdd2")
+               "L statistic" = "#7ecdd2")
   ) +
   ggplot2::scale_x_discrete(
     name = ""
