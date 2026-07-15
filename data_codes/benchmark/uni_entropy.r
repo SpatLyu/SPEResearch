@@ -19,3 +19,23 @@ sim = seq(0, 0.9, by = 0.1) |>
   purrr::set_names(paste0("rho", 0:9)) |> 
   sf::st_set_geometry(sf::st_geometry(grid_sf))
 
+spEDM::fnn(sim,"rho0",eps = stats::sd(sim$rho0))
+spEDM::fnn(sim,"rho1",eps = stats::sd(sim$rho1))
+spEDM::fnn(sim,"rho2",eps = stats::sd(sim$rho2))
+spEDM::fnn(sim,"rho3",eps = stats::sd(sim$rho3))
+spEDM::fnn(sim,"rho4",eps = stats::sd(sim$rho4))
+spEDM::fnn(sim,"rho9",eps = stats::sd(sim$rho9))
+
+source("./utils/symbolize.r")
+source("./utils/infotheo.r")
+source("./utils/bootstrap.r")
+source("./utils/naturedetector.r")
+
+vars = paste0("x",1:3)
+var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_combn = purrr::map_chr(var_indices_combn,
+                           \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
+
+pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 5)
+pat[1:5,]
+
