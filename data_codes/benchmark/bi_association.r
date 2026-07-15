@@ -121,7 +121,7 @@ l_g = tibble::tibble(
   var = var_combn,
   l_statistic = var_indices_combn |> 
   purrr::map_dbl(\(.l) {
-    nb = spdep::poly2nb(sim)
+    nb =  sdsfun::spdep_nb(sim)
     dt = sf::st_drop_geometry(sim)
     bi_l_statistic(dt[, .l[1], drop = TRUE],
                    dt[, .l[2], drop = TRUE], nb)
