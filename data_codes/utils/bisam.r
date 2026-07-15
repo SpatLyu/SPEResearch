@@ -1,3 +1,4 @@
+# reference: https://doi.org/10.1007/s101090100064
 bi_l_statistic = \(x, y, nb){
   listw = spdep::nb2listw(nb)
   xl = spdep::lag.listw(listw, x)
