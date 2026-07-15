@@ -62,3 +62,6 @@ grid_sf$C = c(
 )
 
 nb = spdep::poly2nb(grid_sf)
+bi_l_statistic(grid_sf$A, grid_sf$B, nb)
+bi_l_statistic(grid_sf$A, grid_sf$C, nb)
+bi_l_statistic(grid_sf$B, grid_sf$C, nb)
