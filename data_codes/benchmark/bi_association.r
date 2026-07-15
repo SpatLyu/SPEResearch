@@ -121,7 +121,7 @@ l_g = tibble::tibble(
   var = var_combn,
   l_statistic = var_indices_combn |> 
   purrr::map_dbl(\(.l) {
-    nb =  sdsfun::spdep_nb(sim)
+    nb = sdsfun::spdep_nb(sim)
     dt = sf::st_drop_geometry(sim)
     bi_l_statistic(dt[, .l[1], drop = TRUE],
                    dt[, .l[2], drop = TRUE], nb)
@@ -182,16 +182,14 @@ fig_asso = readr::read_rds("./benchmark/bi_asso.rds") |>
                "Power of Determinant" = "#f37252", 
                "L statistic" = "#7ecdd2")
   ) +
-  ggplot2::scale_x_discrete(
-    name = ""
-  ) +
+  ggplot2::scale_x_discrete(name = "") +
   ggplot2::scale_y_continuous(
     name = "Absolute Strength",
     limits = c(0, 0.5),
     breaks = seq(0, 0.5,by = 0.1),
     expand = c(0,0)
   ) +
-  ggplot2::theme_bw(base_size = 15,base_family = "serif") +
+  ggplot2::theme_bw(base_size = 15, base_family = "serif") +
   ggplot2::theme(
     legend.position = "inside",
     #legend.justification = c(-0.25, 1),
