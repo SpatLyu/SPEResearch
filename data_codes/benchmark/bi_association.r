@@ -115,6 +115,18 @@ ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |>
   dplyr::mutate(var = "x2 - x3") |> 
   dplyr::bind_rows(ssh_g)
 
+source("./utils/bisam.r")
+
+l_g = tibble::tibble(
+  var = var_combn,
+  l_statistic = var_indices_combn |> 
+  purrr::map_dbl(\(.l) {
+    nb = spdep::poly2nb(sim)
+    dt = sf::st_drop_geometry(sim)
+    bi_l_statistic(dt[, .l[1], drop = TRUE],
+                   dt[, .l[2], drop = TRUE], nb)
+  }))
+
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
 
