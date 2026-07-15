@@ -8,6 +8,7 @@ bi_l_statistic = \(x, y, nb){
   return(L_xy)
 }
 
+# test for the bivariate spatial association measure (L-statistic)
 grid = sf::st_bbox(c(xmin = -3, xmax = 3, ymin = -3, ymax = 3)) |> 
   sf::st_make_grid(
     cellsize = 1,
