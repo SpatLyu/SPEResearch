@@ -1,7 +1,7 @@
 bi_l_statistic = \(x, y, nb){
   listw = spdep::nb2listw(nb)
   xl = spdep::lag.listw(listw, x)
-  yl = spdep::lag.listw(listw, x)
+  yl = spdep::lag.listw(listw, y)
   xbar = mean(x, na.rm = TRUE)
   ybar = mean(y, na.rm = TRUE)
   L_xy = sum((xl - xbar) * (yl - ybar)) / sqrt(sum((x - xbar)^2) * sum((y - ybar)^2))
