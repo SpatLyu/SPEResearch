@@ -32,3 +32,4 @@ source("./utils/infotheo.r")
 pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 5)
 pat[1:5,]
 
+apply(pat, 2, infosp_entropy)
