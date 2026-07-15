@@ -30,7 +30,7 @@ The folder is organized by case studies and corresponding figures:
 │   ├── obs.tif
 │   ├── symbols.r                  # Related to Figure 1
 │   ├── demo.r                     # Related to Figure 2
-|   └── *.rds, *.rmd, *.tex, *.docx, *.png, *.pdf, etc.
+|   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── benchmark
 │   ├── bi_association.r           # Related to Figure 3
