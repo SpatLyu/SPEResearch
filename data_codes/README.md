@@ -51,8 +51,9 @@ The folder is organized by case studies and corresponding figures:
 ├── utils
 │   ├── symbolize.r                # Symbolic Dynamics
 │   ├── infotheo.r                 # Information-Theoretic Measures
+|   ├── naturedetector.r           # Nature of Spatial Association
 │   ├── bootstrap.r                # Spatial Block Bootstrap Permutation
-│   └── naturedetector.r           # Nature of Spatial Association
+│   └── bisam.r                    # Bivariate Spatial Association Measure (L-statistic)
 |
 └── README.md
 ```
