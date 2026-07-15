@@ -19,17 +19,17 @@ sim = seq(0, 0.9, by = 0.1) |>
   purrr::set_names(paste0("rho", 0:9)) |> 
   sf::st_set_geometry(sf::st_geometry(grid_sf))
 
-spEDM::fnn(sim,"rho0",eps = stats::sd(sim$rho0))
-spEDM::fnn(sim,"rho1",eps = stats::sd(sim$rho1))
-spEDM::fnn(sim,"rho2",eps = stats::sd(sim$rho2))
-spEDM::fnn(sim,"rho3",eps = stats::sd(sim$rho3))
-spEDM::fnn(sim,"rho4",eps = stats::sd(sim$rho4))
-spEDM::fnn(sim,"rho9",eps = stats::sd(sim$rho9))
+spEDM::fnn(sim, "rho0", eps = stats::sd(sim$rho0), nb = nb)
+spEDM::fnn(sim, "rho1", eps = stats::sd(sim$rho1), nb = nb)
+spEDM::fnn(sim, "rho2", eps = stats::sd(sim$rho2), nb = nb)
+spEDM::fnn(sim, "rho3", eps = stats::sd(sim$rho3), nb = nb)
+spEDM::fnn(sim, "rho4", eps = stats::sd(sim$rho4), nb = nb)
+spEDM::fnn(sim, "rho9", eps = stats::sd(sim$rho9), nb = nb)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
-pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 5)
+pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 7, nb = nb)
 pat[1:5,]
 
 apply(pat, 2, infosp_entropy)
