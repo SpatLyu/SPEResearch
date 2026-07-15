@@ -89,14 +89,14 @@ grid_sf$C = c(
 
 nb = spdep::poly2nb(grid_sf)
 
-spEDM::fnn(grid_sf, "A", eps = stats::sd(grid_sf$A))
-spEDM::fnn(grid_sf, "B", eps = stats::sd(grid_sf$B))
-spEDM::fnn(grid_sf, "C", eps = stats::sd(grid_sf$C))
+spEDM::fnn(grid_sf, "A", eps = stats::sd(grid_sf$A), nb = nb)
+spEDM::fnn(grid_sf, "B", eps = stats::sd(grid_sf$B), nb = nb)
+spEDM::fnn(grid_sf, "C", eps = stats::sd(grid_sf$C), nb = nb)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
-pat = infosp_symbolize(grid_sf, c("A", "B", "C"), E = 3)
+pat = infosp_symbolize(grid_sf, c("A", "B", "C"), E = 3, nb = nb)
 pat[1:5,]
 
 apply(pat, 2, infosp_entropy)
