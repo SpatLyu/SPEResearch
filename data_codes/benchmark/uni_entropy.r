@@ -46,21 +46,9 @@ median_symbolize_vector = \(vec, nb){
   return(sym_vecs)
 }
 
-sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
-                     fun = \(x) {
-                        if (all(is.na(x))) return(NA)
-                        m = median(x, na.rm = TRUE)
-                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
-                      }, fillvalue = 0) |>
-  terra::values(dataframe = TRUE)
-
-sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
-                     fun = \(x) {
-                        if (all(is.na(x))) return(NA)
-                        m = median(x, na.rm = TRUE)
-                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
-                      }, fillvalue = 0) |>
-  terra::values(dataframe = TRUE)
+sym_p = sim |> 
+  sf::st_drop_geometry() |> 
+  apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
 
 disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                     \(.i) sdsfun::discretize_vector(
