@@ -35,18 +35,18 @@ source("./utils/naturedetector.r")
 
 pat = infosp_symbolize(ntl, names(ntl), E = 10)
 
-sym_p = seq_len(terra::nlyr(ntl)) |> 
-  purrr::map(\(.l) {
-    ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
-    m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
-    return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
-                     fun = \(x) {
-                        if (is.na(x[25]) || all(is.na(x))) return(NA)
-                        sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
-                      }, fillvalue = 0))
-  }) |> 
-  terra::rast() |>
-  terra::values(dataframe = TRUE)
+# sym_p = seq_len(terra::nlyr(ntl)) |> 
+#   purrr::map(\(.l) {
+#     ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
+#     m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
+#     return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
+#                      fun = \(x) {
+#                         if (is.na(x[25]) || all(is.na(x))) return(NA)
+#                         sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
+#                       }, fillvalue = 0))
+#   }) |> 
+#   terra::rast() |>
+#   terra::values(dataframe = TRUE)
 
 sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
                      fun = \(x) {
@@ -57,7 +57,7 @@ sym_p = terra::focal(ntl, w = matrix(1, 7, 7),
   terra::values(dataframe = TRUE)
 
 disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
-                    \(.i) infoxtr::discretize(
+                    \(.i) sdsfun::discretize_vector(
                             terra::values(ntl[[.i]], mat = TRUE)[,1,drop = TRUE],
                             n = 10, method = "natural"
                           )) |> 
@@ -70,8 +70,7 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 disce = apply(disc_p, 2, infosp_entropy))
 readr::write_rds(ntl_complexity, "./cases/ntl/ntl_complexity.rds")
 
-fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") 
-fig_ntl_comp = ntl_complexity |> 
+fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
   dplyr::select(-spe_normalize) |> 
   tidyr::pivot_longer(
     cols = c(spe, syme, disce),
