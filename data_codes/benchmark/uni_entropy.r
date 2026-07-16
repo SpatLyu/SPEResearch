@@ -54,7 +54,10 @@ disc_p = sim |>
   sf::st_drop_geometry() |> 
   apply(2, \(.x) sdsfun::discretize_vector(.x, n = 10, method = "natural"))
 
-ens = apply(pat, 2, infosp_entropy)
-round(ens, 4)
+uni_entropy = tibble::tibble(rho = seq(0, 0.9, by = 0.1),
+                             spe = apply(pat, 2, infosp_entropy),
+                             syme = apply(sym_p, 2, infosp_entropy),
+                             disce = apply(disc_p, 2, infosp_entropy))
+uni_entropy
 
-readr::write_rds(ens, "./benchmark/uni_entropy.rds")
+readr::write_rds(uni_entropy, "./benchmark/uni_entropy.rds")
