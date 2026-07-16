@@ -35,18 +35,18 @@ source("./utils/naturedetector.r")
 
 pat = infosp_symbolize(ntl, names(ntl), E = 10)
 
-# sym_p = seq_len(terra::nlyr(ntl)) |> 
-#   purrr::map(\(.l) {
-#     ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
-#     m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
-#     return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
-#                      fun = \(x) {
-#                         if (is.na(x[25]) || all(is.na(x))) return(NA)
-#                         sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
-#                       }, fillvalue = 0))
-#   }) |> 
-#   terra::rast() |>
-#   terra::values(dataframe = TRUE)
+sym_p = seq_len(terra::nlyr(ntl)) |> 
+  purrr::map(\(.l) {
+    ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
+    m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
+    return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (is.na(x[25]) || all(is.na(x))) return(NA)
+                        sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
+                      }, fillvalue = 0))
+  }) |> 
+  terra::rast() |>
+  terra::values(dataframe = TRUE)
 
 sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
                      fun = \(x) {
