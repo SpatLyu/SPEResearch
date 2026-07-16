@@ -16,7 +16,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
   ) +
   tmap::tm_facets(ncol = 2) +
   tmap::tm_shape(sh) + 
-  tmap::tm_borders(lwd = 1.5,col = "white") +
+  tmap::tm_borders(lwd = 1.5, col = "white") +
   tmap::tm_layout(
     frame = FALSE,
     panel.labels = c("2005", "2010", "2015", "2020"),
@@ -26,8 +26,8 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     panel.label.bg.color = "white",
     panel.label.bg.alpha = 0.8
   )
-tmap::tmap_save(map_ntl,"./cases/ntl/ntl_map.png",
-                width = 5.5, height = 5.5,dpi = 300)
+tmap::tmap_save(map_ntl, "./cases/ntl/ntl_map.png",
+                width = 5.5, height = 5.5, dpi = 300)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
@@ -55,7 +55,7 @@ ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
                                 syme = apply(sym_p,2,infosp_entropy),
                                 disce = apply(disc_p,2,infosp_entropy))
-readr::write_rds(ntl_complexity,"./cases/ntl/ntl_complexity.rds")
+readr::write_rds(ntl_complexity, "./cases/ntl/ntl_complexity.rds")
 
 fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
   dplyr::select(-spe_normalize) |> 
