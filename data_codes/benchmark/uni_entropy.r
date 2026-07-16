@@ -38,3 +38,5 @@ pat[1:5,]
 
 ens = apply(pat, 2, infosp_entropy)
 round(ens, 4)
+
+readr::write_rds(ens, "./benchmark/uni_entropy.rds")
