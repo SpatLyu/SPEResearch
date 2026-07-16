@@ -48,7 +48,7 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                             terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
                             n = 10, method = "natural"
                           )) |> 
-  do.call(cbind,args = _)
+  do.call(cbind, args = _)
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat,2,infosp_entropy),
