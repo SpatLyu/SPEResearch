@@ -37,21 +37,21 @@ pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 8, nb = nb)
 pat[1:5,]
 
 median_symbolize_vector = \(vec, nb){
-  sym_vecs = vector("numeric", length(vec))
+  m = median(vec, na.rm = TRUE)
+  sym_vecs = rep(NA, length(vec))
   for (i in seq_along(vec)) {
-    neighbor_vals = vec[nb[[i]]]
-    m = median(neighbor_vals, na.rm = TRUE)
-    sym_vecs[i] = sum(neighbor_vals[!is.na(neighbor_vals)] >= m, na.rm = TRUE)
+    if (is.na(vec[i])) next
+    neighbor_vals = vec[unique(nb[[i]])]
+    sym_vecs[i] = sum(
+      (neighbor_vals[!is.na(neighbor_vals)] >= m) == (vec[i] >= m), 
+      na.rm = TRUE)
   }
   return(sym_vecs)
 }
 
-nb_7 = nb |> 
-  spdep::nblag(3) |> 
-  spdep::nblag_cumul()
 sym_p = sim |> 
   sf::st_drop_geometry() |> 
-  apply(2, \(.x) median_symbolize_vector(.x, nb = nb_7))
+  apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
 
 disc_p = sim |> 
   sf::st_drop_geometry() |> 
