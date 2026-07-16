@@ -50,12 +50,9 @@ sym_p = sim |>
   sf::st_drop_geometry() |> 
   apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
 
-disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
-                    \(.i) sdsfun::discretize_vector(
-                            terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
-                            n = 10, method = "natural"
-                          )) |> 
-  do.call(cbind,args = _)
+disc_p = sim |> 
+  sf::st_drop_geometry() |> 
+  apply(2, \(.x) sdsfun::discretize_vector(.x, n = 10, method = "natural"))
 
 ens = apply(pat, 2, infosp_entropy)
 round(ens, 4)
