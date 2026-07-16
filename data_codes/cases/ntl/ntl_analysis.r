@@ -4,8 +4,8 @@ ntl[is.na(ntl)] = 0
 terra::global(ntl,"range")
 
 sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
-terra::plot(ntl[[1]],col = viridis::inferno(200),axes = FALSE)
-terra::plot(sh,add = TRUE,border = "white",lwd = 2)
+terra::plot(ntl[[1]], col = viridis::inferno(200), axes = FALSE)
+terra::plot(sh, add = TRUE, border = "white", lwd = 2)
 
 map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
   tmap::tm_raster(          
