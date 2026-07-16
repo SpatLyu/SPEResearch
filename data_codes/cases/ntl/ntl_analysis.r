@@ -33,9 +33,7 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
 
-pat = infosp_symbolize(ntl,
-                       names(ntl),
-                       E = 10)
+pat = infosp_symbolize(ntl, names(ntl), E = 10)
 
 sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
                      fun = \(x) {
