@@ -24,12 +24,16 @@ spEDM::fnn(sim, "rho1", eps = stats::sd(sim$rho1), nb = nb)
 spEDM::fnn(sim, "rho2", eps = stats::sd(sim$rho2), nb = nb)
 spEDM::fnn(sim, "rho3", eps = stats::sd(sim$rho3), nb = nb)
 spEDM::fnn(sim, "rho4", eps = stats::sd(sim$rho4), nb = nb)
+spEDM::fnn(sim, "rho5", eps = stats::sd(sim$rho5), nb = nb)
+spEDM::fnn(sim, "rho6", eps = stats::sd(sim$rho6), nb = nb)
+spEDM::fnn(sim, "rho7", eps = stats::sd(sim$rho7), nb = nb)
+spEDM::fnn(sim, "rho8", eps = stats::sd(sim$rho8), nb = nb)
 spEDM::fnn(sim, "rho9", eps = stats::sd(sim$rho9), nb = nb)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 
-pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 7, nb = nb)
+pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 8, nb = nb)
 pat[1:5,]
 
 apply(pat, 2, infosp_entropy)
