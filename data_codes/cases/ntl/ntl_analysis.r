@@ -14,9 +14,7 @@ map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
     col.legend = tmap::tm_legend(show = FALSE),
     col.free = FALSE       
   ) +
-  tmap::tm_facets(     
-    ncol = 2
-  ) +
+  tmap::tm_facets(ncol = 2) +
   tmap::tm_shape(sh) + 
   tmap::tm_borders(lwd = 1.5,col = "white") +
   tmap::tm_layout(
