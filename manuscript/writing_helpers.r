@@ -41,6 +41,7 @@ doi2bib("10.1080/24694452.2023.2223700")       # Information Consistency-Based M
 doi2bib("10.1111/tgis.12315")                  # Boltzmann entropy for Point Patterns
 doi2bib("10.3390/e23121616")                   # Boltzmann entropy for landscape gradient
 doi2bib("10.1111/pirs.12646")                  # Moran eigenvector spatial filtering + Entropy
+doi2bib("10.1111/j.1538-4632.2010.00803.x")    # Entropy in continuous space
 
 doi2bib("10.2307/1912791")                   # Granger Test
 doi2bib("10.1111/pirs.12144")                # Spatial Granger Test
