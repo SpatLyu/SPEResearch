@@ -36,6 +36,39 @@ source("./utils/infotheo.r")
 pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 8, nb = nb)
 pat[1:5,]
 
+median_symbolize_vector = \(vec, nb){
+  sym_vecs = vector("numeric", length(vec))
+  for (i in seq_along(vec)) {
+    neighbor_vals = vec[nb[[i]]]
+    m = median(neighbor_vals, na.rm = TRUE)
+    sym_vecs[i] = sum(neighbor_vals[!is.na(neighbor_vals)] >= m, na.rm = TRUE)
+  }
+  return(sym_vecs)
+}
+
+sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (all(is.na(x))) return(NA)
+                        m = median(x, na.rm = TRUE)
+                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
+                      }, fillvalue = 0) |>
+  terra::values(dataframe = TRUE)
+
+sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (all(is.na(x))) return(NA)
+                        m = median(x, na.rm = TRUE)
+                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
+                      }, fillvalue = 0) |>
+  terra::values(dataframe = TRUE)
+
+disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
+                    \(.i) sdsfun::discretize_vector(
+                            terra::values(ntl[[.i]],mat = TRUE)[,1,drop = TRUE],
+                            n = 10, method = "natural"
+                          )) |> 
+  do.call(cbind,args = _)
+
 ens = apply(pat, 2, infosp_entropy)
 round(ens, 4)
 
