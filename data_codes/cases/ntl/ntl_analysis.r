@@ -1,7 +1,7 @@
 ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |> 
   terra::rast()
 ntl[is.na(ntl)] = 0
-terra::global(ntl,"range")
+terra::global(ntl, "range", na.rm = TRUE)
 
 sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
 terra::plot(ntl[[1]], col = viridis::inferno(200), axes = FALSE)
@@ -33,7 +33,20 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/naturedetector.r")
 
+# ntl[ntl <= 0] = NA
 pat = infosp_symbolize(ntl, names(ntl), E = 10)
+
+sym_p = seq_len(terra::nlyr(ntl)) |> 
+  purrr::map(\(.l) {
+    m = terra::global(ntl[[.l]], median, na.rm = TRUE)[1,1]
+    return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
+                     fun = \(x) {
+                        if (is.na(x[25]) || all(is.na(x))) return(NA)
+                        sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
+                      }, fillvalue = 0))
+  }) |> 
+  terra::rast() |>
+  terra::values(dataframe = TRUE)
 
 sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
                      fun = \(x) {
@@ -51,10 +64,10 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
   do.call(cbind, args = _)
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
-                                spe = apply(pat,2,infosp_entropy),
-                                spe_normalize = apply(pat,2,infosp_entropy,normalize = TRUE),
-                                syme = apply(sym_p,2,infosp_entropy),
-                                disce = apply(disc_p,2,infosp_entropy))
+                                spe = apply(pat, 2, infosp_entropy),
+                                spe_normalize = apply(pat, 2, infosp_entropy,normalize = TRUE),
+                                syme = apply(sym_p, 2, infosp_entropy),
+                                disce = apply(disc_p, 2, infosp_entropy))
 readr::write_rds(ntl_complexity, "./cases/ntl/ntl_complexity.rds")
 
 fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
