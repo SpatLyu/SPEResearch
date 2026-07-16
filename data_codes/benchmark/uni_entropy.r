@@ -46,9 +46,12 @@ median_symbolize_vector = \(vec, nb){
   return(sym_vecs)
 }
 
+nb_7 = nb |> 
+  spdep::nblag(3) |> 
+  spdep::nblag_cumul()
 sym_p = sim |> 
   sf::st_drop_geometry() |> 
-  apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
+  apply(2, \(.x) median_symbolize_vector(.x, nb = nb_7))
 
 disc_p = sim |> 
   sf::st_drop_geometry() |> 
