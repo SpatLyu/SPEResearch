@@ -5,9 +5,9 @@ source("./utils/naturedetector.r")
 
 set.seed(2026)
 
-vars = c("hoval","inc","crime")
+vars = c("hoval", "inc", "crime")
 
-colu = system.file("case/columbus.gpkg",package="spEDM") |> 
+colu = system.file("case/columbus.gpkg", package="spEDM") |> 
   sf::read_sf() |> 
   dplyr::select(dplyr::all_of(vars))
 plot(colu)
