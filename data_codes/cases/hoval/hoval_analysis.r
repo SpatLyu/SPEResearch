@@ -7,7 +7,7 @@ set.seed(2026)
 
 vars = c("hoval", "inc", "crime")
 
-colu = system.file("case/columbus.gpkg", package="spEDM") |> 
+colu = system.file("case/columbus.gpkg", package = "spEDM") |> 
   sf::read_sf() |> 
   dplyr::select(dplyr::all_of(vars))
 plot(colu)
@@ -65,7 +65,17 @@ cor_g = colu |>
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
-#ppcor::pcor(colu_df)
+
+ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 8) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = paste0("x1", " - ", var))
+
+ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable,ssh_q = `Q-statistic`,ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = "x2 - x3") |> 
+  dplyr::bind_rows(ssh_g)
 
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
