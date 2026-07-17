@@ -48,14 +48,6 @@ sym_p = seq_len(terra::nlyr(ntl)) |>
   terra::rast() |>
   terra::values(dataframe = TRUE)
 
-sym_p = terra::focal(ntl, w = matrix(1, 7, 7), 
-                     fun = \(x) {
-                        if (all(is.na(x))) return(NA)
-                        m = median(x, na.rm = TRUE)
-                        sum(x[!is.na(x)] >= m, na.rm = TRUE)
-                      }, fillvalue = 0) |>
-  terra::values(dataframe = TRUE)
-
 disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                     \(.i) sdsfun::discretize_vector(
                             terra::values(ntl[[.i]], mat = TRUE)[,1,drop = TRUE],
