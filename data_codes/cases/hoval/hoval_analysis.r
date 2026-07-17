@@ -106,6 +106,7 @@ asso_g = tibble::tibble(var = var_combn,
                         asso = purrr::map_dbl(var_indices_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(ssh_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal,
                       var = forcats::fct_relevel(var,var_combn))
