@@ -2,6 +2,7 @@ source("./utils/symbolize.r")
 source("./utils/infotheo.r")
 source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
+source("./utils/bisam.r")
 
 set.seed(2026)
 
@@ -76,6 +77,16 @@ ssh_g = gdverse::opgd("inc ~ crime", data = colu, cores = 6) |>
   dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
   dplyr::mutate(var = "inc - crime") |> 
   dplyr::bind_rows(ssh_g)
+
+l_g = tibble::tibble(
+  var = var_combn,
+  l_statistic = var_indices_combn |> 
+  purrr::map_dbl(\(.l) {
+    nb = sdsfun::spdep_nb(colu)
+    dt = sf::st_drop_geometry(colu)
+    bi_l_statistic(dt[, .l[1], drop = TRUE],
+                   dt[, .l[2], drop = TRUE], nb)
+  }))
 
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
