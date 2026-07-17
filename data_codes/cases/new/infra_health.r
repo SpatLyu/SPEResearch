@@ -41,6 +41,20 @@ cor_g = hale |>
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
 
+asso_g = tibble::tibble(var = paste(vars[1],"-",vars[2:4]),
+                        mi = purrr::map_dbl(2:4,
+                                            \(.i) infosp_mi(pat, 1, .i, normalize = F)),
+                        # asso = asso_real,
+                        # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
+                        #             do.call(rbind, args = _) |> 
+                        #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
+                        asso = purrr::map_dbl(2:4,
+                                              \(.i) infosp_mi(pat, 1, .i, normalize = T))) |> 
+        dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(signal_g, by = "var") |>
+        dplyr::mutate(asso = asso * signal,
+                      var = forcats::fct_relevel(var, paste(vars[1],"-",vars[2:4])))
+
 #-----------------------------------------------------------------------------#
 #------            Determining optimal embedding dimension              ------#
 #-----------------------------------------------------------------------------#
