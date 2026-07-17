@@ -20,7 +20,7 @@ apply(pat, 2, infosp_entropy)
 
 patterns = 2:4 |> 
   purrr::map(\(.i) gen_pat_matrix(pat,1,.i)) |> 
-  purrr::set_names(var_combn)
+  purrr::set_names(paste(vars[1],"-",vars[2:4]))
 
 #-----------------------------------------------------------------------------#
 #------            Determining optimal embedding dimension              ------#

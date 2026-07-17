@@ -32,10 +32,6 @@ pat = infosp_symbolize(gtc, vars, E = 6, nb = nb)
 pat[1:5,]
 apply(pat, 2, infosp_entropy)
 
-var_indices_combn = utils::combn(2:7, 2, simplify = FALSE)
-var_combn = purrr::map_chr(var_indices_combn,
-                           \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
-
 patterns = 2:7 |> 
   purrr::map(\(.i) gen_pat_matrix(pat,1,.i)) |> 
   purrr::set_names(paste(vars[1],"-",vars[2:7]))
