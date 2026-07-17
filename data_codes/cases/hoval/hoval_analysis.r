@@ -66,15 +66,15 @@ cor_g = colu |>
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
 
-ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 8) |> 
+ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 6) |> 
   purrr::pluck("factor") |> 
   dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
-  dplyr::mutate(var = paste0("x1", " - ", var))
+  dplyr::mutate(var = paste0("hoval", " - ", var))
 
-ssh_g = gdverse::opgd(x2~x3,data = sim,cores = 8) |> 
+ssh_g = gdverse::opgd("inc ~ crime", data = colu, cores = 6) |> 
   purrr::pluck("factor") |> 
-  dplyr::rename(var = variable,ssh_q = `Q-statistic`,ssh_sig = `P-value`) |> 
-  dplyr::mutate(var = "x2 - x3") |> 
+  dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = "inc - crime") |> 
   dplyr::bind_rows(ssh_g)
 
 # asso_real = purrr::map_dbl(var_indices_combn,
