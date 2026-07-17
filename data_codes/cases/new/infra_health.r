@@ -14,12 +14,12 @@ spEDM::fnn(hale, "soc", E = 1:10, eps = stats::sd(hale$soc), nb = nb)
 
 vars = c("hale", "eco", "env", "soc")
 
-pat = infosp_symbolize(colu, vars, E = 6)
+pat = infosp_symbolize(hale, vars, E = 6)
 pat[1:5,]
 apply(pat, 2, infosp_entropy)
 
-patterns = var_indices_combn |> 
-  purrr::map(\(.l) gen_pat_matrix(pat,.l[1],.l[2])) |> 
+patterns = 2:4 |> 
+  purrr::map(\(.i) gen_pat_matrix(pat,1,.i)) |> 
   purrr::set_names(var_combn)
 
 #-----------------------------------------------------------------------------#
