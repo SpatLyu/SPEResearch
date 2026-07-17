@@ -22,6 +22,25 @@ patterns = 2:4 |>
   purrr::map(\(.i) gen_pat_matrix(pat,1,.i)) |> 
   purrr::set_names(paste(vars[1],"-",vars[2:4]))
 
+signal_g = 2:4 |> 
+  purrr::map_dfr(\(.i) detect_nature_global(pat, 1, .i, normalize = F)) |> 
+  dplyr::mutate(var = paste(vars[1],"-",vars[2:4]),
+                signal = dplyr::if_else(
+                  pro_p >= inh_p, 1, -1
+                ))
+
+cor_g = hale |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("r") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1,names_to = "var2",values_to = "cor") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor,.keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var,cor)
+
 #-----------------------------------------------------------------------------#
 #------            Determining optimal embedding dimension              ------#
 #-----------------------------------------------------------------------------#
