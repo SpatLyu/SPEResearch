@@ -39,10 +39,10 @@ sym_p = seq_len(terra::nlyr(ntl)) |>
   purrr::map(\(.l) {
     ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
     m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
-    return(terra::focal(ntl[[.l]], w = matrix(1, 7, 7), 
+    return(terra::focal(ntl[[.l]], w = matrix(1, 3, 3), 
                      fun = \(x) {
-                        if (is.na(x[25]) || all(is.na(x))) return(NA)
-                        sum((x[!is.na(x)] >= m) == (x[25] >= m), na.rm = TRUE)
+                        if (is.na(x[5]) || all(is.na(x))) return(NA)
+                        sum((x[!is.na(x)] >= m) == (x[5] >= m), na.rm = TRUE) 
                       }, fillvalue = 0))
   }) |> 
   terra::rast() |>
@@ -84,7 +84,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                               limits = c(2000,2025)) +
   ggplot2::scale_y_continuous(name = "Complexity",
                               breaks = seq(0.5,7.5,by = 1),
-                              limits = c(0.5,7.5)) +
+                              limits = c(0.25,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
       values = c("spatial pattern entropy (ours)" = "#450a67",
