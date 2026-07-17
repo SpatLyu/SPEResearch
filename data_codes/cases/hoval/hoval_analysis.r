@@ -118,15 +118,16 @@ asso_g = tibble::tibble(var = var_combn,
                                               \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(ssh_g, by = "var") |> 
+        dplyr::left_join(l_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal,
                       var = forcats::fct_relevel(var,var_combn))
-readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
+readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
 
 table1 = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
-  dplyr::select(var1, var2, mi, asso, cor)
-readr::write_csv(table1,"./cases/hoval/table1_data.csv")
+  dplyr::select(var1, var2, mi, asso, cor, ssh_q, l_statistic)
+readr::write_csv(table1, "./cases/hoval/table1_data.csv")
 
 # table1 |> 
 #   gt::gt() |>
