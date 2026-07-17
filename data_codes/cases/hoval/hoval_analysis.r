@@ -29,17 +29,17 @@ map_colu = tmap::tm_shape(colu) +
     legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
-                width = 6.5, height = 9.05,dpi = 300)
+                width = 6.5, height = 9.05, dpi = 300)
 
-spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
-spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
-spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
+spEDM::fnn(colu, "hoval", eps = stats::sd(colu$hoval))
+spEDM::fnn(colu, "inc", eps = stats::sd(colu$inc))
+spEDM::fnn(colu, "crime", eps = stats::sd(colu$crime))
 
 pat = infosp_symbolize(colu, vars, E = 6)
 pat[1:5,]
-apply(pat,2,infosp_entropy)
+apply(pat, 2, infosp_entropy)
 
-var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
