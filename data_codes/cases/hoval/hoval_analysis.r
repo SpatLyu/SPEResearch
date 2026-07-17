@@ -149,7 +149,7 @@ asso_l = purrr::map_dfc(var_indices_combn,
                         \(.l) infosp_lmi(pat,.l[1],.l[2])) |> 
   purrr::set_names(var_combn) |> 
   sf::st_set_geometry(sf::st_geometry(colu))
-readr::write_rds(asso_l,"./cases/hoval/asso_l.rds")
+readr::write_rds(asso_l, "./cases/hoval/asso_l.rds")
 
 fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   dplyr::select(var, pro_p, inh_p) |> 
@@ -187,7 +187,7 @@ ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
 
 loadNamespace("sf")
 asso_l = readr::read_rds("./cases/hoval/asso_l.rds")
-fig_asso_l =  asso_l |> 
+fig_asso_l = asso_l |> 
   tmap::tm_shape() +
   tmap::tm_polygons(
     fill = names(sf::st_drop_geometry(asso_l)), col = "grey40",
