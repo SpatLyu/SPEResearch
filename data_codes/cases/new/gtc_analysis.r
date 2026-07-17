@@ -11,8 +11,6 @@ source("./utils/naturedetector.r")
 
 set.seed(2026)
 
-
-
 gtc = readr::read_csv("./data_codes/cases/new/gtc.csv") |> 
   sf::st_as_sf(coords = c("X","Y"), crs = 4326) |> 
   dplyr::select(GTC, LakeArea, SurAlbedo, WinTem, SumTem, Pre, Elev)
@@ -28,51 +26,28 @@ spEDM::fnn(gtc, "SumTem", eps = stats::sd(gtc$SumTem), nb = nb)
 spEDM::fnn(gtc, "Pre", eps = stats::sd(gtc$Pre), nb = nb)
 spEDM::fnn(gtc, "Elev", eps = stats::sd(gtc$Elev), nb = nb)
 
-vars = c("hoval","inc","crime")
+vars = c("GTC", "LakeArea", "SurAlbedo", "WinTem", "SumTem", "Pre", "Elev")
 
-map_colu = tmap::tm_shape(colu) +
-  tmap::tm_polygons(
-    fill = c("hoval", "inc", "crime"), col = "grey40",
-    fill.scale = tmap::tm_scale(values = c("#c7e9b4",
-                                           "#7fcdbb",
-                                           "#41b6c4",
-                                           "#2c7fb8",
-                                           "#253494"),
-                                n = 5, style = "jenks"),
-    fill.legend = tmap::tm_legend(title = "")
-  ) +
-  tmap::tm_layout(
-    panel.label.fontfamily = "serif",
-    panel.label.size = 2.95,
-    legend.text.size = 1.75
-  )
-tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
-                width = 6.5, height = 9.05,dpi = 300)
-
-spEDM::fnn(colu,"hoval",eps = stats::sd(colu$hoval))
-spEDM::fnn(colu,"inc",eps = stats::sd(colu$inc))
-spEDM::fnn(colu,"crime",eps = stats::sd(colu$crime))
-
-pat = infosp_symbolize(colu, vars, E = 6)
+pat = infosp_symbolize(gtc, vars, E = 6, nb = nb)
 pat[1:5,]
-apply(pat,2,infosp_entropy)
+apply(pat, 2, infosp_entropy)
 
-var_indices_combn = utils::combn(1:3,2,simplify = FALSE)
+var_indices_combn = utils::combn(2:7, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
 
-patterns = var_indices_combn |> 
-  purrr::map(\(.l) gen_pat_matrix(pat,.l[1],.l[2])) |> 
-  purrr::set_names(var_combn)
+patterns = 2:7 |> 
+  purrr::map(\(.i) gen_pat_matrix(pat,1,.i)) |> 
+  purrr::set_names(paste(vars[1],"-",vars[2:7]))
 
-signal_g = var_indices_combn |> 
-  purrr::map_dfr(\(.l) detect_nature_global(pat,.l[1],.l[2],normalize = F)) |> 
-  dplyr::mutate(var = var_combn,
+signal_g = 2:7 |> 
+  purrr::map_dfr(\(.i) detect_nature_global(pat, 1, .i, normalize = F)) |> 
+  dplyr::mutate(var = paste(vars[1],"-",vars[2:7]),
                 signal = dplyr::if_else(
                   pro_p >= inh_p, 1, -1
                 ))
 
-cor_g = colu |> 
+cor_g = gtc |> 
   sf::st_drop_geometry() |> 
   psych::corr.test() |> 
   purrr::pluck("r") |> 
@@ -83,7 +58,6 @@ cor_g = colu |>
   dplyr::distinct(cor,.keep_all = TRUE) |> 
   dplyr::mutate(var = paste0(var1," - ",var2)) |> 
   dplyr::select(var,cor)
-#ppcor::pcor(colu_df)
 
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
@@ -104,20 +78,20 @@ cor_g = colu |>
 #     return(asso)
 #   })
 
-asso_g = tibble::tibble(var = var_combn,
-                        mi = purrr::map_dbl(var_indices_combn,
-                                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = F)),
+asso_g = tibble::tibble(var = paste(vars[1],"-",vars[2:7]),
+                        mi = purrr::map_dbl(2:7,
+                                            \(.i) infosp_mi(pat, 1, .i, normalize = F)),
                         # asso = asso_real,
                         # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
                         #             do.call(rbind, args = _) |> 
                         #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
-                        asso = purrr::map_dbl(var_indices_combn,
-                                              \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))) |> 
+                        asso = purrr::map_dbl(2:7,
+                                              \(.i) infosp_mi(pat, 1, .i, normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::mutate(asso = asso * signal,
                       var = forcats::fct_relevel(var,var_combn))
-readr::write_rds(asso_g,"./cases/hoval/hoval_asso.rds")
+readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
 
 table1 = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
   tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
