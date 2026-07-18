@@ -25,7 +25,9 @@ map_colu = tmap::tm_shape(colu) +
   tmap::tm_facets(ncol = 3) + 
   tmap::tm_layout(
     panel.label.fontfamily = "serif",
-    panel.label.size = 5.95,
+    panel.label.size = 3.5,
+    panel.label.height = 3.5,
+    legend.text.fontfamily = "serif",
     legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu, "./cases/hoval/hoval_map.png",
