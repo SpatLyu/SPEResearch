@@ -4,7 +4,7 @@ source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
 source("./utils/bisam.r")
 
-vars = c("hoval", "inc", "crime")
+vars = c("hoval", "inc", "crime", "open", "plumb", "discbd")
 
 colu = system.file("case/columbus.gpkg", package = "spEDM") |> 
   sf::read_sf() |> 
