@@ -52,6 +52,33 @@ signal_g = 2:6 |>
                   pro_p >= inh_p, 1, -1
                 ))
 
+cor_g = colu |> 
+  sf::st_drop_geometry() |> 
+  psych::corr.test() |> 
+  purrr::pluck("r") |> 
+  as.data.frame() |> 
+  tibble::rownames_to_column("var1") |> 
+  tidyr::pivot_longer(-1, names_to = "var2", values_to = "cor") |> 
+  dplyr::filter(var1 != var2) |> 
+  dplyr::distinct(cor, .keep_all = TRUE) |> 
+  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::select(var, cor)
+
+ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 6) |> 
+  purrr::pluck("factor") |> 
+  dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
+  dplyr::mutate(var = paste0("hoval", " - ", var))
+
+l_g = tibble::tibble(
+  var = var_combn,
+  l_statistic = var_indices_combn |> 
+  purrr::map_dbl(\(.l) {
+    nb = sdsfun::spdep_nb(colu)
+    dt = sf::st_drop_geometry(colu)
+    bi_l_statistic(dt[, .l[1], drop = TRUE],
+                   dt[, .l[2], drop = TRUE], nb)
+  }))
+
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
