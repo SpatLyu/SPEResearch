@@ -70,13 +70,13 @@ ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 6) |>
   dplyr::mutate(var = paste0("hoval", " - ", var))
 
 l_g = tibble::tibble(
-  var = var_combn,
-  l_statistic = var_indices_combn |> 
-  purrr::map_dbl(\(.l) {
+  var = paste0(vars[1],"-",vars[2:6]),
+  l_statistic = 2:6 |> 
+  purrr::map_dbl(\(.i) {
     nb = sdsfun::spdep_nb(colu)
     dt = sf::st_drop_geometry(colu)
-    bi_l_statistic(dt[, .l[1], drop = TRUE],
-                   dt[, .l[2], drop = TRUE], nb)
+    bi_l_statistic(dt[, 1, drop = TRUE],
+                   dt[, .i, drop = TRUE], nb)
   }))
 
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
