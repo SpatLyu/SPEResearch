@@ -25,11 +25,11 @@ map_colu = tmap::tm_shape(colu) +
   tmap::tm_facets(ncol = 3) + 
   tmap::tm_layout(
     panel.label.fontfamily = "serif",
-    panel.label.size = 2.95,
+    panel.label.size = 5.95,
     legend.text.size = 1.75
   )
 tmap::tmap_save(map_colu, "./cases/hoval/hoval_map.png",
-                width = 25.5, height = 18.05, dpi = 300)
+                width = 25.5, height = 18.75, dpi = 300)
 
 spEDM::fnn(colu, "hoval", eps = stats::sd(colu$hoval))
 spEDM::fnn(colu, "inc", eps = stats::sd(colu$inc))
