@@ -37,9 +37,20 @@ spEDM::fnn(colu, "open", eps = stats::sd(colu$open))
 spEDM::fnn(colu, "plumb", eps = stats::sd(colu$plumb))
 spEDM::fnn(colu, "discbd", eps = stats::sd(colu$discbd))
 
-pat = infosp_symbolize(colu, vars, E = 6)
+pat = infosp_symbolize(colu, vars, E = 3)
 pat[1:5,]
 apply(pat, 2, infosp_entropy)
+
+patterns = 2:6 |> 
+  purrr::map(\(.i) gen_pat_matrix(pat, 1, .i)) |> 
+  purrr::set_names(paste0(vars[1],"-",vars[2:6]))
+
+signal_g = 2:6 |> 
+  purrr::map_dfr(\(.i) detect_nature_global(pat,1,.i,normalize = F)) |> 
+  dplyr::mutate(var = paste0(vars[1],"-",vars[2:6]),
+                signal = dplyr::if_else(
+                  pro_p >= inh_p, 1, -1
+                ))
 
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
