@@ -33,6 +33,9 @@ tmap::tmap_save(map_colu,"./cases/hoval/hoval_map.png",
 spEDM::fnn(colu, "hoval", eps = stats::sd(colu$hoval))
 spEDM::fnn(colu, "inc", eps = stats::sd(colu$inc))
 spEDM::fnn(colu, "crime", eps = stats::sd(colu$crime))
+spEDM::fnn(colu, "open", eps = stats::sd(colu$open))
+spEDM::fnn(colu, "plumb", eps = stats::sd(colu$plumb))
+spEDM::fnn(colu, "discbd", eps = stats::sd(colu$discbd))
 
 pat = infosp_symbolize(colu, vars, E = 6)
 pat[1:5,]
