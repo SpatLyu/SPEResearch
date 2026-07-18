@@ -79,6 +79,28 @@ l_g = tibble::tibble(
                    dt[, .i, drop = TRUE], nb)
   }))
 
+asso_g = tibble::tibble(var = paste0(vars[1],"-",vars[2:6]),
+                        mi = purrr::map_dbl(2:6,
+                                            \(.i) infosp_mi(pat,1,.i,normalize = F)),
+                        # asso = asso_real,
+                        # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
+                        #             do.call(rbind, args = _) |> 
+                        #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
+                        asso = purrr::map_dbl(2:6,
+                                              \(.i) infosp_mi(pat,1,.i,normalize = T))) |> 
+        dplyr::left_join(cor_g, by = "var") |> 
+        dplyr::left_join(ssh_g, by = "var") |> 
+        dplyr::left_join(l_g, by = "var") |> 
+        dplyr::left_join(signal_g, by = "var") |>
+        dplyr::mutate(asso = asso * signal,
+                      var = forcats::fct_relevel(var, paste0(vars[1],"-",vars[2:6])))
+readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
+
+table = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
+  tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
+  dplyr::select(var1, var2, mi, asso, cor, ssh_q, l_statistic)
+readr::write_csv(table, "./cases/hoval/table_data.csv")
+
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
