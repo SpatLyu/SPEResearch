@@ -97,7 +97,7 @@ asso_g = tibble::tibble(var = paste0(vars[1],"-",vars[2:6]),
 readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
 
 table = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
-  tidyr::separate_wider_delim(var, delim = " - ", names = c("var1", "var2")) |> 
+  tidyr::separate_wider_delim(var, delim = "-", names = c("var1", "var2")) |> 
   dplyr::select(var1, var2, mi, asso, cor, ssh_q, l_statistic)
 readr::write_csv(table, "./cases/hoval/table_data.csv")
 
