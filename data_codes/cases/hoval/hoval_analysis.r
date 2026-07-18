@@ -101,6 +101,40 @@ table = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
   dplyr::select(var1, var2, mi, asso, cor, ssh_q, l_statistic)
 readr::write_csv(table, "./cases/hoval/table_data.csv")
 
+fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
+  dplyr::select(var, pro_p, inh_p) |> 
+  tidyr::pivot_longer(
+    cols = c(pro_p, inh_p),
+    names_to = "type",
+    values_to = "value"
+  ) |> 
+  dplyr::mutate(
+    type = factor(type,
+                  levels = c("pro_p", "inh_p"),
+                  labels = c("positive", "negative"))
+  ) |> 
+   ggplot2::ggplot(ggplot2::aes(x = 2, y = value, fill = type)) +
+    ggplot2::geom_col(width = 1, color = "white") +
+    ggplot2::coord_polar(theta = "y") +
+    ggplot2::xlim(0.5, 2.5) +
+    ggplot2::facet_wrap(~var, ncol = 1) +
+    ggplot2::scale_fill_manual(
+      name = "",
+      values = c("positive" = "#8cced4", 
+                 "negative" = "#c3e0b1")
+      # values = c("positive" = "#f37252", 
+      #            "negative" = "#7ecdd2")
+    ) +
+    ggplot2::theme_void(base_family = "serif") +
+    ggplot2::theme(
+      legend.position = "bottom",
+      legend.text = ggplot2::element_text(size = 15),
+      strip.text = ggplot2::element_text(size = 15)
+    )
+fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
+ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
+                    "./cases/hoval/global_signal.png")
+
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
