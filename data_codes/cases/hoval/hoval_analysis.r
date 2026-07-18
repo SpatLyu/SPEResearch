@@ -93,7 +93,7 @@ asso_g = tibble::tibble(var = paste0(vars[1],"-",vars[2:6]),
         dplyr::left_join(signal_g, by = "var") |>
         dplyr::arrange(dplyr::desc(mi)) |> 
         dplyr::mutate(asso = asso * signal,
-                      var = forcats::fct_relevel(var, paste0(vars[1],"-",vars[2:6]))) |> 
+                      var = forcats::fct_relevel(var, paste0(vars[1],"-",vars[2:6])))
 readr::write_rds(asso_g, "./cases/hoval/hoval_asso.rds")
 
 table = readr::read_rds("./cases/hoval/hoval_asso.rds") |> 
