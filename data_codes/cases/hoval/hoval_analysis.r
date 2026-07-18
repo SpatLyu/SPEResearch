@@ -135,6 +135,12 @@ fig_signal_g + ggview::canvas(6.5, 2.15, dpi = 300)
 ggview::save_ggplot(fig_signal_g + ggview::canvas(6.5, 2.15, dpi = 300),
                     "./cases/hoval/global_signal.png")
 
+asso_l = purrr::map_dfc(2:6,
+                        \(.i) infosp_lmi(pat, 1, .i)) |> 
+  purrr::set_names(paste0(vars[1],"-",vars[2:6])) |> 
+  sf::st_set_geometry(sf::st_geometry(colu))
+readr::write_rds(asso_l, "./cases/hoval/asso_l.rds")
+
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
 var_combn = purrr::map_chr(var_indices_combn,
                            \(.l) paste(vars[.l[1]],"-",vars[.l[2]]))
