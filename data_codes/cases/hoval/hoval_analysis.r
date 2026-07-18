@@ -4,8 +4,6 @@ source("./utils/bootstrap.r")
 source("./utils/naturedetector.r")
 source("./utils/bisam.r")
 
-set.seed(2026)
-
 vars = c("hoval", "inc", "crime")
 
 colu = system.file("case/columbus.gpkg", package = "spEDM") |> 
@@ -88,6 +86,7 @@ l_g = tibble::tibble(
                    dt[, .l[2], drop = TRUE], nb)
   }))
 
+# set.seed(2026)
 # asso_real = purrr::map_dbl(var_indices_combn,
 #                            \(.l) infosp_mi(pat,.l[1],.l[2],normalize = T))
 
