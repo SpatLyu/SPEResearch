@@ -117,7 +117,7 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
     ggplot2::geom_col(width = 1, color = "white") +
     ggplot2::coord_polar(theta = "y") +
     ggplot2::xlim(0.5, 2.5) +
-    ggplot2::facet_wrap(~var, ncol = 1) +
+    ggplot2::facet_wrap(~var, nrow = 1) +
     ggplot2::scale_fill_manual(
       name = "",
       values = c("positive" = "#8cced4", 
@@ -131,8 +131,8 @@ fig_signal_g = readr::read_rds("./cases/hoval/hoval_asso.rds") |>
       legend.text = ggplot2::element_text(size = 15),
       strip.text = ggplot2::element_text(size = 15)
     )
-fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300)
-ggview::save_ggplot(fig_signal_g + ggview::canvas(2.75,6.5,dpi = 300),
+fig_signal_g + ggview::canvas(6.5, 2.15, dpi = 300)
+ggview::save_ggplot(fig_signal_g + ggview::canvas(6.5, 2.15, dpi = 300),
                     "./cases/hoval/global_signal.png")
 
 var_indices_combn = utils::combn(1:3, 2, simplify = FALSE)
