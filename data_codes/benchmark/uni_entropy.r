@@ -64,3 +64,6 @@ uni_entropy = tibble::tibble(rho = seq(0, 0.9, by = 0.1),
 uni_entropy
 
 readr::write_rds(uni_entropy, "./benchmark/uni_entropy.rds")
+
+readr::read_rds("./benchmark/uni_entropy.rds") |> 
+  knitr::kable(digits = 4)
