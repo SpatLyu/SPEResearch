@@ -61,13 +61,13 @@ cor_g = colu |>
   tidyr::pivot_longer(-1, names_to = "var2", values_to = "cor") |> 
   dplyr::filter(var1 != var2) |> 
   dplyr::distinct(cor, .keep_all = TRUE) |> 
-  dplyr::mutate(var = paste0(var1," - ",var2)) |> 
+  dplyr::mutate(var = paste0(var1,"-",var2)) |> 
   dplyr::select(var, cor)
 
 ssh_g = gdverse::opgd("hoval ~ .", data = colu, cores = 6) |> 
   purrr::pluck("factor") |> 
   dplyr::rename(var = variable, ssh_q = `Q-statistic`, ssh_sig = `P-value`) |> 
-  dplyr::mutate(var = paste0("hoval", " - ", var))
+  dplyr::mutate(var = paste0("hoval", "-", var))
 
 l_g = tibble::tibble(
   var = paste0(vars[1],"-",vars[2:6]),
