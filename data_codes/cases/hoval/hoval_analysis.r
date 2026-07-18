@@ -85,10 +85,6 @@ l_g = tibble::tibble(
 asso_g = tibble::tibble(var = paste0(vars[1],"-",vars[2:6]),
                         mi = purrr::map_dbl(2:6,
                                             \(.i) infosp_mi(pat,1,.i,normalize = F)),
-                        # asso = asso_real,
-                        # asso_sig = purrr::map(boots, \(.b) .b >= asso_real) |> 
-                        #             do.call(rbind, args = _) |> 
-                        #             apply(2, \(.x) (1 + sum(.x,na.rm = TRUE)) / (length(.x) + 1)),
                         asso = purrr::map_dbl(2:6,
                                               \(.i) infosp_mi(pat,1,.i,normalize = T))) |> 
         dplyr::left_join(cor_g, by = "var") |> 
