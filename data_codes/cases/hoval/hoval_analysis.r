@@ -25,8 +25,8 @@ map_colu = tmap::tm_shape(colu) +
   tmap::tm_facets(ncol = 3) + 
   tmap::tm_layout(
     panel.label.fontfamily = "serif",
-    panel.label.size = 4.5,
-    panel.label.height = 3.5,
+    panel.label.size = 5.5,
+    panel.label.height = 4.5,
     legend.text.fontfamily = "serif",
     legend.text.size = 1.75
   )
