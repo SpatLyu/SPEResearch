@@ -1,7 +1,7 @@
 \documentclass[authoryear,preprint,review,12pt]{elsarticle}
 
 \textheight24cm
-\textwidth15.5cm              
+\textwidth15.5cm
 \oddsidemargin0.25cm
 \topmargin-1.8cm
 \usepackage[utf8]{inputenc}
@@ -67,19 +67,19 @@
 % \author[b,c]{Wenbo Lyu\fnref{cofirst}}
 % % \ead{wenbolyu@hkust-gz.edu.cn}
 
-% \author[c]{Pengcheng Zhang}
+% \author[d]{Pengcheng Zhang}
 % % \ead{pengcheng.zhang@connect.polyu.hk}
 
 % \author[a]{Daming Xu\corref{cor}}
 % % \ead{xudaming@hit.edu.cn}
 
-% \author[d]{Zehua Zhang}
+% \author[e]{Zehua Zhang}
 % % \ead{zehua.zhang@curtin.edu.au}
 
-% \author[e,f,g]{Xiao Li}
+% \author[c,f,g]{Xiao Li}
 % % \ead{xiao-shaw.li@polyu.edu.hk}
 
-% \author[d]{Yongze Song}
+% \author[e]{Yongze Song}
 % % \ead{yongze.song@curtin.edu.au}
 
 % \author[h]{Yiming Qin}
@@ -93,9 +93,9 @@
 
 % \address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
 % \address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
-% \address[c]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[d]{School of Design and the Built Environment, Curtin University, Perth, Australia}
-% \address[e]{Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[c]{Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[d]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
+% \address[e]{School of Design and the Built Environment, Curtin University, Perth, Australia}
 % \address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
 % \address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong, China}
 % \address[h]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
@@ -103,10 +103,10 @@
 
 % \fntext[cofirst]{These authors contributed equally to this work.}
 
-% \cortext[cor]{Corresponding authors: Daming Xu, xudaming@hit.edu.cn; Wufan Zhao ,wufanzhao@hkust-gz.edu.cn}
+% \cortext[cor]{Corresponding authors: Daming Xu, xudaming@hit.edu.cn; Wufan Zhao, wufanzhao@hkust-gz.edu.cn}
 
 \begin{abstract}
-Quantifying structural information in spatial data remains a fundamental challenge, particularly for continuous variables whose complexity is not adequately captured by discretization-based entropy measures. Existing spatial entropy formulations mainly target categorical data or rely on ad hoc binning, which may obscure fine-scale organization and weaken structural signals. This study introduces spatial pattern entropy (SPE), an information measure designed for continuous spatial data. SPE reconstructs the phase space of a continuous spatial variable and encodes local structural variations through differential operations, classifying successive changes into ascending, descending, or stationary patterns. Information-theoretic quantities are subsequently derived from the distribution of these symbolic patterns. The resulting entropy is theoretically bounded by the finite number of admissible symbolic patterns, ensuring numerical stability and enabling direct comparison of spatial complexity across datasets. By transforming continuous magnitudes into symbolic patterns, SPE avoids arbitrary class boundaries while retaining essential configurational information. Experiments on synthetic and real-world data show that SPE captures spatial complexity with greater discriminability than conventional entropy measures and effectively detects nonlinear associations. Overall, SPE establishes a principled and scalable framework for continuous spatial information analysis.
+Quantifying structural information in spatial data remains a fundamental challenge, particularly for continuous variables whose complexity is not adequately captured by discretization-based entropy measures. Existing spatial entropy formulations mainly target categorical data or rely on ad hoc binning, which may obscure fine-scale organization and weaken structural signals. This study introduces spatial pattern entropy (SPE), an information-theoretic measure designed for continuous spatial data. SPE reconstructs the phase space of a continuous spatial variable and encodes local structural variations through differential operations, classifying successive changes into ascending, descending, or stationary patterns. Information-theoretic quantities are subsequently derived from the distribution of these symbolic patterns. The resulting entropy is theoretically bounded by the finite number of admissible symbolic patterns, ensuring numerical stability and enabling direct comparison of spatial complexity across datasets. By transforming continuous magnitudes into symbolic patterns, SPE avoids arbitrary class boundaries while retaining essential configurational information. Experiments on synthetic and real-world data show that SPE captures spatial complexity with greater discriminability than conventional entropy measures and effectively detects nonlinear associations, supporting its use as a scalable method for analyzing continuous spatial data.
 \end{abstract}
 
 \begin{keyword}
@@ -123,17 +123,23 @@ Shannon entropy constitutes the cornerstone of information theory, providing a r
 
 Research on temporal dynamics has exemplified this conceptual transition through the development of entropy based measures tailored to time series analysis. Approximate Entropy was introduced to quantify the regularity and unpredictability of physiological signals by evaluating the conditional likelihood that similar patterns remain similar at subsequent observations \citep{pincus1991approximate_entropy}. To mitigate statistical bias associated with self matching, Sample Entropy was subsequently proposed, offering improved consistency and reduced sensitivity to data length \citep{richman2000sample_entropy}. Further advances were achieved with Permutation Entropy, which employs phase space reconstruction and ordinal pattern analysis to capture dynamical structure, demonstrating robustness to noise and computational efficiency \citep{bandt2002permutation_entropy}. These methodological innovations illustrate how embedding structural information within entropy frameworks substantially enhances their descriptive and analytical capacity.
 
-A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an indispensable instrument in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. Existing measures are predominantly designed for categorical data, such as land use classifications, where they effectively capture both composition and configuration \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}. By contrast, continuous spatial variables including elevation, temperature, and pollution concentrations remain methodologically underserved. Current practice typically requires discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails information loss \citep{cang2018spade,lyu2025gdverse}. Developing an entropy based framework capable of directly characterizing the structural complexity of continuous spatial data without arbitrary discretization therefore constitutes a critical challenge for advancing spatial methodology.
+A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association (LISA). Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity. Unlike traditional Shannon-based measures, this framework is particularly powerful for evaluating the informational content and scale-invariant properties of both categorical landscape patterns and continuous raster surfaces \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
+
+For continuous spatial variables, entropy-based approaches have also been explored. For instance, differential entropy has been applied to continuous spatial fields \citep{o2010entropy}, and spatial filtering techniques have been used to derive empirical entropy measures for continuous variables \citep{griffith2022moran}. However, in practice, many applications still rely on discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails information loss \citep{cang2018spade, lyu2025gdverse}. 
+
+Accordingly, developing entropy-based approaches that can directly characterize the structural information of continuous spatial data without relying on arbitrary discretization remains an important methodological direction.
+
+A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an indispensable instrument in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. Existing measures are predominantly designed for categorical data, such as land use classifications, where they effectively capture both composition and configuration \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}. By contrast, continuous spatial variables including elevation, temperature, and pollution concentrations remain methodologically underserved. Current practice typically requires discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails information loss \citep{cang2018spade, lyu2025gdverse}. Developing an entropy based framework capable of directly characterizing the structural information of continuous spatial data without relying on arbitrary discretization remains an open methodological issue.
 
 To address this gap, this study proposes a novel metric termed spatial pattern entropy (SPE). The proposed method extends the conventional entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the extraction of structural patterns without explicit binning. The performance of SPE is evaluated using nighttime light imagery of Shanghai as a case study, demonstrating its effectiveness in capturing spatial complexity beyond existing methods. Its analytical utility for intervariable association is further examined by comparing pattern association derived from SPE with results obtained from geographical detectors and Pearson correlation coefficients on a constructed synthetic dataset. The comparison underscores the superior capacity of SPE to identify nonlinear associations. Moreover, the applicability of SPE to both global and local spatial relationships is illustrated using the Columbus, OH spatial analysis dataset.
 
-By bridging nonlinear dynamics and information theory within a spatial analytical framework, this research expands the methodological repertoire available to geographical information science and offers new perspectives for interpreting continuous spatial information. The remainder of this manuscript is structured as follows: Section~\ref{sec2} outlines the theoretical foundations and methodology of the proposed SPE method, including its workflow and validation design. Section~\ref{sec3} reports the experimental results from synthetic and real-world datasets. Section~\ref{sec4} discusses key findings and promising directions for future research, while Section~\ref{sec5} concludes this study.
+By bridging nonlinear dynamics and information theory within a spatial analytical framework, this study expands the methodological repertoire available to geographical information science and offers new perspectives for analyzing continuous spatial data. The remainder of this paper is structured as follows: Section~\ref{sec2} outlines the theoretical foundations and methodology of the proposed SPE method, including its workflow and validation design. Section~\ref{sec3} reports the experimental results from synthetic and real-world datasets. Section~\ref{sec4} discusses key findings and promising directions for future research, while Section~\ref{sec5} concludes this study.
 
 \section{Material and methods}\label{sec2} 
 
 \subsection{Spatial pattern entropy}
 
-The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{gao2023gccm,zhang2025gpc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
+The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{lyu2026gcmc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2, lyu2026tEDM}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
 
 \begin{figure}[htb!]
 \centering
@@ -311,6 +317,28 @@ Finally, to demonstrate applicability to multivariate spatial association analys
 
 \subsection{Performance on synthetic experiment}\label{benchmark}
 
+\begin{table}[htb!]
+\centering
+\caption{Entropy measures computed from simulated data under varying levels of spatial autocorrelation ($\rho$), comparing the proposed spatial pattern entropy with symbolic entropy and discrete entropy as benchmark methods.}
+\label{tab_uni_entropy}
+\begin{tabular}{cccc}
+\toprule
+$\rho$ & Spatial Pattern Entropy & Symbolic Entropy & Discrete Entropy \\
+\midrule
+0.0 & 6.4326 & 2.7097 & 3.0986 \\
+0.1 & 6.3766 & 2.6581 & 3.1061 \\
+0.2 & 6.3016 & 2.6298 & 3.0985 \\
+0.3 & 6.2746 & 2.6135 & 3.0960 \\
+0.4 & 6.2401 & 2.5804 & 3.1544 \\
+0.5 & 6.1694 & 2.5434 & 3.1527 \\
+0.6 & 6.0664 & 2.4496 & 3.1941 \\
+0.7 & 5.9548 & 2.3527 & 3.2055 \\
+0.8 & 5.7307 & 2.2083 & 3.1969 \\
+0.9 & 5.2754 & 1.9994 & 3.2068 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{figure}[htb!]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure3.jpeg}
@@ -329,7 +357,7 @@ A similar pattern is observed for the relationships between $x_1$ and its nonlin
 
 \subsection{Urban morphology dynamics of Shanghai}\label{case_ntl}
 
-Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures (Spatial Pattern Entropy: $5.2873$--$7.1397$; Symbolic Entropy: $0.6405$--$1.1811$; Discrete Entropy: $0.9999$--$2.2595$). Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is discriminative to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
+Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures (Spatial Pattern Entropy: $5.2873$--$7.1397$; Symbolic Entropy: $0.3564$--$1.0707$; Discrete Entropy: $0.9999$--$2.2595$). Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is discriminative to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
 
 \begin{figure}[htb!]
 \centering
@@ -360,17 +388,21 @@ The Columbus, OH spatial analysis dataset provides an empirical setting to exami
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of spatial association measures across variable pairs.}
+\caption{Comparison of the association between housing value and other variables in the Columbus, OH spatial analysis dataset.}
 \label{tab_hoval}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc}
 \toprule
-\textbf{Variable 1} & \textbf{Variable 2} & \textbf{Mutual Information} & \textbf{Pattern Association} & \textbf{Correlation} \\
+\textbf{Variable} & \textbf{Pattern Association} & \textbf{Power of Determinant} & \textbf{L-statistic} \\
 \midrule
-hoval & inc   & 2.8377 &  0.7493 &  0.4999 \\
+inc    &  0.2722 & 0.2988 &  0.2580 \\
 \addlinespace
-hoval & crime & 2.5940 & -0.7194 & -0.5745 \\
+crime  & -0.2514 & 0.4645 & -0.2363 \\
 \addlinespace
-inc   & crime & 2.4397 & -0.6766 & -0.6956 \\
+discbd &  0.1604 & 0.3518 &  0.2698 \\
+\addlinespace
+open   &  0.1467 & 0.2415 &  0.0744 \\
+\addlinespace
+plumb  & -0.1243 & 0.2704 & -0.0838 \\
 \bottomrule
 \end{tabular*}
 \end{table}
