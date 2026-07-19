@@ -100,7 +100,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     legend.direction = "vertical", #"horizontal"   
     legend.text = ggplot2::element_text(size = 17.5),    
     legend.background = ggplot2::element_blank(),
-    legend.key.height = ggplot2::unit(1.05, "cm"),
+    legend.key.height = ggplot2::unit(0.95, "cm"),
     axis.text.x = ggplot2::element_text(size = 17.5),
     axis.text.y = ggplot2::element_text(size = 17.5),
     axis.title.x = ggplot2::element_text(size = 17.5),
