@@ -72,9 +72,9 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   dplyr::mutate(
     metric = factor(metric, 
                     levels = c("spe", "disce", "syme"),
-                    labels = c("spatial pattern entropy (ours)",
-                               "discrete entropy",
-                               "symbolic entropy"))
+                    labels = c("Spatial Pattern Entropy",
+                               "Discrete Entropy",
+                               "Symbolic Entropy"))
   ) |> 
   ggplot2::ggplot(ggplot2::aes(x = year, y = value, color = metric, group = metric)) +
   ggplot2::geom_point(size = 2.5) +
@@ -87,12 +87,12 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                               limits = c(0.25,7.5)) +
   ggplot2::scale_color_manual(
       name = "",
-      values = c("spatial pattern entropy (ours)" = "#450a67",
-                 "discrete entropy" = "#df5937",
-                 "symbolic entropy" = "#a79b7a")
-      # values = c("spatial pattern entropy (ours)" = "#450a67",
-      #            "discrete entropy" = "#f37252", 
-      #            "symbolic entropy" = "#f9b31b") 
+      values = c("Spatial Pattern Entropy" = "#450a67",
+                 "Discrete Entropy" = "#df5937",
+                 "Symbolic Entropy" = "#a79b7a")
+      # values = c("Spatial Pattern Entropy" = "#450a67",
+      #            "Discrete Entropy" = "#f37252", 
+      #            "Symbolic Entropy" = "#f9b31b") 
     ) +
   ggplot2::theme_bw(base_family = "serif") +
   ggplot2::theme(
