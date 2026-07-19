@@ -382,17 +382,21 @@ The Columbus, OH spatial analysis dataset provides an empirical setting to exami
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of spatial association measures across variable pairs.}
+\caption{Comparison of the association strength between variables and house value.}
 \label{tab_hoval}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc}
 \toprule
-\textbf{Variable 1} & \textbf{Variable 2} & \textbf{Mutual Information} & \textbf{Pattern Association} & \textbf{Correlation} \\
+\textbf{Variable} & \textbf{Pattern Association} & \textbf{Power of Determinant} & \textbf{L-statistic} \\
 \midrule
-hoval & inc   & 2.8377 &  0.7493 &  0.4999 \\
+inc      &  0.2722 & 0.2988 &  0.2580 \\
 \addlinespace
-hoval & crime & 2.5940 & -0.7194 & -0.5745 \\
+crime    & -0.2514 & 0.4645 & -0.2363 \\
 \addlinespace
-inc   & crime & 2.4397 & -0.6766 & -0.6956 \\
+discbd   &  0.1604 & 0.3518 &  0.2698 \\
+\addlinespace
+open     &  0.1467 & 0.2415 &  0.0744 \\
+\addlinespace
+plumb    & -0.1243 & 0.2704 & -0.0838 \\
 \bottomrule
 \end{tabular*}
 \end{table}
