@@ -295,7 +295,7 @@ I\big(\boldsymbol{\pi}^{(1)};\boldsymbol{\pi}^{(2)}\big),
 
 \subsection{Validation strategy and experimental design}
 
-To rigorously evaluate the proposed spatial pattern entropy method, we designed a series of experiments that separately examine univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings. A synthetic dataset was first generated using unconditional Gaussian simulation on a $20 \times 20$ regular grid \citep{gstat}. Specifically, a spatial random field $x_1(\mathbf{s})$ was simulated from a Gaussian random process with zero mean and a Gaussian variogram model with partial sill equal to 1 and range parameter equal to 5 (Figure~\ref{fig_benchmark}a). Formally,
+To rigorously evaluate the proposed spatial pattern entropy method, we designed a series of experiments that separately examine univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings. A synthetic dataset was first generated using unconditional Gaussian simulation on a $20 \times 20$ regular grid \citep{gstat}. Specifically, a spatial random field $x_1(\mathbf{s})$ was simulated from a Gaussian random process with zero mean and a Gaussian variogram model with partial sill equal to 1 and range parameter equal to 5 (Figure~\ref{fig_benchmark}a):
 
 \begin{equation}\label{sim_x1}
 x_1(\mathbf{s}) \sim \mathcal{GP}\big(0, C(h)\big),
@@ -303,7 +303,7 @@ x_1(\mathbf{s}) \sim \mathcal{GP}\big(0, C(h)\big),
 
 \noindent where $C(h)$ denotes the Gaussian covariance function induced by the specified variogram.
 
-To examine the sensitivity of entropy measures to spatial dependence, a series of spatially autocorrelated fields were further generated based on $x_1$ using a spatial lag model. Specifically,
+To examine the sensitivity of entropy measures to spatial dependence, a series of spatially autocorrelated fields were further generated based on $x_1$ using a spatial lag model:
 
 \begin{equation}\label{sim_sar}
 x_{\rho}(\mathbf{s}) = (I - \rho W)^{-1} x_1(\mathbf{s}), \quad \rho \in \{0, 0.1, \dots, 0.9\},
