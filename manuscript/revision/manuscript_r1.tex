@@ -305,7 +305,13 @@ x_1(\mathbf{s}) \sim \mathcal{GP}\big(0, C(h)\big),
 
 To examine the sensitivity of entropy measures to spatial dependence, a series of spatially autocorrelated fields were further generated based on $x_1$ using a spatial lag model:
 
-\begin{equation}\label{sim_sar}
+\begin{equation}\label{sim_sar_1}
+x_{\rho}(\mathbf{s}) = \rho W x_{\rho}(\mathbf{s}) + x_1(\mathbf{s}),
+\end{equation}
+
+\noindent which yields the following closed-form solution:
+
+\begin{equation}\label{sim_sar_2}
 x_{\rho}(\mathbf{s}) = (I - \rho W)^{-1} x_1(\mathbf{s}), \quad \rho \in \{0, 0.1, \dots, 0.9\},
 \end{equation}
 
