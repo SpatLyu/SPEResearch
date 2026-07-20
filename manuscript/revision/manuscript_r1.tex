@@ -144,7 +144,7 @@ The overall computational procedure of spatial pattern entropy is illustrated in
 \label{fig_workflow}
 \end{figure}
 
-Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding,mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
+Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding, mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
 
 \begin{equation}\label{eq_embed}
 \mathbf{X}_i = \big[ \bar{Z}^{(1)}(\mathbf{s}_i), \bar{Z}^{(2)}(\mathbf{s}_i), \dots, \bar{Z}^{(m)}(\mathbf{s}_i) \big],
@@ -167,7 +167,7 @@ The embedding dimension $m$ can be determined by the false nearest neighbors met
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure2.jpeg}
 \caption{An example illustrating the computation of spatial pattern entropy.
-\textbf{a} Simulated spatial variables, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
+\textbf{a} Simulated spatial datasets, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
 \textbf{b} False nearest neighbors analysis of variables $x$ and $y$.
 \textbf{c} Symbolic transition patterns of variables $x$ and $y$.
 \textbf{d} Individual and joint entropy calculations.
@@ -175,7 +175,7 @@ The embedding dimension $m$ can be determined by the false nearest neighbors met
 \label{fig_demo}
 \end{figure}
 
-To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated spatial influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
+To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
 
 \begin{equation}\label{eq_diff}
 \mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
