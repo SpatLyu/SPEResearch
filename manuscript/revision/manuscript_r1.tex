@@ -390,7 +390,7 @@ Importantly, the temporal trajectory of spatial pattern entropy closely mirrors 
 
 \subsection{Spatial associations between housing value and explanatory variables in Columbus neighborhoods}\label{case_hoval}
 
-The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. The maps of housing value (\textit{hoval}) and five explanatory variables are shown in Figure~\ref{fig_case_hoval}a. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures.
+The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures.
 
 \begin{figure}[htb!]
 \centering
@@ -421,6 +421,8 @@ plumb  & -0.1243 & 0.2704 & -0.0838 \\
 \bottomrule
 \end{tabular*}
 \end{table}
+
+The maps of housing value (\textit{hoval}) and five explanatory variables are shown in Figure~\ref{fig_case_hoval}a.
 
 As reported in Table~\ref{tab_hoval}, the quantitative comparison reveals distinct advantages of the proposed method. All three measures correctly identify strong positive associations with \textit{inc} and negative associations with \textit{crime}. However, they diverge in capturing nuanced spatial structures. For instance, while the Power of Determinant indicates a strong explanatory power of \textit{crime} on \textit{hoval} ($0.4645$), it inherently lacks directional information. In contrast, the pattern association derived from SPE not only quantifies the association strength but also preserves the directional sign (e.g., $-0.2514$ for \textit{crime}), directly reflecting the negative spatial synergy between housing value and crime rates.
 
