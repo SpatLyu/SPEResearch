@@ -355,6 +355,13 @@ $\rho$ & Spatial Pattern Entropy & Symbolic Entropy & Discrete Entropy \\
 \end{tabular}
 \end{table}
 
+The results in Table~\ref{tab_uni_entropy} reveal a clear and consistent decline in spatial pattern entropy (SPE) as the level of spatial autocorrelation ($\rho$) increases. Starting from $6.4326$ at $\rho = 0$, SPE gradually decreases to $5.2754$ at $\rho = 0.9$, indicating that stronger spatial dependence leads to a more ordered and less complex spatial configuration. This trend aligns well with theoretical expectations, as higher spatial autocorrelation induces greater structural regularity and reduces configurational diversity.
+
+In contrast, the benchmark entropy measures exhibit notably different behaviors. Symbolic entropy also shows a decreasing trend with increasing $\rho$, but with a much narrower dynamic range, suggesting a limited  discriminability to changes in spatial structure. Discrete entropy, on the other hand, remains relatively stable across all levels of spatial autocorrelation, fluctuating only slightly around $3.0986-3.2068$. This insensitivity indicates that entropy estimates derived from value discretization primarily reflect the distribution of attribute values rather than the underlying spatial configuration.
+
+These results demonstrate that SPE is more responsive to variations in spatial dependence and is capable of capturing structural changes in spatial data that are not detectable by conventional entropy measures based on value binning. This highlights the advantage of SPE in characterizing spatial complexity from a configurational perspective rather than relying solely on attribute distributions.
+
+
 \begin{figure}[htb!]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure3.jpeg}
