@@ -1,436 +1,170 @@
-\documentclass[authoryear,preprint,review,12pt]{elsarticle}
-
-\textheight24cm
-\textwidth15.5cm
-\oddsidemargin0.25cm
-\topmargin-1.8cm
+\documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{booktabs} 
-\usepackage{tabularx} 
-\usepackage{ltablex} 
-\usepackage{geometry} 
-\usepackage{caption}
 \usepackage{amsmath}
-\usepackage{tcolorbox}
-\usepackage{soul}
+\usepackage{lipsum} 
+\usepackage{fullpage}
+\usepackage{mathrsfs}
+\usepackage{svg}
+\usepackage{xr}
+\usepackage{amsthm,cite,natbib,url,graphicx,booktabs,lipsum,color,bm,caption,subcaption,soul}
+\usepackage{pifont,tikz,paralist,amssymb}
+\usepackage{xifthen}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{setspace}
 \usepackage{caption}
-% Adjust the page margins to fit the table size
-\geometry{
-  left=0.75in,
-  right=0.75in,
-  top=1in,
-  bottom=1in
-}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{pifont}
-\usepackage{placeins}
-\usepackage{color}
-\newcommand{\red}[1]{\textcolor{red}{#1}}
+\usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{pdfpages}
-\usepackage{lineno}  
-\usepackage{subcaption} 
-\usepackage{amsmath} 
-\usepackage{amssymb}
-\usepackage[utf8]{inputenc}
-\usepackage{float}
-\usepackage{arydshln}
-\usepackage{url}
-\def\UrlBreaks{\do\/\do-}
-\usepackage{multirow}
-\usepackage{comment}
-\usepackage{threeparttable}
-\usepackage{bm}
+\usepackage{hyperref}
 \usepackage{amsmath}
-\usepackage{booktabs} 
-\usepackage{tabularx}
-\usepackage{geometry} 
-\usepackage{csquotes}
-%\usepackage[x11names]{xcolor}
-\usepackage[
-  colorlinks,
-]{hyperref}
-\definecolor{DodgerBlue4}{rgb}{0.0627, 0.3059, 0.5451}
-\AtBeginDocument{\hypersetup{citecolor=DodgerBlue4}}
-\journal{International Journal of Geographical Information Science}
+\usepackage{multirow}
+\usepackage{threeparttable}
+
+\definecolor{revisionmodified}{HTML}{F2A6A6}   % red: modified text
+\definecolor{revisionadded}{HTML}{8AC1AF}      % green: newly added text
+\definecolor{revisionmoved}{HTML}{B4D9FF}      % blue: relocated/moved text
+
+% 自定义 Reviewer 计数器
+\newcounter{reviewer}
+\setcounter{reviewer}{0}
+\newcounter{point}[reviewer]
+\setcounter{point}{0}
+
+% % 将 Reviewer 的计数方式改为字母（A, B, C, D, ...）
+% \renewcommand{\thereviewer}{\Alph{reviewer}}
+
+% 定义 Reviewer 的引用格式
+\renewcommand{\thepoint}{Comment\,\thereviewer.\arabic{point}}
+
+% 定义 Associate Editor 的评论环境
+\newenvironment{point1}
+   {\refstepcounter{point} \bigskip \noindent {\textbf{Editor Comment~}} ---\ }
+   {\par }
+
+% 定义 Reviewer 的评论环境
+\newenvironment{point}
+   {\refstepcounter{point} \bigskip \noindent {\textbf{Reviewer~\thepoint} } ---\ }
+   {\par }
+
+% 定义 Reviewer 的简短评论命令
+\newcommand{\shortpoint}[1]{\refstepcounter{point}   \bigskip \noindent 
+	{\textbf{Reviewer~Point~\thepoint} } ---~#1  }
+
+% 定义回复环境
+\newenvironment{reply}
+   {\medskip \noindent \color{blue} \begin{sf}\textbf{Reply}:\  }
+   {\medskip \par \end{sf}}
+
+% 定义简短回复命令
+\newcommand{\shortreply}[2][]{\medskip \noindent \begin{sf}\textbf{Reply}:\  #2
+	\ifthenelse{\equal{#1}{}}{}{ \hfill \footnotesize (#1)}%
+	\medskip \end{sf}}
+
+% 允许跳过某些 Reviewer
+\newcommand{\skipreviewer}{\stepcounter{reviewer}}
+
+% 定义 Reviewer 部分
+\newcommand{\reviewersection}{\stepcounter{reviewer} \bigskip \hrule
+                  \section*{Reviewer \thereviewer}}
+
+\title{Response to Reviewers' comments \\ Manuscript Number: IJGIS-2026-0262}
+\author{}
+\date{}
 
 \begin{document}
+\maketitle
 
-\begin{frontmatter}
+\vspace{-30pt}
 
-\title{Spatial Pattern Entropy: A Symbolic Measure for Continuous Spatial Data}
+The authors would like to thank the editor and reviewers for their constructive comments and suggestions, which have greatly improved the quality of this manuscript. In response, we have carefully revised the manuscript in accordance with all editorial and reviewers' comments. Our point-by-point responses are provided below. In the revised manuscript (version with tracked changes), all changes made in response to the editor's and reviewers' comments are highlighted with a colored background (e.g., \colorbox{revisionmodified}{\strut as shown here}).
+% In the revised manuscript, all changes made in response to the editor’s and reviewers’ comments are highlighted as follows: \colorbox{revisionmodified}{\strut modified content}, \colorbox{revisionadded}{\strut newly added content}, and \colorbox{revisionmoved}{\strut content relocated within the manuscript}.
 
-% \author[a]{Yangyang Lei\fnref{cofirst}}
-% % \ead{yangyang.lei@stu.hit.edu.cn}
+\begin{point1}
 
-% \author[b,c]{Wenbo Lyu\fnref{cofirst}}
-% % \ead{wenbolyu@hkust-gz.edu.cn}
+\vspace{0.5em}
 
-% \author[d]{Pengcheng Zhang}
-% % \ead{pengcheng.zhang@connect.polyu.hk}
+Please address all reviewer comments in your revision. 
 
-% \author[a]{Daming Xu\corref{cor}}
-% % \ead{xudaming@hit.edu.cn}
+Please also closely proof-read the manuscript. Many parts of the text read like they are AI generated, for example wordy statements with too many adjectives that ultimately say nothing useful.
 
-% \author[e]{Zehua Zhang}
-% % \ead{zehua.zhang@curtin.edu.au}
+I provide three examples here but the entire MS needs to be checked. 
 
-% \author[c,f,g]{Xiao Li}
-% % \ead{xiao-shaw.li@polyu.edu.hk}
+The first para in Section 3.1 can be deleted:
 
-% \author[e]{Yongze Song}
-% % \ead{yongze.song@curtin.edu.au}
+"Figure 3 presents the quantitative comparison of spatial association strength among the simulated variables. Figure 3a and Figure 3b , previously introduced, illustrate the data generation mechanism and the resulting spatial data. Here we focus on the comparative performance shown in Figure 3c."
 
-% \author[h]{Yiming Qin}
-% % \ead{ymqin@eitech.edu.cn}
+There is no reason one would need to state that two figure panels are previously introduced when the figure is first referenced in the immediately preceding sentence.  Figure 3 can be referred to in the next para as a cross-reference: "The results (Figure 3) demonstrate..."
 
-% \author[i]{Tianyu Yuan}
-% % \ead{tyyuan@eitech.edu.cn}
+The Discussion section needs to be more focused. It also contains text that reads like it is AI generated, for example unnecessarily grandiose and empty statements such as "Beyond univariate complexity measurement, this study also engages with broader information theoretic measures, particularly the application of mutual information in spatial analysis".
 
-% \author[b]{Wufan Zhao\corref{cor}}
-% % \ead{wufanzhao@hkust-gz.edu.cn}
+L36. This is not a critical challenge. Rephrase. 
 
-% \address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
-% \address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
-% \address[c]{Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[d]{Department of Building and Real Estate, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[e]{School of Design and the Built Environment, Curtin University, Perth, Australia}
-% \address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
-% \address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong, China}
-% \address[h]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
-% \address[i]{School of Mathematical Sciences, Eastern Institute of Technology, Ningbo, China}
+In terms of the analyses, please explain how a Pearson's correlation provides a good comparison for a non-linear relationship. Or use a different measure. See also the comments by Reviewer 1.
+\end{point1}
 
-% \fntext[cofirst]{These authors contributed equally to this work.}
+\begin{reply}
 
-% \cortext[cor]{Corresponding authors: Daming Xu, xudaming@hit.edu.cn; Wufan Zhao, wufanzhao@hkust-gz.edu.cn}
+\vspace{0.5em}
 
-\begin{abstract}
-Quantifying structural information in spatial data remains a fundamental challenge, particularly for continuous variables whose complexity is not adequately captured by discretization-based entropy measures. Existing spatial entropy formulations mainly target categorical data or rely on ad hoc binning, which may obscure fine-scale organization and weaken structural signals. This study introduces spatial pattern entropy (SPE), an information-theoretic measure designed for continuous spatial data. SPE reconstructs the phase space of a continuous spatial variable and encodes local structural variations through differential operations, classifying successive changes into ascending, descending, or stationary patterns. Information-theoretic quantities are subsequently derived from the distribution of these symbolic patterns. The resulting entropy is theoretically bounded by the finite number of admissible symbolic patterns, ensuring numerical stability and enabling direct comparison of spatial complexity across datasets. By transforming continuous magnitudes into symbolic patterns, SPE avoids arbitrary class boundaries while retaining essential configurational information. Experiments on synthetic and real-world data show that SPE captures spatial complexity with greater discriminability than conventional entropy measures and effectively detects nonlinear associations, supporting its use as a scalable method for analyzing continuous spatial data.
-\end{abstract}
+The manuscript has been revised following the reviewer comments, with changes implemented in the Introduction, Methods, Results, and Discussion.
 
-\begin{keyword}
-Information Theory \sep Symbolic Dynamics \sep Spatial Pattern \sep Spatial Entropy \sep Spatial Association
-\end{keyword}
+\vspace{0.5em}
 
-\end{frontmatter}
+In the Introduction, the literature review on spatial entropy has been revised to improve accuracy and balance. Classical spatial entropy formulations, including those of Batty, are now explicitly acknowledged in the main text. In addition, spatial entropy measures for continuous variables, which were previously underrepresented, have been incorporated to better position the contribution of this study. 
 
-\linenumbers
+\vspace{0.5em}
 
-\section{Introduction}\label{sec1}
-
-Shannon entropy constitutes the cornerstone of information theory, providing a rigorous mathematical framework for quantifying uncertainty in stochastic processes \citep{shannon_entropy}. Despite its foundational role in characterizing the information content of independent symbols, classical entropy measures are often applied under the simplifying assumption of independent and identically distributed variables \citep{cover2001}. Such an assumption neglects the structural dependencies that pervade real world data. In complex systems, whether temporal or spatial, observations rarely occur in isolation. Rather, they exhibit intrinsic associations in which spatial arrangement, temporal ordering, and contextual relationships convey essential information beyond marginal probability distributions \citep{prokopenko2008}. These considerations call for an extension of information theoretic measures that explicitly incorporates structural relationships, thereby transforming entropy from a static index of uncertainty into a dynamic descriptor of system organization and complexity \citep{schreiber2000,costa2002}.
-
-Research on temporal dynamics has exemplified this conceptual transition through the development of entropy based measures tailored to time series analysis. Approximate Entropy was introduced to quantify the regularity and unpredictability of physiological signals by evaluating the conditional likelihood that similar patterns remain similar at subsequent observations \citep{pincus1991approximate_entropy}. To mitigate statistical bias associated with self matching, Sample Entropy was subsequently proposed, offering improved consistency and reduced sensitivity to data length \citep{richman2000sample_entropy}. Further advances were achieved with Permutation Entropy, which employs phase space reconstruction and ordinal pattern analysis to capture dynamical structure, demonstrating robustness to noise and computational efficiency \citep{bandt2002permutation_entropy}. These methodological innovations illustrate how embedding structural information within entropy frameworks substantially enhances their descriptive and analytical capacity.
-
-A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association \citep{batty1974spatial, batty2014entropy}. Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences \citep{o1988indices, leibovici2009defining}, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes \citep{altieri2019advances, altieri2019measuring}. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` A comparable need for structural characterization arises in spatial analysis. Spatial entropy has become an important tool in geographical information science and landscape ecology for quantifying spatial heterogeneity and pattern complexity \citep{altieri2021spatentropy,altieri2024spatial_entropy_measures}. To incorporate spatial configuration into entropy-based analysis, a variety of spatial entropy measures have been proposed. Classical formulations include Batty's entropy, which accounts for spatial partitioning effects, and its extensions incorporating local indicators of spatial association \citep{batty1974spatial, batty2014entropy}. Pair-based approaches, such as O'Neill's entropy and Leibovici's entropy, characterize spatial structure through adjacency- or distance-constrained co-occurrences \citep{o1988indices, leibovici2009defining}, while more recent methods, such as Altieri's spatial entropy, decompose Shannon entropy into spatial mutual information and residual components across distance classes \citep{altieri2019advances, altieri2019measuring}. In another line of development, spatial Boltzmann entropy introduces a statistical physics-based formulation for characterizing spatial configurations. Drawing upon the fundamental principles of statistical mechanics, it evaluates the number of possible microstates (specific spatial arrangements) compatible with a given macrostate (e.g., overall class composition). This paradigm shifts the focus from mere compositional uncertainty to the quantification of spatial organization and configurational complexity \citep{gao2018spatial_boltzmann_entropy1,cushman2021spatial_boltzmann_entropy2}.
 
 Entropy-based approaches have also been extended to continuous spatial variables. Notably, entropy maximization frameworks have been formulated in continuous space to model spatial interaction patterns \citep{o2010entropy}, and spatial filtering techniques have been employed to derive empirical entropy measures by controlling for spatial autocorrelation \citep{griffith2022moran}. However, these existing approaches exhibit notable limitations when characterizing complex spatial patterns. Specifically, differential entropy relies heavily on accurate probability density function (PDF) estimation, which is notoriously difficult for spatially dependent data and often fails to explicitly capture the topological structure of local spatial configurations \citep{batty2010space, altieri2021spatentropy}. Meanwhile, spatial filtering-based empirical entropies are typically constrained by linear spatial dependence assumptions, making them less effective at characterizing the nonlinear spatial interactions and multi-scale structural complexities inherent in continuous fields \citep{griffith2014spatial, griffith2022moran}. Consequently, in practice, many applications still resort to discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails severe information loss regarding the continuous spatial gradients \citep{cang2018spade, lyu2025gdverse}. Accordingly, developing an entropy based framework capable of directly characterizing the structural information of continuous spatial data without relying on arbitrary discretization remains an open methodological issue.
 
 To address this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial structures without explicit binning. Beyond quantifying the complexity of individual spatial variables, SPE also provides a framework for assessing spatial associations between variables. The capability of SPE to quantify spatial complexity is first evaluated using synthetic data generated under different levels of spatial autocorrelation and further examined using nighttime light imagery of Shanghai, where SPE is applied to characterize spatial complexity in a real-world continuous spatial dataset and compared with existing entropy-based measures. Its ability to quantify spatial associations is then assessed using simulated nonlinear spatial relationships and further investigated using the Columbus, OH spatial analysis dataset.
 
-By bridging nonlinear dynamics and information theory within a spatial analytical framework, this study expands the methodological repertoire available to geographical information science and offers new perspectives for analyzing continuous spatial data. The remainder of this paper is structured as follows: Section~\ref{sec2} outlines the theoretical foundations and methodology of the proposed SPE method, including its workflow and validation design. Section~\ref{sec3} reports the experimental results from synthetic and real-world datasets. Section~\ref{sec4} discusses key findings and promising directions for future research, while Section~\ref{sec5} concludes this study.
+''
+\end{quote}
+\endgroup
 
-\section{Material and methods}\label{sec2} 
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
+  see revised manuscript, Lines~25--69.}}}
+\end{flushright}
 
-\subsection{Spatial pattern entropy}
+\vspace{0.5em}
 
-The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{lyu2026gcmc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2, lyu2026tEDM}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
+In the methodological and empirical sections, the benchmarking strategy has been revised. Pearson's correlation has been replaced with a spatial correlation coefficient (L-statistic), which provides a more appropriate comparison framework in the presence of spatial structure. Additional simulated spatial datasets have been introduced to evaluate univariate complexity measurement. Furthermore, following Reviewer 2's suggestion, our analysis using the Columbus, OH dataset has been expanded to incorporate a broader set of its existing variables, moving beyond the initial focus on housing value, household income, and crime rate. This enables a more comprehensive assessment of the ability of spatial pattern entropy to quantify multivariate spatial associations.
 
-\begin{figure}[htb!]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure1.jpeg}
-\caption{Workflow for computing spatial pattern entropy.}
-\label{fig_workflow}
-\end{figure}
+\vspace{0.5em}
 
-Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding, mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
-
-\begin{equation}\label{eq_embed}
-\mathbf{X}_i = \big[ \bar{Z}^{(1)}(\mathbf{s}_i), \bar{Z}^{(2)}(\mathbf{s}_i), \dots, \bar{Z}^{(m)}(\mathbf{s}_i) \big],
-\end{equation}
-
-\noindent where
-
-\begin{equation}\label{eq_lag}
-\bar{Z}^{(k)}(\mathbf{s}_i) = 
-\frac{1}{|\mathcal{N}^{(k)}(\mathbf{s}_i)|}
-\sum_{\mathbf{s}_j \in \mathcal{N}^{(k)}(\mathbf{s}_i)}
-Z(\mathbf{s}_j),
-\end{equation}
-
-\noindent and $\mathcal{N}^{(k)}(\mathbf{s}_i)$ denotes the set of $k$-th order neighbors of location $\mathbf{s}_i$, and $|\mathcal{N}^{(k)}(\mathbf{s}_i)|$ is the cardinality of that neighborhood set.
-
-The embedding dimension $m$ can be determined by the false nearest neighbors method (FNN), which provides a lower bound for an appropriate embedding dimension \citep{kennel1992fnn}. For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ is presented in Figure~\ref{fig_demo}b.  As the embedding dimension increases, the false nearest neighbors ratio decreases to zero at $m = 3$, indicating that a three-dimensional embedding is sufficient to unfold the underlying structural dynamics without projection-induced overlap. However, in the construction of spatial pattern entropy, the symbolic encoding procedure reduces the effective dimension by one relative to the original embedding, as shown in Eqs.~\ref{eq_diff}--\ref{eq_patvec}, because the symbolic sequence is generated from successive differences of adjacent embedding components. Consequently, an embedding dimension of $m$ produces symbolic patterns of length $m-1$. To retain a three-dimensional symbolic pattern representation that adequately captures structural transitions while remaining consistent with the minimum embedding requirement identified by FNN, the embedding dimension in the illustrative example is therefore set to $m = 4$.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure2.jpeg}
-\caption{An example illustrating the computation of spatial pattern entropy.
-\textbf{a} Simulated spatial datasets, where variable $y$ is obtained from $x$ via value permutation (1$\rightarrow$3, 3$\rightarrow$5, 5$\rightarrow$1).
-\textbf{b} False nearest neighbors analysis of variables $x$ and $y$.
-\textbf{c} Symbolic transition patterns of variables $x$ and $y$.
-\textbf{d} Individual and joint entropy calculations.
-\textbf{e} Mutual information and pattern association strength (quantified by normalized mutual information), and association type determination.}
-\label{fig_demo}
-\end{figure}
-
-To characterize the local structural variation embedded in $\mathbf{X}_i$, we further transform the reconstructed state vector into a symbolic representation that captures transitions across neighborhood orders. Rather than directly operating on the averaged neighborhood values, we focus on their successive variations, which reflect directional changes of aggregated influence from lower to higher neighborhood orders. For each reconstructed vector $\mathbf{X}_i$, successive differences are computed:
-
-\begin{equation}\label{eq_diff}
-\mathbf{D}_i = \big[ d_{i,1}, d_{i,2}, \dots, d_{i,m-1} \big],
-\quad
-d_{i,k} = \bar{Z}^{(k+1)}(\mathbf{s}_i) - \bar{Z}^{(k)}(\mathbf{s}_i).
-\end{equation}
-
-Each differential component is then symbolically encoded according to its sign,
-
-\begin{equation}\label{eq_sign}
-\sigma_{i,k} =
-\begin{cases}
-3, & d_{i,k} > 0, \\
-2, & d_{i,k} = 0, \\
-1, & d_{i,k} < 0,
-\end{cases}
-\end{equation}
-
-\noindent yielding a symbolic pattern vector (see Figure~\ref{fig_demo}c for an illustrative example)
-
-\begin{equation}\label{eq_patvec}
-\boldsymbol{\pi}_i = \big[ \sigma_{i,1}, \sigma_{i,2}, \dots, \sigma_{i,m-1} \big].
-\end{equation}
-
-Let $\mathcal{P}$ denote the set of all distinct symbolic patterns. The empirical probability of observing a specific pattern $\pi \in \mathcal{P}$ over the study area is defined as
-
-\begin{equation}\label{eq_probability}
-p(\pi) = \frac{1}{N} \sum_{i=1}^{N} 
-\mathbf{1}\!\left( \boldsymbol{\pi}_i = \pi \right),
-\end{equation}
-
-\noindent where $N$ denotes the total number of spatial units, $\boldsymbol{\pi}_i$ is the symbolic pattern associated with location $i$, and $\mathbf{1}(\cdot)$ represents the indicator function, which equals 1 when the condition is satisfied and 0 otherwise.
-
-\paragraph{Global spatial pattern entropy}
-
-The global spatial pattern entropy is defined as (an illustrative example is provided in Figure~\ref{fig_demo}d)
-
-\begin{equation}\label{entropy}
-H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi).
-\end{equation}
-
-A distinctive property of SPE arises from the symbolic construction based on differential vectors in the reconstructed phase space. Since each differential component is encoded into three discrete states, the total number of theoretically possible symbolic patterns is bounded by $3^{m-1}$ for an embedding dimension $m$. Consequently, the cardinality of the admissible pattern set satisfies
-
-\begin{equation}\label{eq_p_range}
-|\mathcal{P}| \le \min \left( N, 3^{m-1} \right),
-\end{equation}
-
-\noindent where $N$ denotes the number of spatial units. 
-
-This structural constraint implies that the entropy value is bounded as
-
-\begin{equation}\label{eq_spe_range}
-0 \le H_{\text{SPE}} \le \log \big( \min (N, 3^{m-1}) \big).
-\end{equation}
-
-The existence of explicit theoretical bounds ensures numerical stability and scale comparability, allowing spatial pattern entropy to provide a consistent measure for comparing spatial structural complexity across different datasets. Building upon this bounded symbolic representation, the spatial pattern entropy can be naturally extended to quantify intervariable associations through joint pattern distributions.
-
-\paragraph{Pattern association based on joint pattern distributions}
-
-For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (Eqs. \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
-
-\begin{equation}\label{eq_mi}
-I = \sum_{\pi^{(1)},\pi^{(2)}} 
-p(\pi^{(1)},\pi^{(2)}) 
-\log 
-\frac{p(\pi^{(1)},\pi^{(2)})}
-{p(\pi^{(1)})p(\pi^{(2)})}.
-\end{equation}
-
-Building upon the mutual information defined in Eq.~\ref{eq_mi}, we propose the metric of ``pattern association'' to characterize the interdependence between the underlying spatial processes. To quantify the strength of this association, we employ a normalized mutual information (NMI) measure, defined as
-
-\begin{equation}\label{eq_nmi}
-\text{NMI} = \frac{I}{\max \big( H^{(1)}, H^{(2)} \big)},
-\end{equation}
-
-\noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal entropies of the symbolic patterns for the two variables. This normalization constrains the association strength to the bounded interval $[0, 1]$.
-
-\paragraph{Determination of pattern association types} 
-
-Beyond association strength, the pattern association is classified into \textit{positive}, \textit{negative}, and \textit{dark} types based on the alignment of symbolic pattern pairs (see Figure~\ref{fig_demo}e for an illustrative example). Specifically, identical pattern encodings indicate a positive association, corresponding to synchronous dynamics, whereas inverse configurations, such as opposing pattern symbols $1 \leftrightarrow 3$, signify a negative association. A positive or negative association indicates a dominant alignment direction, whereas a dark association represents a complex interaction in which both positive and negative pattern alignments coexist without a clear dominant direction. To distinguish these situations, we define the proportions of identical and inverse pattern pairs as
-
-\begin{equation}\label{eq_natureofassociation}
-R_{\mathrm{pos}} = \frac{1}{N} \sum_{i=1}^{N} 
-\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big),
-\qquad
-R_{\mathrm{neg}} = \frac{1}{N} \sum_{i=1}^{N} 
-\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \tilde{\boldsymbol{\pi}}_i^{(2)} \big),
-\end{equation}
-
-\noindent where $\tilde{\boldsymbol{\pi}}_i^{(2)}$ denotes the inverse configuration of $\boldsymbol{\pi}_i^{(2)}$, obtained by reversing the pattern symbols such that $1 \leftrightarrow 3$ and $2$ remains unchanged. 
-
-The pattern association type is then determined as follows. When $R_{\mathrm{pos}} > R_{\mathrm{neg}}$, the association is classified as positive. When $R_{\mathrm{pos}} < R_{\mathrm{neg}}$, the association is classified as negative. Otherwise, when neither positive nor negative pattern alignments dominate ($R_{\mathrm{pos}} = R_{\mathrm{neg}}$), the interaction is characterized as a dark association. This indicates a complex interaction where opposing pattern relationships coexist, analogous to the concept of dark causality, in which multiple causal effects may be present but cannot be represented by a single dominant causal type \citep{stavroglou2020pattern_causality2}.
-
-\paragraph{Local pattern association}
-
-In addition to the global characterization of pattern association, a local measure can be derived based on local mutual information (LMI), thereby extending the framework to a local version of spatial association. Specifically, for each spatial unit, the local pattern association strength is defined as
-
-\begin{equation}\label{eq_lmi}
-\mathrm{LPA}_i = 
-\log 
-\frac{p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)}
-{p\big(\boldsymbol{\pi}_i^{(1)}\big)p\big(\boldsymbol{\pi}_i^{(2)}\big)},
-\end{equation}
-
-\noindent where $p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)$ denotes the joint probability of the paired symbolic patterns at location $i$, and $p\big(\boldsymbol{\pi}_i^{(1)}\big)$ and $p\big(\boldsymbol{\pi}_i^{(2)}\big)$ are the corresponding marginal probabilities.
-
-The local pattern association $\mathrm{LPA}_i$ may take negative values when the joint occurrence probability of the paired patterns is smaller than that expected under independence. Such negative values indicate local structural repulsion or under representation rather than simple inverse alignment \citep{varley2025infotheo}. Therefore, at the local scale, we focus on the magnitude of structural dependence and do not further distinguish the association type into positive, negative or dark categories.
-
-An important property of this formulation is that the expectation of the local pattern association over all spatial units equals the global pattern association. That is,
-
-\begin{equation}\label{eq_expectation}
-\mathbb{E}\big[\mathrm{LPA}_i\big] = 
-I\big(\boldsymbol{\pi}^{(1)};\boldsymbol{\pi}^{(2)}\big),
-\end{equation}
-
-\noindent which ensures theoretical consistency between the local and global measures and provides a coherent multiscale description of spatial pattern association.
-
-\subsection{Validation strategy and experimental design}
-
-For the rigorous evaluation of the proposed spatial pattern entropy method, a comprehensive set of experiments was designed, placing separate emphasis on univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings. A synthetic dataset was first generated using unconditional Gaussian simulation on a $20 \times 20$ regular grid \citep{gstat}. Specifically, a spatial random field $x_1(\mathbf{s})$ was simulated from a Gaussian random process with zero mean and a Gaussian variogram model with partial sill equal to 1 and range parameter equal to 5 (Figure~\ref{fig_benchmark}a):
-
-\begin{equation}\label{sim_x1}
-x_1(\mathbf{s}) \sim \mathcal{GP}\big(0, C(h)\big),
-\end{equation}
-
-\noindent where $C(h)$ denotes the Gaussian covariance function induced by the specified variogram.
-
-To examine the sensitivity of entropy measures to spatial dependence, a series of spatially autocorrelated fields were further generated based on $x_1$ using a spatial lag model:
-
-\begin{equation}\label{sim_sar_1}
-x_{\rho}(\mathbf{s}) = \rho W x_{\rho}(\mathbf{s}) + x_1(\mathbf{s}),
-\end{equation}
-
-\noindent which yields the following closed-form solution:
-
-\begin{equation}\label{sim_sar_2}
-x_{\rho}(\mathbf{s}) = (I - \rho W)^{-1} x_1(\mathbf{s}), \quad \rho \in \{0, 0.1, \dots, 0.9\},
-\end{equation}
-
-\noindent where $W$ is a row-standardized spatial weights matrix, and $\rho$ denotes the varying levels of spatial autocorrelation. This construction produces spatial fields with increasing levels of spatial autocorrelation, allowing a systematic assessment of how SPE responds to structural spatial dependence. For comparison, Shannon entropy is computed under two commonly used preprocessing strategies: discretization using the natural breaks classification scheme into ten categories \citep{jenks_disc}, and a median-based map symbolization approach \citep{herrera2016spatial_granger}. These approaches provide baseline entropy estimates derived from explicit binning. The results are compared with SPE to examine whether the proposed method captures spatial structural complexity beyond value distribution-based summaries.
-
-Two transformations were then applied to the simulated field $x_1$, generating controlled nonlinear spatial associations:
-
-\begin{equation}\label{sim_x2x3}
-x_2(\mathbf{s}) = \sin\big(\pi x_1(\mathbf{s})\big), 
-\qquad
-x_3(\mathbf{s}) = \cos\big(\pi x_1(\mathbf{s})\big).
-\end{equation}
-
-\noindent This construction ensures that $x_2$ and $x_3$ are deterministically related to $x_1$ through nonlinear mappings, thereby generating structured nonlinear spatial dependencies (Figure~\ref{fig_benchmark}b). The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches.
+\begingroup
+\color{red}\itshape
+\begin{quote}
+``  For the rigorous evaluation of the proposed spatial pattern entropy method, a comprehensive set of experiments was designed, placing separate emphasis on univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings.  ...... The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches.
 
 Further validation in empirical settings is conducted using two real-world datasets following the same experimental workflow. First, to assess the ability of SPE to characterize univariate spatial complexity, we use annual mean nighttime light intensity data of Shanghai from 2000 to 2024 \citep{chen2021ntl_data}, evaluating its capacity to capture long-term urban structural evolution. Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage housing units without plumbing), and $discbd$ (distance to the central business district). The pattern association derived from spatial pattern entropy is applied to quantify and compare spatial associations between these variables and housing value, providing insights into spatial association structures in an urban context.
 
-\section{Results}\label{sec3} 
+''
+\end{quote}
+\endgroup
 
-\subsection{Performance on synthetic experiments}\label{benchmark}
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
+  see revised manuscript, Lines~183--223.}}}
+\end{flushright}
 
-\begin{table}[htb!]
-\centering
-\caption{Entropy measures computed from simulated data under varying levels of spatial autocorrelation ($\rho$), comparing the proposed spatial pattern entropy with symbolic entropy and discrete entropy as benchmark methods.}
-\label{tab_uni_entropy}
-\begin{tabular}{cccc}
-\toprule
-$\rho$ & Spatial Pattern Entropy & Symbolic Entropy & Discrete Entropy \\
-\midrule
-0.0 & 6.4326 & 2.7097 & 3.0986 \\
-0.1 & 6.3766 & 2.6581 & 3.1061 \\
-0.2 & 6.3016 & 2.6298 & 3.0985 \\
-0.3 & 6.2746 & 2.6135 & 3.0960 \\
-0.4 & 6.2401 & 2.5804 & 3.1544 \\
-0.5 & 6.1694 & 2.5434 & 3.1527 \\
-0.6 & 6.0664 & 2.4496 & 3.1941 \\
-0.7 & 5.9548 & 2.3527 & 3.2055 \\
-0.8 & 5.7307 & 2.2083 & 3.1969 \\
-0.9 & 5.2754 & 1.9994 & 3.2068 \\
-\bottomrule
-\end{tabular}
-\end{table}
+The Discussion section has been substantially restructured to improve focus and remove overly general or non-informative statements. The revised version emphasizes methodological implications and empirical findings in a more concise and targeted manner. 
 
-The results in Table~\ref{tab_uni_entropy} reveal a clear and consistent decline in spatial pattern entropy (SPE) as the level of spatial autocorrelation ($\rho$) increases. Starting from $6.4326$ at $\rho = 0$, SPE gradually decreases to $5.2754$ at $\rho = 0.9$, indicating that stronger spatial dependence leads to a more ordered and less complex spatial configuration. This trend aligns with theoretical expectations: as spatial autocorrelation intensifies, the spatial field becomes increasingly smooth and locally predictable, thereby reducing the overall spatial uncertainty and configurational complexity. Symbolic entropy also shows a decreasing trend with increasing $\rho$, but with a much narrower dynamic range, suggesting a limited discriminability to changes in spatial structure. Discrete entropy, on the other hand, remains relatively stable across all levels of spatial autocorrelation, fluctuating only slightly around $3.0986-3.2068$. This insensitivity indicates that entropy estimates derived from value discretization primarily reflect the distribution of attribute values rather than the underlying spatial configuration.
+\vspace{0.5em}
 
-\begin{figure}[htb!]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure3.jpeg}
-\caption{Comparison of spatial pattern entropy, geographical detector, and spatial correlation coefficient (L-statistic) in quantifying spatial associations on the synthetic dataset.
-\textbf{a} Data generation mechanisms for the three spatial variables $x_1$, $x_2$, and $x_3$. 
-\textbf{b} Spatial distributions of the three variables $x_1$, $x_2$, and $x_3$ generated according to the mechanisms in panel \textbf{a}. 
-\textbf{c} Absolute strength of spatial associations among the simulated variables $x_1$, $x_2$, and $x_3$. The pattern association is calculated using the normalized mutual information from the proposed spatial pattern entropy, the power of determinant quantifies spatial associations via the geographical detector, and the L-statistic represents the results of spatial correlation coefficient, integrating Pearson's $r$ and Moran's $I$.}
-\label{fig_benchmark}
-\end{figure}
-
-Figure~\ref{fig_benchmark} presents the quantitative comparison of spatial association strength among the simulated variables $x_1$, $x_2$, and $x_3$. This result demonstrates the capability of the proposed pattern association measure derived from spatial pattern entropy in capturing nonlinear spatial association. In particular, although $x_2$ and $x_3$ are deterministically linked through trigonometric transformations of $x_1$, forming an exact nonlinear functional relationship, both the spatial correlation coefficient and the optimal parameters-based geographical detector yield very weak association strengths between $x_2$ and $x_3$ ($0.0717$ and $0.0499$, respectively). In contrast, the pattern association measure reports a substantially stronger association strength ($0.379$), correctly identifying their strong structural coupling. Similarly, the pattern association measure accurately quantifies the strong nonlinear dependencies between $x_1$ and its nonlinear transformations $x_2$ and $x_3$. While spatial correlation and geographical detector capture only limited dependence due to their reliance on linear or stratified variance-based mechanisms, the pattern association derived from spatial pattern entropy consistently yields relatively high strength values. This indicates that the proposed method effectively captures structural similarity in spatial configuration rather than merely value co-variation.
-
-These results validate the superiority of the proposed SPE. By directly operating on the continuous spatial dynamics without relying on arbitrary discretization, SPE not only accurately tracks the evolution of spatial complexity but also provides a more robust and information-preserving characterization of continuous spatial data than traditional value distribution-based summaries.
-
-\subsection{Urban morphology dynamics of Shanghai}\label{case_ntl}
-
-Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. Against this empirical background, the proposed spatial pattern entropy exhibits a consistently higher dynamic range and stronger discriminatory power compared with the benchmark measures (Spatial Pattern Entropy: $5.2873$--$7.1397$; Symbolic Entropy: $0.3564$--$1.0707$; Discrete Entropy: $0.9999$--$2.2595$). Its values increase steadily over time, coherently reflecting the gradual intensification and structural reorganization of Shanghai's urban space observed in Figure~\ref{fig_case_ntl}a. The relatively wide interval of entropy variation indicates that spatial pattern entropy is discriminative to changes in spatial configuration rather than merely shifts in pixel value distributions. At the same time, the temporal curve shown in Figure~\ref{fig_case_ntl}b remains smooth and stable, suggesting robustness to year-to-year fluctuations in radiometric intensity.
-
-\begin{figure}[htb!]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure4.jpeg}
-\caption{Comparison of different spatial entropy measures in quantifying the complexity of spatial data using Shanghai night-time light data as an example.
-\textbf{a} Maps of average night-time light intensity in Shanghai for the years 2005, 2010, 2015, and 2020.
-\textbf{b} Comparison of the complexity of Shanghai night-time light intensity from 2000 to 2024.}
-\label{fig_case_ntl}
-\end{figure}
-
-In contrast, the symbolic entropy based on focal median binarization produces a comparatively narrow range of values. Although it demonstrates temporal stability, its limited variability reduces its ability to distinguish subtle structural transformations in urban morphology. The discretization-based Shannon entropy shows somewhat improved discriminatory capacity relative to symbolic entropy. However, because the classification thresholds are determined independently for each year, the resulting entropy values exhibit weaker interannual comparability and noticeable temporal instability. This reflects a fundamental limitation of binning-dependent entropy measures, where complexity estimates are sensitive to arbitrary classification schemes.
-
-Importantly, the temporal trajectory of spatial pattern entropy closely mirrors the three-phase evolution of Shanghai's urban spatial structure from 2000 to 2024. During the initial expansion phase (approximately 2000--2013), entropy increased rapidly, reflecting extensive outward growth and the proliferation of fragmented urban patches at the periphery \citep{gao2023fifty,xiao2024urban}. This was followed by a period of relative stabilization (approximately 2013--2022), during which entropy plateaued as boundary expansion decelerated under policy-driven land-use constraints \citep{tian2016urban,zheng2023spatial}. During the most recent phase (2022--2024), entropy has exhibited a renewed but more moderate increase, driven primarily by infill development and functional intensification within existing urban boundaries rather than greenfield expansion \citep{gao2023fifty}. Such trends have been widely reported in studies of urban growth and night-time light dynamics, which associate increasing spatial heterogeneity and structural integration with sustained urbanization processes. The ability of spatial pattern entropy to coherently reflect these non-monotonic structural transitions, characterized by a shift from extensive spatial expansion to intensive urban infill, without relying on explicit discretization underscores its suitability as a configuration-discriminative measure of spatial complexity in continuous urban spatial data.
-
-\subsection{Spatial associations between housing value and explanatory variables in Columbus}\label{case_hoval}
-
-The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures.
-
-\begin{figure}[htb!]
-\centering
-\includegraphics[width=1\textwidth]{./figure/figure5.jpeg}
-\caption{Demonstrating the capability of spatial pattern entropy to quantify spatial associations using the Columbus, OH dataset. 
-\textbf{a} Maps of the \textit{hoval}, \textit{inc}, \textit{crime}, \textit{open}, \textit{plumb}, and \textit{discbd} variables in the Columbus, OH dataset. 
-\textbf{b} Proportions of identical (indicating positive association) and opposite (indicating negative association) sign patterns among these variables.}
-\label{fig_case_hoval}
-\end{figure}
-
-\begin{table}[htbp]
-\centering
-\caption{Comparison of the association between housing value and other variables in the Columbus, OH spatial analysis dataset.}
-\label{tab_hoval}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc}
-\toprule
-\textbf{Variable} & \textbf{Pattern Association} & \textbf{Power of Determinant} & \textbf{L-statistic} \\
-\midrule
-inc    &  0.2722 & 0.2988 &  0.2580 \\
-\addlinespace
-crime  & -0.2514 & 0.4645 & -0.2363 \\
-\addlinespace
-discbd &  0.1604 & 0.3518 &  0.2698 \\
-\addlinespace
-open   &  0.1467 & 0.2415 &  0.0744 \\
-\addlinespace
-plumb  & -0.1243 & 0.2704 & -0.0838 \\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-The spatial distributions of housing value (\textit{hoval}) and the five explanatory variables are shown in Figure~\ref{fig_case_hoval}a. Several broad spatial associations are visually apparent. For instance, \textit{inc} exhibits a spatial distribution largely consistent with \textit{hoval}, while \textit{crime} displays an opposite association. These visual correspondences provide an intuitive reference for interpreting the quantitative association measures reported in Table~\ref{tab_hoval}. This is further supported by the proportions of identical and opposite sign patterns shown in Figure~\ref{fig_case_hoval}b, which provide a direct pattern-based interpretation of positive and negative spatial associations.
-
-As reported in Table~\ref{tab_hoval}, the quantitative comparison reveals differences among the three measures in quantifying the spatial associations with \textit{hoval}. All three measures identify strong associations between \textit{hoval} and \textit{inc} as well as \textit{crime}. However, the geographical detector quantifies the spatial association without distinguishing its type (positive or negative), whereas both the pattern association and L-statistic indicate a positive relationship with \textit{inc} and a negative relationship with \textit{crime}. The pattern association further provides a ranking of the spatial relationships between housing value and the explanatory variables.
-
-Among all variables, \textit{inc} exhibits the strongest association with \textit{hoval} ($0.2722$), which is consistent with the fundamental role of household income in determining housing affordability and residential choice. Higher-income neighborhoods generally support higher housing values through greater purchasing capacity and demand. The negative association between \textit{crime} and \textit{hoval} ($-0.2514$) represents the second strongest relationship, suggesting that higher crime rates are spatially associated with lower housing values, likely due to their effects on residential desirability, perceived safety, and rental or property market conditions. Other variables, including \textit{discbd}, \textit{open}, and \textit{plumb}, show relatively weaker associations with \textit{hoval} ($0.1604$, $0.1467$, and $-0.1243$, respectively). These factors may influence housing values through accessibility, neighborhood amenities, and housing conditions, but their spatial relationships appear less pronounced than those of socioeconomic status and crime characteristics in this dataset. The associations identified by SPE are consistent with expected urban housing dynamics and provide a quantitative characterization of the relative importance of different spatial factors.
-
-\section{Discussion}\label{sec4}
-
-Entropy provides a rigorous quantitative language for describing complexity and uncertainty in complex systems \citep{varley2025infotheo}. Within the information theoretic framework, it measures the degree to which system states are diversified and unpredictably arranged, offering insights that are not captured by moment-based statistics \citep{kinney2014equitability}. When applied to spatial data, however, the interpretation of entropy becomes more nuanced, as spatial data are not merely collections of independent values but structured configurations shaped by neighborhood interactions and spatial dependence. Capturing such configuration-driven complexity requires entropy measures that explicitly account for spatial structure rather than relying only on value distributions.
+\begingroup
+\color{red}\itshape
+\begin{quote}
+``  Entropy provides a rigorous quantitative language for describing complexity and uncertainty in complex systems \citep{varley2025infotheo}. Within the information theoretic framework, it measures the degree to which system states are diversified and unpredictably arranged, offering insights that are not captured by moment-based statistics \citep{kinney2014equitability}. When applied to spatial data, however, the interpretation of entropy becomes more nuanced, as spatial data are not merely collections of independent values but structured configurations shaped by neighborhood interactions and spatial dependence. Capturing such configuration-driven complexity requires entropy measures that explicitly account for spatial structure rather than relying only on value distributions.
 
 Most established spatial entropy measures require categorical inputs, thereby imposing a quantization step that may obscure intrinsic continuous variations \citep{altieri2021spatentropy}. Such preprocessing may introduce classification bias and reduce comparability across space and time \citep{altman2006categorizing}. Moreover, certain spatial entropy formulations, such as spatial Boltzmann entropy, are inherently restricted to raster representations, limiting their applicability to vector-based spatial data \citep{gao2018spatial_boltzmann_entropy1, cushman2021spatial_boltzmann_entropy2}. To address these limitations, this study proposes spatial pattern entropy, specifically designed for continuous spatial data and applicable to both vector and raster formats. By integrating phase space reconstruction with symbolic dynamics, the proposed method captures configurational structure directly from continuous spatial data without explicit binning. A key theoretical advantage of this formulation lies in the finite symbolic state space induced by differential encoding. Because the number of admissible patterns is explicitly bounded by the embedding dimension, the resulting entropy measure possesses well-defined numerical limits. This boundedness enhances interpretability and allows comparison across datasets with different scales and sample sizes. In contrast to discretization-based approaches, the symbolic phase space construction preserves relative structural transitions while avoiding classification-induced distortions. Its effectiveness in quantifying spatial complexity is demonstrated through the measurement of simulated data complexity under varying degrees of spatial autocorrelation, followed by an empirical analysis of annual nighttime light intensity in Shanghai from 2000 to 2024, where spatial pattern entropy provides a stable yet discriminative characterization of urban structural evolution.
 
@@ -440,38 +174,182 @@ A useful property of spatial pattern entropy is that it is model-free and does n
 
 Finally, the information-theoretic foundation of spatial pattern entropy offers a direct pathway for spatial causal discovery. Information flow is widely interpreted as suggestive of causal influence \citep{schreiber2000}, and in time series analysis information-theoretic methods have led to numerous causal discovery methods, including measures based on information transfer and information decomposition for identifying directional dependencies \citep{liang2005inflow, martinez2024surd, mediano2025iid}. In spatial analysis, however, the development of causal discovery tools remains comparatively limited. Recent studies have begun integrating information theory with classical spatial analytical frameworks, resulting in methodological advances such as entropy-based measures of spatial stratified heterogeneity \citep{bai2023sshicm}, entropy-based local indicators of spatial association \citep{naimi2019elsa}, and the information-theoretical V-measure for map comparison \citep{nowosad2018infotheo_vmeasure}. Building on spatial pattern entropy, future research could develop spatial causal entropy or information decomposition measures to identify causal influences and interaction structures in geographic processes, extending the current framework from association to causation.
 
-\section{Conclusion}\label{sec5}
+''
+\end{quote}
+\endgroup
 
-This study develops spatial pattern entropy (SPE) as an information theoretic measure for quantifying structural information in continuous spatial data. By reconstructing the spatial phase space and encoding local variations through differential symbolic patterns, the proposed method transforms continuous magnitudes into symbolic patterns and derives information theoretic quantities from their distribution. This design enables entropy based analysis without arbitrary discretization while preserving intrinsic configurational information. Importantly, the finite symbolic space induced by the differential encoding ensures explicit theoretical bounds for the entropy measure, thereby guaranteeing numerical stability and facilitating cross-dataset comparability. The symbolic representation further enhances interpretability, as spatial complexity is characterized through structural transition patterns rather than magnitude distributions alone. These properties distinguish SPE from conventional discretization-based approaches and provide a principled foundation for analyzing heterogeneous spatial datasets. Evaluation across synthetic and empirical datasets demonstrates the analytical capability of SPE in two principal aspects. First, SPE provides a discriminative and robust characterization of spatial structural complexity, outperforming conventional entropy based measures that depend on categorical representations. Second, the pattern association derived from SPE exhibits strong capacity for identifying nonlinear relationships between spatial variables, highlighting its potential for multivariable spatial association analysis. Beyond the specific metric proposed in this study, the SPE strategy suggests a broader methodological pathway for spatial data analysis. By integrating phase space reconstruction, symbolic representation, and information theoretic quantification, future research may develop a comprehensive information theoretic analytical system tailored to spatial data. Such a framework could incorporate information dynamics and related constructs to systematically investigate spatial dependence, interaction, and complexity. Advancing this line of inquiry would enrich and strengthen existing spatial analytical capabilities, providing a coherent perspective for understanding continuous spatial data from an information theoretic viewpoint.
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for editor's convenience; \\
+  see revised manuscript, Lines~326--392.}}}
+\end{flushright}
 
-\section*{Disclosure statement}
+\vspace{0.5em}
 
-No potential conflict of interest was reported by the author(s).
+The entire manuscript has also been carefully proofread. Wordy, redundant, or non-specific expressions have been removed or rewritten to improve clarity and precision.
 
-\section*{Data availability statement}
+\end{reply}
 
-All data and codes supporting the findings of this study are publicly available at \\
-\url{https://figshare.com/s/250c379a89b0c906a080}. 
-% A high-performance and concurrency-enabled C++ implementation of the GCMC method is provided, which is wrapped as an R package named \texttt{spEDM} to support user-friendly access and integration with spatial empirical dynamic modeling workflows. The package is available at \url{https://github.com/stscl/spEDM}.
+% \begin{reply}
 
-% All data and codes supporting the findings of this study are publicly available at \\
-% \url{https://github.com/SpatLyu/InfoSPResearch}.
+% \vspace{0.5em}
 
-\section*{AI Disclosure statement}
+% We sincerely thank the Editor and the reviewers for their careful evaluation of our manuscript, for the constructive comments and suggestions, and for the clear guidance on the revision. We have carefully considered all comments and have revised the manuscript accordingly. In addition, we have conducted supplementary analyses to further examine the validity and interpretability of the proposed PaDI method.
 
-The authors used ChatGPT (GPT-5.1) solely for the purpose of language editing and polishing the manuscript.
+% The major revisions are summarized as follows.
 
-% \section*{Funding}
+% \textbf{Introduction.} We have expanded the Introduction to better position our work within the relevant literature. In particular, we have incorporated the classical perspectives on directional influence and causal directionality, as well as related developments in spatial and spatiotemporal statistical modeling, as suggested by the reviewers. We have also clarified several expressions to improve the overall readability and conceptual precision.
 
-% This work was supported by the National Natural Science Foundation of China [Grant Nos. 72201229, 72361137006] and Centre for Infrastructure Delivery Research Funding P0055981.
+% \textbf{Material and methods.} We have extended the methodological framework by introducing a statistical significance assessment for the estimated directional influence (PaDI values). In addition, we have included Geographical Convergent Cross Mapping (GCCM) as a benchmark method and provided a more detailed description of the corresponding experimental design.
 
-% \section*{Acknowledgments}
+% \textbf{Results.} The Results section has been updated accordingly to report the outcomes of the additional analyses, including the statistical assessment of PaDI estimates and the comparative evaluation with GCCM.
 
-% We sincerely thank the anonymous reviewers for their valuable comments and constructive suggestions, which significantly contributed to refining the conceptual framework of the model, enhancing its application clarity, and elevating the overall quality of the manuscript.
+% \textbf{Discussion.} We have substantially revised the Discussion to clarify the relationship between PaDI and existing geostatistical approaches, to better articulate the advantages of PaDI in comparison with GCCM, and to distinguish it from related approaches such as GPC. We have also incorporated the reviewers' suggestions to outline potential directions for future research.
 
-%\section*{References}
+% All specific comments raised by the reviewers, including technical corrections and figure-related issues, have been carefully addressed in the revised manuscript.
+
+% \end{reply}
+
+\paragraph{Note:} All line numbers mentioned in this response letter refer to the small line numbers adjacent to the text in the revised manuscript (as generated by the \LaTeX{} line-numbering package). These may not correspond to the line numbers used by the submission system, which tend to be larger and differ from those in the manuscript.
+
+% In addition, several new comparative experiments have been added in this revision, and the corresponding figures are provided in the Supplementary Material. Moreover, all original case studies have been re-analyzed using the extended algorithms implemented in the \textit{tEDM} package developed in this study, which has resulted in substantial updates to multiple figures. To facilitate the reviewers' examination of the revised results and figure changes, we provide a complete list of all figures in the revised manuscript, including both main-text figures and supplementary figures, after the point-by-point responses. For clarity, Figures~1--6 referenced in the point-by-point responses correspond to Figures~1--6 in the revised manuscript, whereas Figures~7--11 in the point-by-point responses correspond to Supplementary Figures~S1--S5 in the Supplementary Material.
+
+\newpage
+
+% \skipreviewer
+\reviewersection
+
+\begin{point}
+
+\vspace{0.5em}
+
+This manuscript presents a new method - spatial pattern entropy - which provides a spatial measure of entropy for continuous data without the need to reduce the data into categories first. This is a worthy goal as it reduces information loss arising from the classification process. I can see valid applications in several fields of application. Throughout, this manuscript is very well presented and justified - I therefore only provide relatively few minor suggestions for improvement.
+
+The introduction is clear, concise and well presented. It did, however, feel like it was going to lead into a more detailed literature review, and not straight into the method. I think that some key literature has been missed as a result, which misses the opportunity to situate this work in the broader context of spatial entropy methods. I don't have a comprehensive knowledge of the relevant literature here, but Batty's work and that drawing from it, for example, feels like it should at least be mentioned. A good overview (though far more detailed than would be required here) is given in the Alteri et al (2019) reference that you already use (\nolinkurl{https://www.sciencedirect.com/science/article/pii/S1364815221001924}). I appreciate the differentiation caused by continuous data, and the need to be careful on the word count, but I think that a bit more context would be of great value to the reader.
+
+The method is well presented - though the method is inherently complex, it is clear to follow and appears to be robust. My only suggestions here are that a few subheadings (e.g., for the global version, joint pattern distributions and the local version), and that dark association might benefit from a clear one-line definition (possibly also dark causality to avoid a lookup for the reader).
+
+The equations in Figure 1 are a little too small to read clearly - perhaps they could be removed to the text or supplementary material?
+
+It would be useful to explain the content of the variables in the Columbus OH dataset (crime could be guessed, but 'hoval' and 'inc' are less obvious). This could be carried through to the results, where replacing the variable name (inc) with a description (income?) would make be clearer.
+
+In second part of the method (the evaluation approach), why did you choose to use a Pearson's correlation for comparison as opposed to a Spatial equivalent such as:
+\begin{itemize}
+    \item Wartenberg (1985): \nolinkurl{https://onlinelibrary.wiley.com/doi/epdf/10.1111/j.1538-4632.1985.tb00849.x}
+    \item Lee (2001): \nolinkurl{https://link.springer.com/article/10.1007/s101090100064}
+    \item Wolf (2024): \nolinkurl{https://www.tandfonline.com/doi/full/10.1080/24694452.2024.2326541}
+\end{itemize}
+Would these not provide a better basis for comparison (as they would be expected to outperform Pearson's R for spatial data)? It is quite possible that it doesn't make a great deal of difference (as these methods are still looking for a linear relationship, so the advantages of the proposed method will still stand), it just stood out to me that the non-spatial approach seemed like an odd choice to compare with a spatial method. Nevertheless, the artificial surface creates a good illustration of the specific case in which this method will outperform alternative methods.
+
+The discussion and conclusion are very good, recapping the benefits and goals of this approach before considering some of the limitations and pointing to interesting directions for further development.
+
+In my view - this is a high quality paper that should be published following consideration of the minor comments provided above.
+
+NB: I have no affiliation with any of the references I have provided in this review.
+
+\end{point}
+
+\begin{reply}
+
+\vspace{0.5em}
+
+We appreciate the reviewer's positive assessment of the manuscript and the constructive suggestions provided for improving the positioning, presentation, and evaluation of the proposed method. The comments have helped us clarify the methodological context and improve the overall readability of the manuscript. The corresponding revisions are summarized below.
+
+\vspace{0.5em}
+
+\textbf{1) Spatial entropy literature review in the Introduction}
+
+Following the reviewer’s suggestion, the Introduction has been revised to provide a more comprehensive discussion of existing spatial entropy methods and better position the proposed spatial pattern entropy within this broader context. The contributions of Batty and related developments are now explicitly acknowledged, and additional discussion has been added regarding entropy measures developed for continuous spatial variables, which further highlights the distinction and motivation of the proposed approach. xxx
+
+\textbf{2) Subheadings and definitions in the Methods section}
+
+The organization of the Methods section has been improved by adding additional subheadings to distinguish the global formulation, joint pattern distributions, and local formulation. In addition, a concise definition of dark association (and dark causality where relevant) has been included to provide readers with a clearer interpretation of these concepts without requiring additional references. 
+
+\textbf{3) Figure 1 presentation}
+
+The readability of Figure 1 has been improved by revising the presentation of the equations. The equations that were previously displayed at a small size have been adjusted to ensure clearer visualization and easier interpretation.
+
+\textbf{4) Description of variables in the Columbus, OH dataset}
+
+The description of the Columbus, OH spatial analysis dataset has been expanded to clarify the meaning of each variable used in the analysis. In addition, variable names in the Results section have been replaced or supplemented with descriptive terms where appropriate to improve interpretability. xxx
+
+\textbf{5) Benchmark method for spatial association comparison}
+
+The reviewer’s suggestion regarding the use of spatial measures instead of Pearson’s correlation coefficient has been incorporated. The benchmark comparison has been revised by replacing Pearson’s correlation coefficient with a spatial correlation coefficient (L-statistic), which provides a more appropriate comparison for spatial data by explicitly accounting for spatial structure. This modification strengthens the evaluation framework while maintaining the focus on comparing association patterns captured by the proposed spatial pattern entropy.
+
+\end{reply}
+
+\newpage
+\reviewersection
+
+\begin{point}
+
+\vspace{0.5em}
+
+I only have passing, superficial knowledge of spatial entropy so I had great difficulty making any sense of this manuscript. I will say two things however. First, I do not think it is true that spatial entropy measures only exist for categorical variables: please search for papers by Morton O'Kelly and Daniel Griffith.  Second, the application to the Columbus OH dataset does not tell us anything we didn't already know about housing value, income and crime.
+
+\end{point}
+
+\begin{reply}
+
+\vspace{0.5em}
+
+We sincerely thank the reviewer for this profound and philosophical insight. We completely agree that time possesses a unidirectional arrow, whereas space is inherently isotropic and lacks such an arrow. This fundamental difference indeed makes any direct physical analogy between temporal delay and spatial lag problematic. 
+
+Following your constructive comment, we have carefully clarified how our methodology addresses these two aspects of directionality and the true mathematical rationale behind using spatial lags. We have added a detailed description in the \textit{Material and methods} section of the revised manuscript. Our point-by-point clarifications are as follows:
+
+\vspace{0.5em}
+
+\textbf{1) On the two notions of directionality in spatial context}
+
+\vspace{0.5em}
+
+We appreciate the reviewer's precise distinction between (i) the direction of influence (A driving B) and (ii) spatial directionality (spatial dependence and spillover effects). We clarify that the primary objective of our proposed \textbf{PaDI} method is strictly to quantify the directional influence of type (i), i.e., how a potential driver variable acts upon a target variable.
+
+To ensure that these two aspects are not conflated, PaDI does not attempt to infer the direction of influence directly from the spatial propagation paths (type ii). Instead, we treat the complex spatial dynamics (including spatial dependence and spillover effects) as the \textit{underlying state information} of the system. Through phase space reconstruction and symbolic dynamics, these spatial dynamics are encoded and transformed into high-dimensional \textbf{signatures}. 
+
+In the constructed \textbf{signature space}, the directional influence (type i) is quantified purely by the \textit{asymmetric information transfer} between the driver's signature and the target's signature. By mapping the spatial context (type ii) into the topological features of the signature space, we effectively decouple the spatial directionality from the directional influence. The driving direction is then isolated and measured by evaluating whether the driver's signature space contains sufficient information to reliably predict the target's signature space, and vice versa.
+
+\vspace{0.5em}
+
+\textbf{2) On the rationale of using spatial lag: Addressing the ``time arrow vs. space'' issue}
+
+\vspace{0.5em}
+
+We deeply appreciate the reviewer pointing out the flaw in simply equating spatial lags with temporal delays. We have completely removed the misleading analogy in Line 83. The true rationale for using spatial lags in our framework is strictly rooted in the \textbf{Generalized Embedding Theorem} \citep{schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}, rather than seeking a spatial equivalent of the temporal arrow.
+
+In temporal models (e.g., Takens' theorem), temporal lags $x(t-\tau)$ are used to unfold the \textit{temporal evolution trajectory} of a dynamic system. In contrast, for spatial cross-sectional data, we use spatial lags to unfold the \textit{spatial topological context} (or local spatial state) of a focal unit. 
+
+Mathematically, according to the generalized embedding theorem, for a compact $d$-dimensional manifold $M$, a set of observation functions $h_1, h_2, \dots, h_L$ can form an embedding (a one-to-one map resolving all singularities) if $L \ge 2d+1$. In our geographical context, we define the observation functions based on the focal spatial unit $s$ and its spatial neighbors of different orders $s^{(1)}, s^{(2)}, \dots, s^{(L-1)}$. Thus, the mapping $\psi(x,s) = [h_s(x), h_{s^{(1)}}(x), \dots, h_{s^{(L-1)}}(x)]$ serves to reconstruct the shadow manifold $M_x$. 
+
+Crucially, the spatial lags do \textbf{not} imply that the neighbors ``drive'' or ``influence'' the focal unit in any directional sense. Rather, they serve purely as a set of \textit{independent observation functions} that, together with the focal unit, provide a complete and non-singular topological description of the local spatial state. 
+
+Once the shadow manifolds $M_x$ and $M_y$ are properly reconstructed via these observation functions, the topological variations within them are further encoded into the \textbf{signature spaces} $S_x$ and $S_y$. Within this high-dimensional space, the directional influence (type i) is naturally quantified by cross-mapping predictability: if the states in $S_x$ can reliably predict the states in $S_y$, it indicates that the spatial dynamics of $x$ leave a distinct imprint on $y$, which is intrinsically interpreted as the directional influence of $x$ driving $y$. This geometric and topological asymmetry in the signature spaces mathematically guarantees the identification of the driving direction, thereby elegantly bypassing the philosophical obstacle that ``space does not possess a temporal arrow.'' \textbf{We do not require a spatial analogue of the temporal arrow; rather, we rely on the asymmetric information contents embedded in the reconstructed signature spaces.}
+
+We hope these clarifications help to strengthen the theoretical foundation of our methodology. We have incorporated these explanations into the revised manuscript to provide a more rigorous justification for our approach:
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` The objective of this study is to quantify directional influence between spatial variables, specifically whether one variable drives another. In spatial contexts, however, \emph{directionality} admits two distinct but related interpretations: (i) directional influence between variables, that is, whether one variable drives another (e.g., $x \rightarrow y$); and (ii) spatial directionality, whereby the state of a variable at one location induces systematic effects on the same variable, or on other variables, at neighboring or connected locations through spatial interaction mechanisms such as spatial spillover effects. Rather than attempting to separate these two notions, the proposed method leverages spatial directionality (ii), i.e., spatial dynamics arising from inter-location interactions, as the empirical basis for inferring cross-variable directional influence (i). This perspective is rooted in dynamical systems theory and follows from generalized embedding theorems, which provide the formal foundation for state-space reconstruction by treating observed variables as partial observations of an underlying coupled system evolving on a low-dimensional manifold. These theorems further establish conditions under which the latent system state can be recovered from such observations, including those indexed over structured domains beyond canonical temporal sequences \citep{Takens1981embedding, Mane1981embedding, schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}. When variables are dynamically coupled, the system's intrinsic dynamics induce a directional imprint of the driver variable on the affected variable, such that information about the former is encoded in the structured variability of the latter \citep{sugihara2012ccm, gao2023gccm, lyu2026tEDM}. In spatial settings, this structure arises from spatial interaction processes across locations, which organize observations analogously to temporal lags in time series \citep{lyu2026gcmc}. Accordingly, if $x$ drives $y$, then the nature and strength of this influence can be quantified by the extent to which the spatial dynamics of $x$ enable accurate reconstruction of the variations of $y$, providing a basis for identifying directional (and potentially asymmetric) relationships. ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~82--104 .}}}
+\end{flushright}
+
+\vspace{0.5em}
+
+We thank the reviewer again for these insightful comments, which have helped us improve the rigor of the proposed PaDI method.
+
+\end{reply}
+
+\newpage
 \baselineskip12pt
 \bibliographystyle{elsarticle-harv} 
-\bibliography{references.bib} 
+\bibliography{references} 
 
 \end{document}
