@@ -142,37 +142,7 @@ In the methodological and empirical sections, the benchmarking strategy has been
 \begingroup
 \color{red}\itshape
 \begin{quote}
-``  For the rigorous evaluation of the proposed spatial pattern entropy method, a comprehensive set of experiments was designed, placing separate emphasis on univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings. A synthetic dataset was first generated using unconditional Gaussian simulation on a $20 \times 20$ regular grid \citep{gstat}. Specifically, a spatial random field $x_1(\mathbf{s})$ was simulated from a Gaussian random process with zero mean and a Gaussian variogram model with partial sill equal to 1 and range parameter equal to 5 (Figure~\ref{fig_benchmark}a):
-
-\begin{equation}\label{sim_x1}
-x_1(\mathbf{s}) \sim \mathcal{GP}\big(0, C(h)\big),
-\end{equation}
-
-\noindent where $C(h)$ denotes the Gaussian covariance function induced by the specified variogram.
-
-To examine the sensitivity of entropy measures to spatial dependence, a series of spatially autocorrelated fields were further generated based on $x_1$ using a spatial lag model:
-
-\begin{equation}\label{sim_sar_1}
-x_{\rho}(\mathbf{s}) = \rho W x_{\rho}(\mathbf{s}) + x_1(\mathbf{s}),
-\end{equation}
-
-\noindent which yields the following closed-form solution:
-
-\begin{equation}\label{sim_sar_2}
-x_{\rho}(\mathbf{s}) = (I - \rho W)^{-1} x_1(\mathbf{s}), \quad \rho \in \{0, 0.1, \dots, 0.9\},
-\end{equation}
-
-\noindent where $W$ is a row-standardized spatial weights matrix, and $\rho$ denotes the varying levels of spatial autocorrelation. This construction produces spatial fields with increasing levels of spatial autocorrelation, allowing a systematic assessment of how SPE responds to structural spatial dependence. For comparison, Shannon entropy is computed under two commonly used preprocessing strategies: discretization using the natural breaks classification scheme into ten categories \citep{jenks_disc}, and a median-based map symbolization approach \citep{herrera2016spatial_granger}. These approaches provide baseline entropy estimates derived from explicit binning. The results are compared with SPE to examine whether the proposed method captures spatial structural complexity beyond value distribution-based summaries.
-
-Two transformations were then applied to the simulated field $x_1$, generating controlled nonlinear spatial associations:
-
-\begin{equation}\label{sim_x2x3}
-x_2(\mathbf{s}) = \sin\big(\pi x_1(\mathbf{s})\big), 
-\qquad
-x_3(\mathbf{s}) = \cos\big(\pi x_1(\mathbf{s})\big).
-\end{equation}
-
-\noindent This construction ensures that $x_2$ and $x_3$ are deterministically related to $x_1$ through nonlinear mappings, thereby generating structured nonlinear spatial dependencies (Figure~\ref{fig_benchmark}b). The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches.
+``  For the rigorous evaluation of the proposed spatial pattern entropy method, a comprehensive set of experiments was designed, placing separate emphasis on univariate spatial complexity representation and multivariate spatial association analysis under both controlled and real-world settings.  ...... The proposed spatial pattern association measure is then applied to quantify the relationships among these variables. Its performance is benchmarked against the optimal-parameter-based geographical detector method \citep{song2020opgd} and the spatial correlation coefficient (L-statistic) \citep{lee2001l_statistic}, with a focus on evaluating its effectiveness in capturing nonlinear forms of spatial association that may not be adequately identified by conventional linear or stratification-based approaches.
 
 Further validation in empirical settings is conducted using two real-world datasets following the same experimental workflow. First, to assess the ability of SPE to characterize univariate spatial complexity, we use annual mean nighttime light intensity data of Shanghai from 2000 to 2024 \citep{chen2021ntl_data}, evaluating its capacity to capture long-term urban structural evolution. Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage housing units without plumbing), and $discbd$ (distance to the central business district). The pattern association derived from spatial pattern entropy is applied to quantify and compare spatial associations between these variables and housing value, providing insights into spatial association structures in an urban context.
 
