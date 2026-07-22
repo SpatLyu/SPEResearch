@@ -268,6 +268,104 @@ Entropy-based approaches have also been extended to continuous spatial variables
 
 The organization of the Methods section has been improved by adding additional subheadings to distinguish the global formulation, joint pattern distributions, and local formulation. In addition, a concise definition of dark association (and dark causality where relevant) has been included to provide readers with a clearer interpretation of these concepts without requiring additional references. 
 
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` \paragraph{Global spatial pattern entropy}
+
+The global spatial pattern entropy is defined as (an illustrative example is provided in Figure~\ref{fig_demo}d)
+
+\begin{equation}\label{entropy}
+H_{\text{SPE}} = - \sum_{\pi \in \mathcal{P}} p(\pi) \log p(\pi).
+\end{equation}
+
+A distinctive property of SPE arises from the symbolic construction based on differential vectors in the reconstructed phase space. Since each differential component is encoded into three discrete states, the total number of theoretically possible symbolic patterns is bounded by $3^{m-1}$ for an embedding dimension $m$. Consequently, the cardinality of the admissible pattern set satisfies
+
+\begin{equation}\label{eq_p_range}
+|\mathcal{P}| \le \min \left( N, 3^{m-1} \right),
+\end{equation}
+
+\noindent where $N$ denotes the number of spatial units. 
+
+This structural constraint implies that the entropy value is bounded as
+
+\begin{equation}\label{eq_spe_range}
+0 \le H_{\text{SPE}} \le \log \big( \min (N, 3^{m-1}) \big).
+\end{equation}
+
+The existence of explicit theoretical bounds ensures numerical stability and scale comparability, allowing spatial pattern entropy to provide a consistent measure for comparing spatial structural complexity across different datasets. Building upon this bounded symbolic representation, the spatial pattern entropy can be naturally extended to quantify intervariable associations through joint pattern distributions.
+
+\paragraph{Pattern association based on joint pattern distributions}
+
+For two spatial variables $Z^{(1)}(\mathbf{s})$ and $Z^{(2)}(\mathbf{s})$, symbolic patterns $\boldsymbol{\pi}_i^{(1)}$ and $\boldsymbol{\pi}_i^{(2)}$ are constructed separately following the above procedure (Eqs. \ref{eq_embed}--\ref{eq_patvec}). Let $p(\pi^{(1)},\pi^{(2)})$ denote the joint probability distribution of paired patterns. The mutual information between the two variables is defined as
+
+\begin{equation}\label{eq_mi}
+I = \sum_{\pi^{(1)},\pi^{(2)}} 
+p(\pi^{(1)},\pi^{(2)}) 
+\log 
+\frac{p(\pi^{(1)},\pi^{(2)})}
+{p(\pi^{(1)})p(\pi^{(2)})}.
+\end{equation}
+
+Building upon the mutual information defined in Eq.~\ref{eq_mi}, we propose the metric of ``pattern association'' to characterize the interdependence between the underlying spatial processes. To quantify the strength of this association, we employ a normalized mutual information (NMI) measure, defined as
+
+\begin{equation}\label{eq_nmi}
+\text{NMI} = \frac{I}{\max \big( H^{(1)}, H^{(2)} \big)},
+\end{equation}
+
+\noindent where $H^{(1)}$ and $H^{(2)}$ denote the marginal entropies of the symbolic patterns for the two variables. This normalization constrains the association strength to the bounded interval $[0, 1]$.
+
+\paragraph{Determination of pattern association types} 
+
+Beyond association strength, the pattern association is classified into \textit{positive}, \textit{negative}, and \textit{dark} types based on the alignment of symbolic pattern pairs (see Figure~\ref{fig_demo}e for an illustrative example). Specifically, identical pattern encodings indicate a positive association, corresponding to synchronous dynamics, whereas inverse configurations, such as opposing pattern symbols $1 \leftrightarrow 3$, signify a negative association. A positive or negative association indicates a dominant alignment direction, whereas a dark association represents a complex interaction in which both positive and negative pattern alignments coexist without a clear dominant direction. To distinguish these situations, we define the proportions of identical and inverse pattern pairs as
+
+\begin{equation}\label{eq_natureofassociation}
+R_{\mathrm{pos}} = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \boldsymbol{\pi}_i^{(2)} \big),
+\qquad
+R_{\mathrm{neg}} = \frac{1}{N} \sum_{i=1}^{N} 
+\mathbf{1} \big( \boldsymbol{\pi}_i^{(1)} = \tilde{\boldsymbol{\pi}}_i^{(2)} \big),
+\end{equation}
+
+\noindent where $\tilde{\boldsymbol{\pi}}_i^{(2)}$ denotes the inverse configuration of $\boldsymbol{\pi}_i^{(2)}$, obtained by reversing the pattern symbols such that $1 \leftrightarrow 3$ and $2$ remains unchanged. 
+
+The pattern association type is then determined as follows. When $R_{\mathrm{pos}} > R_{\mathrm{neg}}$, the association is classified as positive. When $R_{\mathrm{pos}} < R_{\mathrm{neg}}$, the association is classified as negative. Otherwise, when neither positive nor negative pattern alignments dominate ($R_{\mathrm{pos}} = R_{\mathrm{neg}}$), the interaction is characterized as a dark association. This indicates a complex interaction where opposing pattern relationships coexist, analogous to the concept of dark causality, in which multiple causal effects may be present but cannot be represented by a single dominant causal type \citep{stavroglou2020pattern_causality2}.
+
+\paragraph{Local pattern association}
+
+In addition to the global characterization of pattern association, a local measure can be derived based on local mutual information (LMI), thereby extending the framework to a local version of spatial association. Specifically, for each spatial unit, the local pattern association strength is defined as
+
+\begin{equation}\label{eq_lmi}
+\mathrm{LPA}_i = 
+\log 
+\frac{p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)}
+{p\big(\boldsymbol{\pi}_i^{(1)}\big)p\big(\boldsymbol{\pi}_i^{(2)}\big)},
+\end{equation}
+
+\noindent where $p\big(\boldsymbol{\pi}_i^{(1)},\boldsymbol{\pi}_i^{(2)}\big)$ denotes the joint probability of the paired symbolic patterns at location $i$, and $p\big(\boldsymbol{\pi}_i^{(1)}\big)$ and $p\big(\boldsymbol{\pi}_i^{(2)}\big)$ are the corresponding marginal probabilities.
+
+The local pattern association $\mathrm{LPA}_i$ may take negative values when the joint occurrence probability of the paired patterns is smaller than that expected under independence. Such negative values indicate local structural repulsion or under representation rather than simple inverse alignment \citep{varley2025infotheo}. Therefore, at the local scale, we focus on the magnitude of structural dependence and do not further distinguish the association type into positive, negative or dark categories.
+
+An important property of this formulation is that the expectation of the local pattern association over all spatial units equals the global pattern association. That is,
+
+\begin{equation}\label{eq_expectation}
+\mathbb{E}\big[\mathrm{LPA}_i\big] = 
+I\big(\boldsymbol{\pi}^{(1)};\boldsymbol{\pi}^{(2)}\big),
+\end{equation}
+
+\noindent which ensures theoretical consistency between the local and global measures and provides a coherent multiscale description of spatial pattern association.
+
+''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~126--181.}}}
+\end{flushright}
+
 \textbf{3) Figure 1 presentation}
 
 \vspace{0.5em}
