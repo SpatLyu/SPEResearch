@@ -416,57 +416,21 @@ I only have passing, superficial knowledge of spatial entropy so I had great dif
 
 \vspace{0.5em}
 
-We sincerely thank the reviewer for this profound and philosophical insight. We completely agree that time possesses a unidirectional arrow, whereas space is inherently isotropic and lacks such an arrow. This fundamental difference indeed makes any direct physical analogy between temporal delay and spatial lag problematic. 
+We acknowledge the reviewer’s concerns regarding the positioning of spatial entropy methods and the interpretation of the empirical application. These comments have helped us clarify the scope of the manuscript and improve the description of both the theoretical background and the role of the case study. Our responses are provided below.
 
-Following your constructive comment, we have carefully clarified how our methodology addresses these two aspects of directionality and the true mathematical rationale behind using spatial lags. We have added a detailed description in the \textit{Material and methods} section of the revised manuscript. Our point-by-point clarifications are as follows:
+\textbf{1) Clarification of existing spatial entropy measures}
 
-\vspace{0.5em}
+We agree with the reviewer that our previous statement regarding spatial entropy measures was overly broad. Spatial entropy approaches have indeed been developed for continuous spatial variables, including the contributions of Morton O'Kelly, Daniel Griffith, and related studies. Our original description did not sufficiently distinguish between entropy measures based on categorical representations and those designed for continuous spatial variables. This part of the Introduction has therefore been revised to provide a more accurate overview of existing spatial entropy approaches and to better position the motivation and novelty of spatial pattern entropy. xxx
 
-\textbf{1) On the two notions of directionality in spatial context}
+\textbf{2) Clarification of the purpose and contribution of the Columbus, OH dataset analysis}
 
-\vspace{0.5em}
+We agree that the Columbus, OH dataset is a well-established benchmark dataset with known relationships among housing value, income, crime, and other socioeconomic factors. The purpose of including this dataset is not to claim new empirical discoveries regarding these relationships, but rather to provide a rigorous evaluation framework for assessing whether the proposed spatial pattern entropy can effectively quantify multivariate spatial associations.
 
-We appreciate the reviewer's precise distinction between (i) the direction of influence (A driving B) and (ii) spatial directionality (spatial dependence and spillover effects). We clarify that the primary objective of our proposed \textbf{PaDI} method is strictly to quantify the directional influence of type (i), i.e., how a potential driver variable acts upon a target variable.
+To strengthen this analysis, we have expanded the empirical investigation by incorporating additional variables beyond housing value, income, and crime. Specifically, the revised manuscript considers the associations between $hoval$ (housing value) and multiple explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district). The spatial pattern associations derived from SPE are used to quantify and compare the spatial relationships between these variables and housing value, thereby providing a more comprehensive assessment of the method in a multivariate spatial context. xxx
 
-To ensure that these two aspects are not conflated, PaDI does not attempt to infer the direction of influence directly from the spatial propagation paths (type ii). Instead, we treat the complex spatial dynamics (including spatial dependence and spillover effects) as the \textit{underlying state information} of the system. Through phase space reconstruction and symbolic dynamics, these spatial dynamics are encoded and transformed into high-dimensional \textbf{signatures}. 
+Furthermore, we have clarified the role of the Columbus, OH dataset in the revised manuscript. Rather than treating this dataset as an application for discovering previously unknown urban processes, it is used as a methodological benchmark where established spatial patterns provide an appropriate reference for evaluating whether SPE captures meaningful spatial associations. This design allows us to examine the capability of the proposed measure in identifying and comparing spatial association structures, while providing complementary information beyond conventional spatial association measures.
 
-In the constructed \textbf{signature space}, the directional influence (type i) is quantified purely by the \textit{asymmetric information transfer} between the driver's signature and the target's signature. By mapping the spatial context (type ii) into the topological features of the signature space, we effectively decouple the spatial directionality from the directional influence. The driving direction is then isolated and measured by evaluating whether the driver's signature space contains sufficient information to reliably predict the target's signature space, and vice versa.
-
-\vspace{0.5em}
-
-\textbf{2) On the rationale of using spatial lag: Addressing the ``time arrow vs. space'' issue}
-
-\vspace{0.5em}
-
-We deeply appreciate the reviewer pointing out the flaw in simply equating spatial lags with temporal delays. We have completely removed the misleading analogy in Line 83. The true rationale for using spatial lags in our framework is strictly rooted in the \textbf{Generalized Embedding Theorem} \citep{schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}, rather than seeking a spatial equivalent of the temporal arrow.
-
-In temporal models (e.g., Takens' theorem), temporal lags $x(t-\tau)$ are used to unfold the \textit{temporal evolution trajectory} of a dynamic system. In contrast, for spatial cross-sectional data, we use spatial lags to unfold the \textit{spatial topological context} (or local spatial state) of a focal unit. 
-
-Mathematically, according to the generalized embedding theorem, for a compact $d$-dimensional manifold $M$, a set of observation functions $h_1, h_2, \dots, h_L$ can form an embedding (a one-to-one map resolving all singularities) if $L \ge 2d+1$. In our geographical context, we define the observation functions based on the focal spatial unit $s$ and its spatial neighbors of different orders $s^{(1)}, s^{(2)}, \dots, s^{(L-1)}$. Thus, the mapping $\psi(x,s) = [h_s(x), h_{s^{(1)}}(x), \dots, h_{s^{(L-1)}}(x)]$ serves to reconstruct the shadow manifold $M_x$. 
-
-Crucially, the spatial lags do \textbf{not} imply that the neighbors ``drive'' or ``influence'' the focal unit in any directional sense. Rather, they serve purely as a set of \textit{independent observation functions} that, together with the focal unit, provide a complete and non-singular topological description of the local spatial state. 
-
-Once the shadow manifolds $M_x$ and $M_y$ are properly reconstructed via these observation functions, the topological variations within them are further encoded into the \textbf{signature spaces} $S_x$ and $S_y$. Within this high-dimensional space, the directional influence (type i) is naturally quantified by cross-mapping predictability: if the states in $S_x$ can reliably predict the states in $S_y$, it indicates that the spatial dynamics of $x$ leave a distinct imprint on $y$, which is intrinsically interpreted as the directional influence of $x$ driving $y$. This geometric and topological asymmetry in the signature spaces mathematically guarantees the identification of the driving direction, thereby elegantly bypassing the philosophical obstacle that ``space does not possess a temporal arrow.'' \textbf{We do not require a spatial analogue of the temporal arrow; rather, we rely on the asymmetric information contents embedded in the reconstructed signature spaces.}
-
-We hope these clarifications help to strengthen the theoretical foundation of our methodology. We have incorporated these explanations into the revised manuscript to provide a more rigorous justification for our approach:
-
-\vspace{0.5em}
-
-\begingroup
-\color{red}\itshape
-\begin{quote}
-`` The objective of this study is to quantify directional influence between spatial variables, specifically whether one variable drives another. In spatial contexts, however, \emph{directionality} admits two distinct but related interpretations: (i) directional influence between variables, that is, whether one variable drives another (e.g., $x \rightarrow y$); and (ii) spatial directionality, whereby the state of a variable at one location induces systematic effects on the same variable, or on other variables, at neighboring or connected locations through spatial interaction mechanisms such as spatial spillover effects. Rather than attempting to separate these two notions, the proposed method leverages spatial directionality (ii), i.e., spatial dynamics arising from inter-location interactions, as the empirical basis for inferring cross-variable directional influence (i). This perspective is rooted in dynamical systems theory and follows from generalized embedding theorems, which provide the formal foundation for state-space reconstruction by treating observed variables as partial observations of an underlying coupled system evolving on a low-dimensional manifold. These theorems further establish conditions under which the latent system state can be recovered from such observations, including those indexed over structured domains beyond canonical temporal sequences \citep{Takens1981embedding, Mane1981embedding, schiff1996generalized_embedding_theorem1, sauer1991generalized_embedding_theorem2, wells2017generalized_embedding_theorem3}. When variables are dynamically coupled, the system's intrinsic dynamics induce a directional imprint of the driver variable on the affected variable, such that information about the former is encoded in the structured variability of the latter \citep{sugihara2012ccm, gao2023gccm, lyu2026tEDM}. In spatial settings, this structure arises from spatial interaction processes across locations, which organize observations analogously to temporal lags in time series \citep{lyu2026gcmc}. Accordingly, if $x$ drives $y$, then the nature and strength of this influence can be quantified by the extent to which the spatial dynamics of $x$ enable accurate reconstruction of the variations of $y$, providing a basis for identifying directional (and potentially asymmetric) relationships. ''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~82--104 .}}}
-\end{flushright}
-
-\vspace{0.5em}
-
-We thank the reviewer again for these insightful comments, which have helped us improve the rigor of the proposed PaDI method.
+xxx
 
 \end{reply}
 
