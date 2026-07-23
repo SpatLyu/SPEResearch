@@ -473,6 +473,27 @@ To strengthen this analysis, we have expanded the empirical investigation by inc
 
 The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively):
 
+\begin{table}[htb!]
+\centering
+\caption{Comparison of the association between housing value and other variables in the Columbus, OH spatial analysis dataset.}
+\label{tab_hoval}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc}
+\toprule
+\textbf{Variable} & \textbf{Pattern Association} & \textbf{Power of Determinant} & \textbf{L-statistic} \\
+\midrule
+inc    &  0.2722 & 0.2988 &  0.2580 \\
+\addlinespace
+crime  & -0.2514 & 0.4645 & -0.2363 \\
+\addlinespace
+discbd &  0.1604 & 0.3518 &  0.2698 \\
+\addlinespace
+open   &  0.1467 & 0.2415 &  0.0744 \\
+\addlinespace
+plumb  & -0.1243 & 0.2704 & -0.0838 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
 \vspace{0.5em}
 
 \begingroup
@@ -497,27 +518,6 @@ Among all variables, \textit{inc} exhibits the strongest association with \texti
 \textbf{b} Proportions of identical (indicating positive association) and opposite (indicating negative association) sign patterns among these variables.}
 \label{fig_case_hoval}
 \end{figure}
-
-\begin{table}[htb!]
-\centering
-\caption{Comparison of the association between housing value and other variables in the Columbus, OH spatial analysis dataset.}
-\label{tab_hoval}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccc}
-\toprule
-\textbf{Variable} & \textbf{Pattern Association} & \textbf{Power of Determinant} & \textbf{L-statistic} \\
-\midrule
-inc    &  0.2722 & 0.2988 &  0.2580 \\
-\addlinespace
-crime  & -0.2514 & 0.4645 & -0.2363 \\
-\addlinespace
-discbd &  0.1604 & 0.3518 &  0.2698 \\
-\addlinespace
-open   &  0.1467 & 0.2415 &  0.0744 \\
-\addlinespace
-plumb  & -0.1243 & 0.2704 & -0.0838 \\
-\bottomrule
-\end{tabular*}
-\end{table}
 
 Furthermore, we have clarified the role of the Columbus, OH dataset in the revised manuscript:
 
