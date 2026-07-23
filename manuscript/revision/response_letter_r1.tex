@@ -451,11 +451,11 @@ To address this gap, this study proposes a spatial pattern entropy (SPE) method 
 
 \vspace{0.5em}
 
-We agree that the Columbus, OH dataset is a well-established benchmark with known relationships among housing value, income, crime, and other socioeconomic factors. \textbf{We include this dataset not to claim new empirical discoveries about these relationships, but to evaluate whether the proposed spatial pattern entropy can effectively quantify multivariate spatial associations.}
+We agree that the Columbus, OH dataset is a well-established benchmark with known relationships among housing value, income, crime, and other socioeconomic factors. \textbf{We include this dataset not to claim new empirical discoveries about these relationships, but to evaluate whether the proposed spatial pattern entropy can effectively quantify multivariate spatial associations.} Initially, we included this dataset primarily as a \textbf{methodological benchmark} to verify whether the proposed spatial pattern entropy (SPE) can accurately capture known spatial associations. \textbf{However, inspired by your comment, we realized that the true ``new contribution'' of this case study lies not in rediscovering known empirical facts, but in revealing the \textit{limitations of conventional measures in ranking multivariate spatial associations}, and demonstrating the \textit{unique analytical capability of SPE} in this regard.}
 
 \vspace{0.5em}
 
-To strengthen this analysis, we have expanded the empirical investigation by incorporating additional variables beyond housing value, income, and crime. Specifically, the revised manuscript considers the associations between $hoval$ (housing value) and multiple explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district). The spatial pattern associations derived from SPE are used to quantify and compare the spatial relationships between these variables and housing value, thereby providing a more comprehensive assessment of the method in a multivariate spatial context. 
+To substantiate this, we have expanded the empirical investigation by incorporating additional variables beyond housing value, income, and crime. Specifically, the revised manuscript considers the associations between $hoval$ (housing value) and multiple explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district). The spatial pattern associations derived from SPE are used to quantify and compare the spatial relationships between these variables and housing value, thereby providing a more comprehensive assessment of the method in a multivariate spatial context. 
 
 \vspace{0.5em}
 
@@ -470,6 +470,18 @@ To strengthen this analysis, we have expanded the empirical investigation by inc
   {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
   see revised manuscript, Lines~212--223 .}}}
 \end{flushright}
+
+By comparing the results across different methods (Table~2 and Figure~5 in the revised manuscript), we highlight a critical \textbf{new methodological insight}: \textbf{conventional measures struggle to provide a reliable and directional ranking of spatial associations, whereas SPE excels in this task.} 
+\begin{itemize}
+    \item \textbf{Limitations of conventional measures:} The geographical detector quantifies spatial association strength without distinguishing its direction (positive or negative). For instance, it ranks \textit{crime} as the strongest determinant ($q = 0.4645$), which contradicts the well-known negative impact of crime on housing values. Meanwhile, the L-statistic is constrained by its reliance on linear assumptions, leading to a less discriminative ranking.
+    \item \textbf{The ``New Thing'' provided by SPE:} The pattern association derived from SPE not only correctly identifies the \textit{direction} of the associations (positive for \textit{inc}, negative for \textit{crime} and \textit{plumb}) but also provides a \textbf{robust and theoretically consistent ranking} of the relative importance of these variables (i.e., \textit{inc} [0.2722] $>$ \textit{crime} [-0.2514] $>$ \textit{discbd} [0.1604] $>$ \textit{open} [0.1467] $>$ \textit{plumb} [-0.1243]). 
+\end{itemize}
+
+Therefore, the application of the Columbus dataset does not aim to tell us ``\textit{that} income affects housing value'' (which we already know), but rather demonstrates ``\textit{how} SPE can serve as a superior, direction-aware tool for \textbf{ranking and quantifying complex multivariate spatial associations}'' where traditional methods fall short.
+
+\vspace{0.5em}
+
+We have substantially revised the manuscript to explicitly highlight this new methodological insight. 
 
 The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively):
 
@@ -527,6 +539,64 @@ Furthermore, we have clarified the role of the Columbus, OH dataset in the revis
 \color{red}\itshape
 \begin{quote}
 `` The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures. ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~292--297 .}}}
+\end{flushright}
+
+
+
+
+
+\vspace{0.5em}
+
+
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` ... Second, we use the Columbus, OH spatial analysis dataset to investigate multivariate spatial associations. The analysis focuses on the relationships between $hoval$ (housing value) and several explanatory variables, including $inc$ ..., $crime$ ..., $open$ ..., $plumb$ ..., and $discbd$ .... The pattern association derived from spatial pattern entropy is applied to quantify and compare spatial associations between these variables and housing value, \textbf{specifically examining its capability to provide a directional and robust ranking of spatial associations compared to conventional measures.} ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~212--223 .}}}
+\end{flushright}
+
+\vspace{0.5em}
+
+In the \textbf{Results} section, we have added a detailed discussion on the ranking comparison:
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` As reported in Table~\ref{tab_hoval}, the quantitative comparison reveals \textbf{critical differences among the three measures in ranking the spatial associations} with \textit{hoval}. ... \textbf{Notably, while the geographical detector identifies crime as the strongest spatial determinant ($q = 0.4645$), it fails to capture its negative directionality. In contrast, SPE not only correctly identifies the negative association between crime and housing value ($-0.2514$) but also provides a theoretically consistent ranking of variable importance (inc $>$ crime $>$ discbd $>$ open $>$ plumb). This demonstrates that SPE overcomes the directional blindness of variance-based methods and the linearity constraints of correlation-based methods, offering a more reliable tool for multivariate spatial association ranking.} ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~305--324 .}}}
+\end{flushright}
+
+\vspace{0.5em}
+
+Furthermore, we have clarified the role of the Columbus, OH dataset in the \textbf{Discussion} section to directly address the reviewer's concern:
+
+\vspace{0.5em}
+
+\begingroup
+\color{red}\itshape
+\begin{quote}
+`` The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. \textbf{Rather than seeking novel empirical discoveries about known socioeconomic relationships, this application serves as a rigorous methodological benchmark to reveal the limitations of conventional measures.} By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations \textbf{and, more importantly, demonstrate its unique capability in providing a directional and robust ranking of multivariate spatial associations where traditional methods (e.g., geographical detector and L-statistic) exhibit directional blindness or linearity constraints.} ''
 \end{quote}
 \endgroup
 
