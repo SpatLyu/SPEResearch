@@ -158,7 +158,7 @@ source("./cases/ntl/ntl_analysis.r")
 1.  Load spatial data (`columbus.gpkg`).
 2.  Apply comparative models and our spe model.
 3.  Save model outputs (stored in `.rds`).
-4.  Generate visualizations for Figure 5 and export statistical summaries for Table 1.
+4.  Generate visualizations for Figure 5 and export statistical summaries for Table 2.
 
 **Reproduce with**:
 
