@@ -46,7 +46,7 @@ The folder is organized by case studies and corresponding figures:
 |   |
 │   └── hoval
 │       ├── hoval_analysis.r       # Related to Figure 5, Table 2
-│       ├── table_data.csv        # Numerical data for Table 2
+│       ├── table_data.csv         # Numerical data for Table 2
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
