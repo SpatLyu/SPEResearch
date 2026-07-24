@@ -116,7 +116,7 @@ source("./schematics/demo.r")
 
 ------------------------------------------------------------------------
 
-### Synthetic Benchmark (Figure 3)
+### Synthetic Benchmarks (Figure 3 and Table 1)
 
 **Workflow**:
 
@@ -128,6 +128,7 @@ source("./schematics/demo.r")
 **Reproduce with**:
 
 ``` r
+source("./benchmark/uni_entropy.r")
 source("./benchmark/bi_association.r")
 ```
 
