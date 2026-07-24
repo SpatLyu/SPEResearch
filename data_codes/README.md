@@ -33,6 +33,7 @@ The folder is organized by case studies and corresponding figures:
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── benchmark
+|   ├── uni_entropy.r              # Related to Table 1
 │   ├── bi_association.r           # Related to Figure 3
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
@@ -44,8 +45,8 @@ The folder is organized by case studies and corresponding figures:
 |   |   └── *.rds, *.png, *.pdf, etc.
 |   |
 │   └── hoval
-│       ├── hoval_analysis.r       # Related to Figure 5, Table 1
-│       ├── table1_data.csv        # Numerical data for Table 1
+│       ├── hoval_analysis.r       # Related to Figure 5, Table 2
+│       ├── table_data.csv        # Numerical data for Table 2
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
