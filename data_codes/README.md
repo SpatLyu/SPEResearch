@@ -5,7 +5,7 @@ This repository provides all the necessary materials to **fully reproduce all fi
 The materials cover: 
 
 - **Schematic Illustrations in Figures 1–2**
-- **Synthetic Benchmark Experiment (Figure 3)** 
+- **Synthetic Benchmark Experiments (Figure 3 and Table 1)** 
 - **Case Study 1: Shanghai's Luminous Morphology, 2000–2024 (Figure 4)** 
 - **Case Study 2: Spatial associations between housing value and explanatory variables in Columbus (Figure 5 and Table 2)** 
 
