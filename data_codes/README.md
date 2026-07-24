@@ -123,7 +123,8 @@ source("./schematics/demo.r")
 1.  Generate synthetic data.
 2.  Apply comparative models and our spe model.
 3.  Save model outputs.
-4.  Plot and combine results into Figure 3.
+4.  Generate the results reported in Table 1
+5.  Plot and combine the visualizations into Figure 3.
 
 **Reproduce with**:
 
