@@ -149,7 +149,7 @@ source("./cases/ntl/ntl_analysis.r")
 
 ------------------------------------------------------------------------
 
-### The Columbus Triad: Housing, Income, and Crime (Figure 5 and Table 1)
+### Spatial associations between housing value and explanatory variables in Columbus (Figure 5 and Table 2)
 
 **Workflow**:
 
