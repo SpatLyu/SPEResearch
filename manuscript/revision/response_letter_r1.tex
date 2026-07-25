@@ -393,6 +393,38 @@ Entropy-based approaches have also been extended to continuous spatial variables
 
 We agree that the Columbus, OH dataset is a well-established benchmark with known relationships among housing value, household income, crime rate, and other socioeconomic factors. Initially, we included this dataset primarily as a \textbf{methodological benchmark} to verify whether the proposed spatial pattern entropy (SPE) can accurately capture known spatial associations. The contribution of this case study therefore lies not in \textit{discovering new empirical relationships}, but in demonstrating the capability of SPE to simultaneously characterize (1) \textbf{the type of spatial association (positive or negative)}, (2) \textbf{the strength of pattern associations among multiple variables (providing a theoretically consistent ranking)}, and (3) \textbf{multivariate spatial relationships without relying on predefined predictive models or stratification schemes}. To better examine this capability, we extended the analysis beyond the commonly discussed relationships between housing value, household income, and crime to a multivariate setting. The revised analysis considers the associations between $hoval$ (housing value) and several explanatory variables, including $inc$ (household income), $crime$ (residential burglaries and vehicle thefts per thousand households in the neighborhood), $open$ (open space in neighborhood), $plumb$ (percentage of housing units without plumbing), and $discbd$ (distance to the central business district).
 
+\vspace{0.5em}
+
+The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively).
+
+\vspace{0.5em}
+
+By comparing the results across different methods, we highlight a critical \textbf{new methodological insight}: \textbf{conventional measures exhibit limitations in providing reliable, type-aware rankings of spatial associations, whereas SPE offers a more robust and theoretically grounded alternative.} 
+\begin{itemize}
+    \item \textbf{Limitations of conventional measures:} The geographical detector quantifies spatial association strength without distinguishing its influence type (positive or negative). In addition, due to its variance-based formulation, it may also provide limited discrimination when comparing the relative importance of variables, which can lead to ambiguous or potentially misleading rankings. For instance, it ranks \textit{crime} as the strongest determinant ($q = 0.4645$), which contradicts the well-known negative impact of crime on housing values. Meanwhile, the L-statistic is constrained by its reliance on linear assumptions, leading to a less discriminative ranking.
+    \item \textbf{The ``New Thing'' provided by SPE:} The pattern association derived from SPE not only correctly identifies the \textit{type} of the associations (positive for \textit{inc}, \textit{discbd} and \textit{open}, negative for \textit{crime} and \textit{plumb}) but also provides a \textbf{robust and theoretically consistent ranking} of the relative association strengths of these variables (i.e., \textit{inc} [0.2722] $>$ \textit{crime} [-0.2514] $>$ \textit{discbd} [0.1604] $>$ \textit{open} [0.1467] $>$ \textit{plumb} [-0.1243]). 
+\end{itemize}
+
+Therefore, the application of the Columbus dataset does not aim to tell us ``\textit{that} income affects housing value'' (which we already know), but rather demonstrates ``\textit{how} SPE can serve as a useful tool for \textbf{quantifying multivariate spatial associations}'' where traditional methods fall short.
+
+\vspace{0.5em}
+
+Furthermore, we have clarified the role of the Columbus, OH dataset in the revised manuscript:
+
+\vspace{0.5em}
+
+\begingroup
+\color{RoyalBlue}\itshape
+\begin{quote}
+`` The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures. ''
+\end{quote}
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~292--297 .}}}
+\end{flushright}
+
 \begin{table}[htb!]
 \centering
 \caption{Comparison of the association between housing value and other variables in the Columbus, OH spatial analysis dataset.}
@@ -422,50 +454,6 @@ plumb  & -0.1243 & 0.2704 & -0.0838 \\
 \textbf{b} Proportions of identical (indicating positive association) and opposite (indicating negative association) sign patterns among these variables.}
 \label{fig_case_hoval}
 \end{figure}
-
-The results of the updated analysis are summarized in Table~\ref{tab_hoval} and presented in Figure~\ref{fig_case_hoval} (which correspond to Table~2 and Figure~5 in the main text, respectively):
-
-\vspace{0.5em}
-
-\begingroup
-\color{RoyalBlue}\itshape
-\begin{quote}
-`` As reported in Table~2, the quantitative comparison reveals differences among the three measures in quantifying the spatial associations with \textit{hoval}. All three measures identify strong associations between \textit{hoval} and \textit{inc} as well as \textit{crime}. However, the geographical detector quantifies the spatial association without distinguishing its type (positive or negative), whereas both the pattern association and L-statistic indicate a positive relationship with \textit{inc} and a negative relationship with \textit{crime}. The pattern association further provides a ranking of the spatial relationships between housing value and the explanatory variables.
-
-Among all variables, \textit{inc} exhibits the strongest association with \textit{hoval} ($0.2722$), which is consistent with the fundamental role of household income in determining housing affordability and residential choice. Higher-income neighborhoods generally support higher housing values through greater purchasing capacity and demand. The negative association between \textit{crime} and \textit{hoval} ($-0.2514$) represents the second strongest relationship, suggesting that higher crime rates are spatially associated with lower housing values, likely due to their effects on residential desirability, perceived safety, and rental or property market conditions. Other variables, including \textit{discbd}, \textit{open}, and \textit{plumb}, show relatively weaker associations with \textit{hoval} ($0.1604$, $0.1467$, and $-0.1243$, respectively). These factors may influence housing values through accessibility, neighborhood amenities, and housing conditions, but their spatial relationships appear less pronounced than those of socioeconomic status and crime characteristics in this dataset. The associations identified by SPE are consistent with expected urban housing dynamics and provide a quantitative characterization of the relative importance of different spatial factors. ''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{blue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~305--324 .}}}
-\end{flushright}
-
-By comparing the results across different methods, we highlight a critical \textbf{new methodological insight}: \textbf{conventional measures exhibit limitations in providing reliable, type-aware rankings of spatial associations, whereas SPE offers a more robust and theoretically grounded alternative.} 
-\begin{itemize}
-    \item \textbf{Limitations of conventional measures:} The geographical detector quantifies spatial association strength without distinguishing its influence type (positive or negative). In addition, due to its variance-based formulation, it may also provide limited discrimination when comparing the relative importance of variables, which can lead to ambiguous or potentially misleading rankings. For instance, it ranks \textit{crime} as the strongest determinant ($q = 0.4645$), which contradicts the well-known negative impact of crime on housing values. Meanwhile, the L-statistic is constrained by its reliance on linear assumptions, leading to a less discriminative ranking.
-    \item \textbf{The ``New Thing'' provided by SPE:} The pattern association derived from SPE not only correctly identifies the \textit{type} of the associations (positive for \textit{inc}, \textit{discbd} and \textit{open}, negative for \textit{crime} and \textit{plumb}) but also provides a \textbf{robust and theoretically consistent ranking} of the relative association strengths of these variables (i.e., \textit{inc} [0.2722] $>$ \textit{crime} [-0.2514] $>$ \textit{discbd} [0.1604] $>$ \textit{open} [0.1467] $>$ \textit{plumb} [-0.1243]). 
-\end{itemize}
-
-Therefore, the application of the Columbus dataset does not aim to tell us ``\textit{that} income affects housing value'' (which we already know), but rather demonstrates ``\textit{how} SPE can serve as a useful tool for \textbf{quantifying multivariate spatial associations}'' where traditional methods fall short.
-
-\vspace{0.5em}
-
-Furthermore, we have clarified the role of the Columbus, OH dataset in the revised manuscript:
-
-\vspace{0.5em}
-
-\begingroup
-\color{RoyalBlue}\itshape
-\begin{quote}
-`` The Columbus, OH spatial analysis dataset provides an empirical setting to examine the effectiveness of the proposed spatial pattern association in a multivariate context. Rather than seeking novel empirical discoveries, this application serves as a rigorous methodological benchmark. By leveraging the well-established spatial priors of this classic dataset, we systematically verify whether SPE accurately captures known spatial associations and provides complementary insights beyond traditional measures. ''
-\end{quote}
-\endgroup
-
-\begin{flushright}
-  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
-  see revised manuscript, Lines~292--297 .}}}
-\end{flushright}
 
 \end{reply}
 
