@@ -1,0 +1,227 @@
+\documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+% \documentclass[number,super,preprint,review,12pt]{elsarticle}
+
+% \biboptions{sort&compress}
+
+% ===== Encoding and Basics =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% ===== Mathematics =====
+\usepackage{amsmath,amssymb,amsthm,mathrsfs,bm}
+
+% ===== Graphics and Colors =====
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{svg}
+
+% ===== Tables =====
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{threeparttable}
+
+% ===== Text and Layout =====
+\usepackage{fullpage}
+\usepackage{setspace}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{paralist}
+\usepackage{titlesec}
+\usepackage{soul}
+\usepackage{pifont}
+\usepackage{xifthen}
+\usepackage{lipsum}
+
+% ===== References and Links =====
+\usepackage{natbib}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xr}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=false,
+    linkcolor=.,      % Use current text color for links
+    citecolor=.,      % Use current text color for citations
+    urlcolor=.,       % Use current text color for URLs
+    pdfborder={0 0 0} % Remove all link borders
+}
+
+% ===== Captions and Subfigures =====
+\usepackage{caption}
+\usepackage{subcaption}
+
+% ===== Custom Colors =====
+\definecolor{revisionmodified}{HTML}{F2A6A6}   
+\definecolor{revisionadded}{HTML}{8AC1AF}    
+\definecolor{revisionmoved}{HTML}{B4D9FF}   
+\definecolor{revisionchanged}{HTML}{8EDDF9}
+\definecolor{reviewerred}{HTML}{C00000} % Dark red for Reviewer titles
+
+% ===== Custom Counters =====
+\newcounter{reviewer}
+\setcounter{reviewer}{0}
+\newcounter{point}[reviewer] % 'point' counter resets for each new reviewer
+\setcounter{point}{0}
+
+% Format of the point counter: "1.", "2.", etc.
+\renewcommand{\thepoint}{\arabic{point}.}
+
+% ===== Environments =====
+
+% Define General Comment environment (No prefix, flush left, BLUE)
+\newenvironment{generalcomment}
+   {\bigskip \noindent \color{blue}}
+   {\par }
+
+% Define Reviewer comment environment (Numbered 1., 2., etc., BLUE)
+\newenvironment{point}
+   {\refstepcounter{point} \bigskip \noindent \color{blue}\textbf{\thepoint}\ }
+   {\par }
+
+% Define Reviewer short comment command (BLUE)
+\newcommand{\shortpoint}[1]{%
+    \refstepcounter{point} \bigskip \noindent 
+    \color{blue}\textbf{\thepoint}\ #1
+}
+
+% Define Minor Comment environment (Special format using an asterisk, BLUE)
+\newenvironment{minorpoint}
+   {\bigskip \noindent \color{blue}\textbf{*}\ }
+   {\par }
+
+% Define reply environment (BLACK / default color)
+\newenvironment{reply}
+   {\medskip \noindent \begin{sf}\textbf{Reply}:\  }
+   {\medskip \par \end{sf}}
+
+% Define short reply command (BLACK / default color)
+\newcommand{\shortreply}[2][]{%
+    \medskip \noindent \begin{sf}\textbf{Reply}:\  #2
+    \ifthenelse{\equal{#1}{}}{}{ \hfill \footnotesize (#1)}%
+    \medskip \end{sf}
+}
+
+% Allow skipping certain reviewers
+\newcommand{\skipreviewer}{\stepcounter{reviewer}}
+
+% Define Reviewer section title: Centered, Red (#C00000), "Reply to Reviewer #X" 
+% Also resets figureR and figureS counters so numbering restarts per reviewer
+\newcommand{\reviewersection}{%
+    \stepcounter{reviewer}%
+    \setcounter{figureR}{0}%
+    \setcounter{figureS}{0}%
+    \bigskip 
+    {\centering \color{reviewerred} \Large \bfseries Reply to Reviewer \#\thereviewer \par}%
+    \bigskip
+}
+
+\begin{document}
+
+% \skipreviewer
+\reviewersection
+
+\begin{generalcomment}
+This is my second reading of this manuscript - I recall being quite impressed with the first version, though there were some substantial challenges around the framing (some of which were raised by Reviewer 2). Here I provide a second set of comments, which again focus primarily on the framing.
+\end{generalcomment}
+
+\begin{reply}
+We sincerely thank the reviewer for pointing out this fundamental tension, which has given us the opportunity to carefully and rigorously re-examine the theoretical foundations of the proposed SCPCM. Building upon the following comments, we have comprehensively restructured the theoretical exposition of the SCPCM method, and extensively rewritten both the main text and the supplementary materials to address these theoretical concerns.
+\end{reply}
+
+\begin{point}
+The introduction is now much improved - with a reasonable literature review and the removal of the erroneous claim about continuous entropy measures. Critically - this means that there is a now a much more precisely defined gap in the research that this manuscript seeks to fill: an approach to spatial entropy that 1) operates on continuous data; and 2) does not require the data to be binned into discrete classes prior to calculation.
+
+However (and as before) are you sure that this is a real gap? I am not a specialist in spatial entropy methods, but a quick search online suggests that this is already achieved in the Boltzmann "configurational" entropy (Gao et al., Cushman etc.) that you describe in your review. The stated purpose of these papers (several by Gao, including the one you have cited, and the one by Cushman) is to extend these approaches from landscape mosaics (classified) to gradients (continuous) and they appear to do so without any discretisation of the data (Gao et al., uses a hierarchical resampling approach, for example). If this is correct, then you may need to refine your stated gap in the literature more carefully: i.e., what does your method do that this does not?
+
+If it is a real gap, then a second challenge would be this: are you not simply by discretising the data into three state symbols (ascending, descending, stable) anyway? This is perhaps different, but is still discretisation, is it not? It might be that the description just needs refining here.
+
+Once you have confirmed/refined the precise gap that you are filling, it would then be useful to add a brief justification as to WHY this is a worthy goal beyond simply avoiding the discretisation approach (i.e., what is the expected *practical* benefit of your approach for researchers)? Will they get better results? More efficient calculation? Reduce bias? etc. How sensitive are the results to the classification scheme?
+
+It might help your search for a gap to have a look at this paper - which seems to be pushing back against Cushman's arguments for the application of Boltzmann entropy, which might help to reveal your gap: Stepinski, T. F. (2022). Curb your enthusiasm for explaining the complexity of landscape configurations in terms of thermodynamics. Landscape Ecology, 37(11), 2735-2741.
+
+>>UPDATE: I can see that you make an argument that these approaches are limited to raster data in the Discussion. This clearly needs to be stated in the introduction too. You might also consider the below paper, which claims to generalise the method (but I think that the solution here is effectively to convert to raster anyway): Cushman, S. A. (2021). Generalizing Boltzmann configurational entropy to surfaces, point patterns and landscape mosaics. Entropy, 23(12), 1616.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for raising this important theoretical concern. 
+
+\color{RoyalBlue}\itshape
+
+\endgroup
+
+\end{reply}
+
+\begin{point}
+The method looks generally OK, but the authors might consider elaborating on the explanation some of the more specialist areas to ensure that the paper is understandable to a wide GIS audience (thus increasing the likelihood of adoption).
+\end{point}
+
+\begin{reply}
+We thank the reviewer for raising this point. 
+
+\color{RoyalBlue}\itshape
+
+\endgroup
+
+\end{reply}
+
+\begin{point}
+The new headings should be on a separate line to the text.
+\end{point}
+
+\begin{reply}
+We thank the reviewer for this valuable comment. 
+
+\color{RoyalBlue}\itshape
+
+\endgroup
+
+\end{reply}
+
+\begin{point}
+You do not seem to explain the "symbolic" and "discretized" entropy methods that you present as comparators in your results - please add these to the method.
+\end{point}
+
+\begin{reply}
+This is an important issue raised by the reviewer. 
+
+\color{RoyalBlue}\itshape
+
+\endgroup
+
+\end{reply}
+
+\begin{point}
+Now we have established that there are alternative approaches to calculating spatial entropy for continuous variables, why is one of them not given as a comparator? (I did not suggest this last time due to the claim that suitable alternatives did not exist, but we have now established that they do). Would it not make sense to compare this approach to something like the Gau/Cushman approaches to demonstrate how this improves upon them? This applies both to the entropy comparisons, and the comparison with the correlation-line metrics (unless this is not possible to use the Boltzmann approaches in this manner, in which case you should simply state that).
+> If one of these is, in fact one of the comparators you already use, then this will be addressed when you explain that as part of the above comment.
+\end{point}
+
+\begin{reply}
+
+\end{reply}
+
+\begin{point}
+Table 1 would be better represented as a line chart, as the changing values relative to spatial autocorrelation would then be clear
+\end{point}
+
+\begin{reply}
+
+\end{reply}
+
+\begin{point}
+Finally - there is no consideration of any limitations of your method - this should also be added.
+\end{point}
+
+\begin{reply}
+
+\end{reply}
+
+\newpage
+\baselineskip12pt
+\bibliographystyle{elsarticle-harv} 
+% \bibliographystyle{naturemag}
+\bibliography{references} 
+
+\end{document}
