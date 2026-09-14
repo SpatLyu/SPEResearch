@@ -108,11 +108,8 @@
 \newcommand{\skipreviewer}{\stepcounter{reviewer}}
 
 % Define Reviewer section title: Centered, Red (#C00000), "Reply to Reviewer #X" 
-% Also resets figureR and figureS counters so numbering restarts per reviewer
 \newcommand{\reviewersection}{%
     \stepcounter{reviewer}%
-    \setcounter{figureR}{0}%
-    \setcounter{figureS}{0}%
     \bigskip 
     {\centering \color{reviewerred} \Large \bfseries Reply to Reviewer \#\thereviewer \par}%
     \bigskip
@@ -128,7 +125,7 @@ This is my second reading of this manuscript - I recall being quite impressed wi
 \end{generalcomment}
 
 \begin{reply}
-We sincerely thank the reviewer for pointing out this fundamental tension, which has given us the opportunity to carefully and rigorously re-examine the theoretical foundations of the proposed SCPCM. Building upon the following comments, we have comprehensively restructured the theoretical exposition of the SCPCM method, and extensively rewritten both the main text and the supplementary materials to address these theoretical concerns.
+We sincerely thank the reviewer for the careful re-reading of our manuscript and for the constructive comments. These suggestions have helped us address the remaining issues in the framing of the manuscript and improve its overall clarity and quality. Our point-by-point responses are detailed below:
 \end{reply}
 
 \begin{point}
@@ -148,11 +145,38 @@ The method looks generally OK, but the authors might consider elaborating on the
 \end{point}
 
 \begin{reply}
-We thank the reviewer for raising this important theoretical concern. 
+We thank the reviewer for the careful consideration of the research gap addressed by this study and for pointing us to the relevant literature on spatial Boltzmann entropy. We agree that existing developments of spatial Boltzmann entropy have extended the method to continuous spatial data. We have therefore refined our framing of the research gap to more precisely distinguish our approach from these methods.
+
+Existing spatial Boltzmann entropy methods can indeed be applied to continuous data. However, the existing approaches remain primarily designed for raster data. For example, the hierarchical resampling approach of \citet{gao2019aggregation_be} requires raster data with a shape suitable for spatial aggregation. The more general framework proposed by \citet{cushman2021generalized_be} can accommodate a broader range of spatial configurations, but its implementation still relies on raster representations. As the reviewer points out, vector data can in principle be rasterized before applying these methods. However, rasterization can result in substantial information loss for vector data with complex geometries or small sample sizes, particularly when the spatial structure cannot be adequately represented by a regular raster grid. Furthermore, existing spatial Boltzmann entropy is rooted in a thermodynamic formulation and primarily quantifies the uncertainty or complexity of an individual spatial variable, rendering it incapable of accommodating multivariate information-theoretic measures such as joint entropy and mutual information. 
+
+Building upon this, we want to clarify that the gap addressed by our study is not simply the extension of spatial entropy from discrete to continuous data. Our aim is to develop a spatial information measure that can operate directly on continuous spatial observations while also providing a general framework for information-theoretic analysis of multiple spatial variables. The research gap we seek to address is as follows:
+
+\begin{enumerate}
+    \item The method should operate directly on continuous spatial data and be applicable to both vector and raster data without requiring conversion between data representations.
+    \item It should characterize spatial information without necessitating the binning of continuous observations into discrete classes prior to entropy calculation.
+    \item Beyond quantifying the uncertainty of individual spatial variables, it should support a broader range of information-theoretic quantities for multiple spatial variables, such as mutual information, which can be employed to estimate the statistical dependence between two variables.
+\end{enumerate}
+
+We have revised the description on recent developments in entropy measures for continuous spatial data and explicitly stated this refined research gap in the Introduction as follows:
 
 \color{RoyalBlue}\itshape
+Entropy-based approaches have also been extended to continuous spatial variables. Notably, entropy maximization frameworks have been formulated in continuous space to model spatial interaction patterns \citep{o2010entropy}, and spatial filtering techniques have been employed to derive empirical entropy measures by controlling for spatial autocorrelation \citep{griffith2022moran}. However, these existing approaches exhibit notable limitations when characterizing complex spatial patterns. Specifically, differential entropy relies heavily on accurate probability density function (PDF) estimation, which is inherently difficult for spatially dependent data and often fails to explicitly capture the topological structure of local spatial configurations \citep{batty2010space, altieri2021spatentropy}. Meanwhile, spatial filtering-based empirical entropies are typically constrained by linear spatial dependence assumptions, making them less effective at characterizing the nonlinear spatial interactions and multi-scale structural complexities inherent in continuous fields \citep{griffith2014spatial, griffith2022moran}. More fundamentally, these approaches primarily quantify the uncertainty of individual spatial variables and provide limited support for information-theoretic quantities involving multiple variables, such as joint entropy, mutual information, and conditional mutual information. Such quantities are essential for characterizing shared, conditional, and interactive information among multiple spatial processes, but their estimation for continuous spatial data remains challenging within existing entropy frameworks.
 
+Spatial Boltzmann entropy has also been extended to spatial data through approaches based on spatial resampling or aggregation \citep{gao2019aggregation_be}, as well as methods that calculate the mean slope of continuous spatial surfaces and estimate entropy through permutation procedures \citep{cushman2021generalized_be}. However, these implementations are currently restricted largely to spatial raster data. The aggregation-based approach imposes strong requirements on the shape of the raster data, as the input needs to be organized in a form suitable for repeated aggregation, such as a square grid. Although spatial vector data can be rasterized before calculating spatial Boltzmann entropy, rasterization may substantially alter or discard spatial structural information when the original vector geometries contain complex boundaries or when the number of spatial observations is small. This loss is particularly problematic for irregularly shaped spatial units, where the raster representation may introduce artificial boundaries, empty cells, or fragmented patterns that are not present in the original spatial configuration. The dependence on raster representations restricts the applicability of spatial Boltzmann entropy to general spatial data, particularly spatial vector data with irregular geometries.
+
+These limitations underscore three requirements for a more general entropy-based method for spatial data. First, the method should operate directly on continuous spatial data and be applicable to both vector and raster data without requiring conversion between data representations. Second, it should characterize spatial information without necessitating the binning of continuous observations into discrete classes prior to entropy calculation. Third, beyond quantifying the uncertainty of individual spatial variables, it should support a broader range of information-theoretic quantities for multiple spatial variables, including joint entropy, mutual information, and conditional mutual information. In the absence of such a comprehensive method, many applications in practice still resort to discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails severe information loss regarding continuous spatial observations \citep{cang2018spade, lyu2025gdverse}.
+
+To fill this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial information without explicit binning. Beyond quantifying the complexity of individual spatial variables, SPE also provides a framework for assessing multivariate spatial associations. The capability of SPE to quantify spatial complexity is first evaluated using synthetic data generated under varying levels of spatial autocorrelation. It is then further examined using nighttime light (NTL) imagery of Shanghai, where SPE is applied to characterize spatial complexity in a real-world continuous dataset and benchmarked against existing entropy-based measures. Finally, its ability to quantify multivariate spatial associations is assessed using simulated nonlinear relationships and further validated using the Columbus, OH spatial analysis dataset.
 \endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~41--94.}}}
+\end{flushright}
+
+We want to clarify the distinction between the symbolic representation used in spatial pattern entropy (SPE) and simply discretizing continuous observations into three classes. SPE does not directly discretize the observed values into ascending, descending, and stable classes. Instead, for each spatial variable, we first reconstruct its spatial shadow manifold to represent its underlying spatial dynamics (left panel of Figure~1). The differences along the reconstructed manifold are then encoded according to their local change states, with ascending, descending, and stable as the three basic states for each embedding dimension. Because each shadow manifold contains multiple dimensions, combinations of these states generate a substantially larger set of spatial patterns. The symbols in SPE represent the dynamic change patterns of a variable rather than discrete classes of its observed values. In this sense, SPE can be viewed as \textbf{a symbolic-dynamic representation of the information contained in the probability distribution of spatial patterns} (this is also why we term it ``spatial pattern entropy''): rather than focusing on the distribution of the observed values themselves, it quantifies information from their spatially embedded change patterns. This representation simultaneously incorporates information from the attribute values and their spatial relationships. Moreover, it not only facilitates univariate entropy estimation but also provides the \textbf{joint distributions required for multivariate measures} such as joint entropy and mutual information, thereby enabling \textbf{a broader range of information-theoretic measures}.
+
+This formulation also provides several practical advantages, as further elaborated in the Discussion section. First, the SPE value has well-defined numerical bounds, which facilitates comparison of entropy values across datasets. Second, the parameters required for reconstructing the spatial shadow manifold can be determined using established data-driven procedures (the FNN method, \citet{kennel1992fnn}), avoiding the need to arbitrarily test a large range of parameter combinations. Third, the same framework can be applied to different sample sizes and spatial data representations. For example, our second case study contains only 49 vector observations, whereas the simulation benchmark contains 400 raster observations, demonstrating that the method does not depend on a particular sample size or data representation. The framework also supports both single-variable entropy estimation, as demonstrated in the first case study, and multivariable quantities such as mutual information, as demonstrated in the second case study. In addition, the calculation is computationally efficient because it does not require the repeated spatial permutations used in spatial Boltzmann entropy approaches.
 
 \end{reply}
 
@@ -161,9 +185,26 @@ The new headings should be on a separate line to the text.
 \end{point}
 
 \begin{reply}
-We thank the reviewer for this valuable comment. 
+We have adjusted the subheadings added to the Methods section during the previous revision so that they now appear on separate lines:
+
+\setcounter{section}{2}
+\setcounter{subsection}{1}
 
 \color{RoyalBlue}\itshape
+\subsubsection{Symbolic dynamics for spatial patterns}
+...
+
+\subsubsection{Global spatial pattern entropy}
+...
+
+\subsubsection{Pattern association based on joint pattern distributions}
+...
+
+\subsubsection{Determination of pattern association types} 
+...
+
+\subsubsection{Local pattern association}
+...
 
 \endgroup
 
@@ -174,21 +215,51 @@ You do not seem to explain the "symbolic" and "discretized" entropy methods that
 \end{point}
 
 \begin{reply}
-We thank the reviewer for raising this point. 
+In the previous version of the manuscript, we provided only a brief description of the symbolic and discretized entropy methods used as comparators. In this revision, we have added a more detailed description of these methods in the Methods section:
 
 \color{RoyalBlue}\itshape
-
+For comparison, Shannon entropy is computed under two preprocessing strategies: discretization using the natural breaks classification scheme into ten categories \citep{jenks_disc}, and a median-based map symbolization approach \citep{herrera2016spatial_granger}. Specifically, the median-based symbolization transforms the spatial data into binary values using the global median value as a threshold, and assigns an integer symbol to each location by counting the number of its queen-contiguous neighbors that differ from it in their binary states. These approaches provide baseline entropy estimates derived from explicit binning. We also evaluated the performance of spatial Boltzmann entropy on continuous data as a benchmark. Given that the Shanghai nighttime light imagery used in our case study does not conform to a regular square grid, making uniform resampling impossible for aggregation-based methods, we adopted Boltzmann configurational entropy as the representative metric for spatial Boltzmann entropy \citep{cushman2021generalized_be}.
 \endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~222--232.}}}
+\end{flushright}
 
 \end{reply}
 
 \begin{point}
 Now we have established that there are alternative approaches to calculating spatial entropy for continuous variables, why is one of them not given as a comparator? (I did not suggest this last time due to the claim that suitable alternatives did not exist, but we have now established that they do). Would it not make sense to compare this approach to something like the Gau/Cushman approaches to demonstrate how this improves upon them? This applies both to the entropy comparisons, and the comparison with the correlation-line metrics (unless this is not possible to use the Boltzmann approaches in this manner, in which case you should simply state that).
+
 > If one of these is, in fact one of the comparators you already use, then this will be addressed when you explain that as part of the above comment.
 \end{point}
 
 \begin{reply}
-This is an important issue raised by the reviewer. 
+This is an important point raised by the reviewer. In this revision, we have added the Boltzmann configurational entropy method proposed by \citet{cushman2021generalized_be} as an additional comparator. Because Boltzmann configurational entropy cannot be used to quantify multivariable information-theoretic quantities such as mutual information, we only compared its performance in two experiments: the benchmark with different levels of spatial autocorrelation and the entropy analysis of annual nighttime-light imagery in Shanghai. The results are presented in Figure~\ref{fig_uni_entropy} and Figure~\ref{fig_case_ntl}, respectively.
+
+\setcounter{figure}{2}
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=0.65\textwidth]{./figure/figure3.jpeg}
+\caption{Entropy measures computed from simulated data under varying levels of spatial autocorrelation ($\rho$).}
+\label{fig_uni_entropy}
+\end{figure}
+
+\setcounter{figure}{4}
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=0.85\textwidth]{./figure/figure5.jpeg}
+\caption{Comparison of different spatial entropy measures in quantifying the complexity of spatial data using Shanghai night-time light data as an example.
+\textbf{a} Maps of average night-time light intensity in Shanghai for the years 2005, 2010, 2015, and 2020.
+\textbf{b} Comparison of the complexity of Shanghai night-time light intensity from 2000 to 2024.}
+\label{fig_case_ntl}
+\end{figure}
+
+Both experiments reveal that Boltzmann configurational entropy exhibits substantial fluctuations and frequently yields negative values (as observed in Figure~7 of Cushman's original paper, where the majority of values are also negative). Consequently, this metric is restricted to relative comparisons. Furthermore, its estimation is highly unstable, rendering it inadequate for processing continuous spatial data rich in numerical information, and it is inherently incapable of cross-dataset comparison. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
+
+Beyond single-variable entropy, spatial pattern entropy can also be extended to multivariable information-theoretic quantities. This is demonstrated by the benchmark of nonlinear statistical relationships and by the analysis of the Columbus, OH spatial dataset, where SPE provides effective estimates of the associations between spatial variables. The proposed method provides a broader information-theoretic capability than spatial Boltzmann entropy while retaining applicability to continuous spatial data.
 \end{reply}
 
 \begin{point}
@@ -196,7 +267,7 @@ Table 1 would be better represented as a line chart, as the changing values rela
 \end{point}
 
 \begin{reply}
-
+Thank you for your advice. This table has now been replaced by the the new figure~\ref{fig_uni_entropy}.
 \end{reply}
 
 \begin{point}
@@ -204,10 +275,22 @@ Finally - there is no consideration of any limitations of your method - this sho
 \end{point}
 
 \begin{reply}
+We thank the reviewer for pointing out the need to discuss the limitations of the proposed method. We have added a dedicated discussion of the limitations of spatial pattern entropy in the Discussion section. Specifically, although spatial pattern entropy is model-free and does not require parametric assumptions about the underlying spatial process, its current embedding construction relies primarily on spatial lag-based neighborhood ordering. This may not fully capture anisotropic spatial dependencies, directional heterogeneity, or complex multi-scale spatial interactions. We therefore discuss the potential of incorporating anisotropy-aware neighborhood constructions and more adaptive, data-driven embedding strategies in future work.
+
+We also clarify that spatial pattern entropy may be less informative for spatial data that are completely random and contain no meaningful spatial structure. Since the method relies on spatial state-space reconstruction and symbolic dynamics, the reconstructed states provide limited information for extracting distinct spatial patterns when spatial dependence or other forms of spatial organization is absent. These limitations and the corresponding directions for future development have now been explicitly discussed in the revised manuscript as follows:
+
+\color{RoyalBlue}\itshape
+A useful property of spatial pattern entropy is that it is model-free and does not impose parametric assumptions on the underlying spatial process. The only parameter that requires prior determination is the embedding dimension, which can be selected using the false nearest neighbors method \citep{kennel1992fnn}, as demonstrated in Figure~2b. This data-driven procedure ensures that the reconstructed spatial phase space sufficiently unfolds the intrinsic dynamics while avoiding over-embedding. Despite its effectiveness, the current embedding construction primarily relies on spatial lag-based neighborhood ordering, which may not fully capture anisotropic spatial dependencies or directional heterogeneity present in complex geographical systems \citep{gneiting2002anisotropy}. In settings where spatial processes exhibit strong directional structure or multi-scale interactions, a fixed lag-based embedding may provide only a partial unfolding of the underlying spatial dynamics \citep{getis2009swm}. Future research may explore more adaptive embedding strategies, including anisotropy-aware neighborhood constructions or data-driven embedding schemes learned from sample characteristics \citep{janowicz2019geoai}. Incorporating such approaches could further enhance the representational capacity of the reconstructed phase space and improve the sensitivity of symbolic pattern extraction to subtle spatial structural variations. A further limitation arises when the spatial data are completely random and contain no meaningful spatial structure. Because spatial pattern entropy relies on state-space reconstruction and symbolic dynamics, its representation of spatial patterns becomes less informative in the absence of spatial dependence or other forms of spatial organization. In such cases, the reconstructed spatial states do not provide a meaningful dynamical structure from which distinct spatial patterns can be extracted, limiting the interpretability of the resulting entropy.
+\endgroup
+
+\begin{flushright}
+  {\footnotesize\textit{\textcolor{RoyalBlue}{Excerpted for reviewer's convenience; \\
+  see revised manuscript, Lines~393--413.}}}
+\end{flushright}
 
 \end{reply}
 
-\newpage
+% \newpage
 \baselineskip12pt
 \bibliographystyle{elsarticle-harv} 
 % \bibliographystyle{naturemag}
