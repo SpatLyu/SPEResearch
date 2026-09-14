@@ -9,14 +9,17 @@
 .pdf2jpeg("./data_codes/schematics/illustrative.pdf",
          "./manuscript/revision/figure/figure2.jpeg")
 
-.pdf2jpeg("./data_codes/benchmark/benchmark.pdf",
+.pdf2jpeg("./data_codes/benchmark/uni_entropy.pdf",
          "./manuscript/revision/figure/figure3.jpeg")
 
-.pdf2jpeg("./data_codes/cases/ntl/case_ntl.pdf",
+.pdf2jpeg("./data_codes/benchmark/bi_association.pdf",
          "./manuscript/revision/figure/figure4.jpeg")
 
-.pdf2jpeg("./data_codes/cases/hoval/case_hoval.pdf",
+.pdf2jpeg("./data_codes/cases/ntl/case_ntl.pdf",
          "./manuscript/revision/figure/figure5.jpeg")
+
+.pdf2jpeg("./data_codes/cases/hoval/case_hoval.pdf",
+         "./manuscript/revision/figure/figure6.jpeg")
 
 
 

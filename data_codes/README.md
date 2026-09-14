@@ -17,7 +17,7 @@ The code has been tested and verified in the following environment:
 
 -   **Operating System**: Windows 11
 -   **R version**: 4.5.3
--   **spEDM version**: 1.12
+-   **spEDM version**: 1.13
 
 To ensure full reproducibility, it is recommended to match the environment above as closely as possible.
 
@@ -67,7 +67,7 @@ Please install the following packages before running the scripts:
 install.packages(c("readr", "dplyr", "purrr", "tidyr", "tibble", 
                    "ggplot2", "ggview", "plot3D", "viridis", 
                    "sf", "terra", "tmap", "psych", "gstat", 
-                   "gdverse", "infoxtr", "spEDM"), dep = TRUE)
+                   "gdverse", "bespatial", "infoxtr", "spEDM"), dep = TRUE)
 ```
 
 ## Reproducibility Workflows
