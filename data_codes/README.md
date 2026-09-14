@@ -5,9 +5,9 @@ This repository provides all the necessary materials to **fully reproduce all fi
 The materials cover: 
 
 - **Schematic Illustrations in Figures 1–2**
-- **Synthetic Benchmark Experiments (Figure 3 and Table 1)** 
-- **Case Study 1: Shanghai's Luminous Morphology, 2000–2024 (Figure 4)** 
-- **Case Study 2: Spatial associations between housing value and explanatory variables in Columbus (Figure 5 and Table 2)** 
+- **Synthetic Benchmark Experiments (Figure 3-4)** 
+- **Case Study 1: Shanghai's Luminous Morphology, 2000–2024 (Figure 5)** 
+- **Case Study 2: Spatial associations between housing value and explanatory variables in Columbus (Figure 6 and Table 1)** 
 
 All reproduction workflows start from the **shared source data** in this repository and end with the **analysis/modeling outputs** and **visualizations** presented in the manuscript.
 
@@ -33,20 +33,20 @@ The folder is organized by case studies and corresponding figures:
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── benchmark
-|   ├── uni_entropy.r              # Related to Table 1
-│   ├── bi_association.r           # Related to Figure 3
+|   ├── uni_entropy.r              # Related to Figure 3
+│   ├── bi_association.r           # Related to Figure 4
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── cases
 │   ├── ntl
 │   |   ├── download_ntl.r
 │   |   ├── ntl20**.tif (** from 00 to 24)
-│   |   ├── ntl_analysis.r         # Related to Figure 4
+│   |   ├── ntl_analysis.r         # Related to Figure 5
 |   |   └── *.rds, *.png, *.pdf, etc.
 |   |
 │   └── hoval
-│       ├── hoval_analysis.r       # Related to Figure 5, Table 2
-│       ├── table_data.csv         # Numerical data for Table 2
+│       ├── hoval_analysis.r       # Related to Figure 6, Table 1
+│       ├── table_data.csv         # Numerical data for Table 1
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
@@ -116,15 +116,15 @@ source("./schematics/demo.r")
 
 ------------------------------------------------------------------------
 
-### Synthetic Benchmarks (Figure 3 and Table 1)
+### Synthetic Benchmarks (Figure 3 and Figure 4)
 
 **Workflow**:
 
 1.  Generate synthetic data.
 2.  Apply comparative models and our spe model.
 3.  Save model outputs.
-4.  Generate the results reported in Table 1
-5.  Plot and combine the visualizations into Figure 3.
+4.  Generate Figure 3.
+5.  Plot and combine the visualizations into Figure 4.
 
 **Reproduce with**:
 
@@ -135,14 +135,14 @@ source("./benchmark/bi_association.r")
 
 ------------------------------------------------------------------------
 
-### Shanghai's Luminous Morphology, 2000–2024 (Figure 4)
+### Shanghai's Luminous Morphology, 2000–2024 (Figure 5)
 
 **Workflow**:
 
 1.  Load raster data (`ntl20**.tif (** from 00 to 24)`).
 2.  Apply comparative models and our spe model.
 3.  Save outputs.
-4.  Plot and combine results into Figure 4.
+4.  Plot and combine results into Figure 5.
 
 **Reproduce with**:
 
@@ -152,14 +152,14 @@ source("./cases/ntl/ntl_analysis.r")
 
 ------------------------------------------------------------------------
 
-### Spatial associations between housing value and explanatory variables in Columbus (Figure 5 and Table 2)
+### Spatial associations between housing value and explanatory variables in Columbus (Figure 6 and Table 1)
 
 **Workflow**:
 
 1.  Load spatial data (`columbus.gpkg`).
 2.  Apply comparative models and our spe model.
 3.  Save model outputs (stored in `.rds`).
-4.  Generate visualizations for Figure 5 and export statistical summaries for Table 2.
+4.  Generate visualizations for Figure 6 and export statistical summaries for Table 1.
 
 **Reproduce with**:
 
@@ -167,4 +167,4 @@ source("./cases/ntl/ntl_analysis.r")
 source("./cases/hoval/hoval_analysis.r")
 ```
 
-> Note on Table 2: Table 2 shares the same data source and analysis workflow as Figure 5. Running the script above will generate the figure outputs and save the numerical results required for Table 2 (stored as *table_data.csv* in the `cases/hoval/` directory).
+> Note on Table 1: Table 1 shares the same data source and analysis workflow as Figure 6. Running the script above will generate the figure outputs and save the numerical results required for Table 1 (stored as *table_data.csv* in the `cases/hoval/` directory).
