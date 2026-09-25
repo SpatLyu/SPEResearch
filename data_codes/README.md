@@ -67,7 +67,7 @@ Please install the following packages before running the scripts:
 install.packages(c("readr", "dplyr", "purrr", "tidyr", "tibble", 
                    "ggplot2", "ggview", "plot3D", "viridis", 
                    "sf", "terra", "tmap", "psych", "gstat", 
-                   "gdverse", "infoxtr", "spEDM"), dep = TRUE)
+                   "gdverse", "bespatial", "infoxtr", "spEDM"), dep = TRUE)
 ```
 
 ## Reproducibility Workflows
