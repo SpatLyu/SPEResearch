@@ -55,11 +55,15 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                           )) |> 
   do.call(cbind, args = _)
 
+set.seed(2026)
+boltzmann_ent = bespatial::bes_g_cushman(ntl,100,independent = TRUE)
+
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat, 2, infosp_entropy),
                                 spe_normalize = apply(pat, 2, infosp_entropy,normalize = TRUE),
                                 syme = apply(sym_p, 2, infosp_entropy),
-                                disce = apply(disc_p, 2, infosp_entropy))
+                                disce = apply(disc_p, 2, infosp_entropy),
+                                be = dplyr::pull(boltzmann_ent, value))
 readr::write_rds(ntl_complexity, "./cases/ntl/ntl_complexity.rds")
 
 fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |> 
