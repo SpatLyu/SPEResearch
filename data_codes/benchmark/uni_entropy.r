@@ -63,7 +63,7 @@ boltzmann_ent = sim |>
     terra::rast(sdsfun:::Tbl2Mat(sdsfun::sf_coordinates(grid_sf), .z)$z_attrs_matrix)
   }) |> 
   terra::rast() |> 
-  bespatial::bes_g_cushman(1000,independent = TRUE)
+  bespatial::bes_g_cushman(100,independent = TRUE)
 
 uni_entropy = tibble::tibble(rho = seq(0, 0.9, by = 0.1),
                              spe = apply(pat, 2, infosp_entropy),
