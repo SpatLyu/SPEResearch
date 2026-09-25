@@ -17,7 +17,7 @@ The code has been tested and verified in the following environment:
 
 -   **Operating System**: Windows 11
 -   **R version**: 4.5.3
--   **spEDM version**: 1.12
+-   **spEDM version**: 1.13
 
 To ensure full reproducibility, it is recommended to match the environment above as closely as possible.
 
