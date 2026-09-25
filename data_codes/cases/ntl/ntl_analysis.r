@@ -56,7 +56,10 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
   do.call(cbind, args = _)
 
 set.seed(2026)
-boltzmann_ent = bespatial::bes_g_cushman(ntl,100,independent = TRUE)
+# boltzmann_ent = bespatial::bes_g_cushman(ntl,100,independent = TRUE)
+ntl_grad = ntl
+terra::values(ntl_grad) = disc_p
+boltzmann_ent = bespatial::bes_g_cushman(ntl_grad,100,independent = TRUE)
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat, 2, infosp_entropy),
