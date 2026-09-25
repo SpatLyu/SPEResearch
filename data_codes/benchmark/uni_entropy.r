@@ -57,6 +57,13 @@ disc_p = sim |>
   sf::st_drop_geometry() |> 
   apply(2, \(.x) sdsfun::discretize_vector(.x, n = 10, method = "natural"))
 
+sim_star = sim |> 
+  sf::st_drop_geometry() |> 
+  purrr::map(\(.z) {
+    terra::rast(sdsfun:::Tbl2Mat(sdsfun::sf_coordinates(grid_sf), .z)$z_attrs_matrix)
+  }) |> 
+  terra::rast()
+
 uni_entropy = tibble::tibble(rho = seq(0, 0.9, by = 0.1),
                              spe = apply(pat, 2, infosp_entropy),
                              syme = apply(sym_p, 2, infosp_entropy),
