@@ -1,58 +1,58 @@
 \documentclass[authoryear,preprint,review,12pt]{elsarticle}
 
-\textheight24cm
-\textwidth15.5cm
-\oddsidemargin0.25cm
-\topmargin-1.8cm
-\usepackage[utf8]{inputenc}
-\usepackage{booktabs} 
-\usepackage{tabularx} 
-\usepackage{ltablex} 
-\usepackage{geometry} 
-\usepackage{caption}
-\usepackage{amsmath}
-\usepackage{tcolorbox}
-\usepackage{soul}
-\usepackage{caption}
-% Adjust the page margins to fit the table size
+% === Page Layout ===
+\usepackage{geometry}
 \geometry{
   left=0.75in,
   right=0.75in,
   top=1in,
   bottom=1in
 }
+
+% === Encoding and Fonts ===
+\usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{pifont}
-\usepackage{placeins}
-\usepackage{color}
-\newcommand{\red}[1]{\textcolor{red}{#1}}
-\usepackage{graphicx}
-\usepackage{pdfpages}
-\usepackage{lineno}  
-\usepackage{subcaption} 
-\usepackage{amsmath} 
+
+% === Mathematics ===
+\usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage[utf8]{inputenc}
-\usepackage{float}
+\usepackage{bm}
+
+% === Tables ===
+\usepackage{booktabs}
+\usepackage{ltablex}        % Automatically loads tabularx
+\usepackage{multirow}
+\usepackage{threeparttable}
 \usepackage{arydshln}
+
+% === Graphics and Floats ===
+\usepackage{subcaption}     % Automatically loads caption
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{pdfpages}
+
+% === Text and Typography ===
+\usepackage{soul}
+\usepackage{csquotes}
 \usepackage{url}
 \def\UrlBreaks{\do\/\do-}
-\usepackage{multirow}
-\usepackage{comment}
-\usepackage{threeparttable}
-\usepackage{bm}
-\usepackage{amsmath}
-\usepackage{booktabs} 
-\usepackage{tabularx}
-\usepackage{geometry} 
-\usepackage{csquotes}
-%\usepackage[x11names]{xcolor}
-\usepackage[
-  colorlinks,
-]{hyperref}
+\usepackage{lineno}
+
+% === Colors and Hyperlinks ===
+\usepackage{tcolorbox}      % Automatically loads xcolor (superset of color)
+\usepackage[colorlinks]{hyperref}
 \definecolor{DodgerBlue4}{rgb}{0.0627, 0.3059, 0.5451}
 \AtBeginDocument{\hypersetup{citecolor=DodgerBlue4}}
+
+% === Other Tools ===
+\usepackage{comment}
+\usepackage{pifont}
+
+% === Custom Commands ===
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+% === Journal Information ===
 \journal{International Journal of Geographical Information Science}
 
 \begin{document}
