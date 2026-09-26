@@ -48,7 +48,6 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
       ~ (. - 20.8) / 0.00012, 
       name = "Boltzmann Configurational Entropy",
       breaks = c(-162000, -140000, -119000),
-      # labels = c("-1.62e5", "-1.40e5", "-1.19e5")
       labels = scales::label_parse()(c("-1.62 %*% 10^5", "-1.40 %*% 10^5", "-1.19 %*% 10^5"))
     )
   ) +
@@ -59,13 +58,18 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
                  "Symbolic Entropy" = "#a79b7a",
                  "Boltzmann Configurational Entropy" = "#0077b6")
   ) +
+  ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
   ggplot2::theme_bw(base_family = "serif") +
   ggplot2::theme(
-    legend.position = c(0.665,0.55),
-    legend.direction = "vertical",   
-    legend.text = ggplot2::element_text(size = 17.5),    
+    legend.position = "bottom",
+    legend.direction = "horizontal",   
+    legend.text = ggplot2::element_text(size = 14),    
     legend.background = ggplot2::element_blank(),
-    legend.key.height = ggplot2::unit(0.95, "cm"),
+    legend.key.height = ggplot2::unit(0.7, "cm"),
+    legend.key.width = ggplot2::unit(1.2, "cm"),
+    legend.spacing.x = ggplot2::unit(0.3, "cm"),
+    legend.spacing.y = ggplot2::unit(0.1, "cm"),
+    legend.margin = ggplot2::margin(t = 5, r = 0, b = 0, l = 0),
     axis.text.x = ggplot2::element_text(size = 17.5),
     axis.text.y = ggplot2::element_text(size = 17.5),
     axis.title.x = ggplot2::element_text(size = 17.5),
@@ -76,6 +80,6 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     panel.grid.minor = ggplot2::element_blank()
   )
 
-fig_ntl_comp + ggview::canvas(6.75,5.5)
+fig_ntl_comp + ggview::canvas(6.05,5.5)
 ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.75,5.5,dpi = 300),
                     "./cases/ntl/ntl_complexity.png")
