@@ -81,5 +81,5 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   )
 
 fig_ntl_comp + ggview::canvas(5.95,5.5)
-ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.75,5.5,dpi = 300),
+ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.95,5.5,dpi = 300),
                     "./cases/ntl/ntl_complexity.png")
