@@ -104,7 +104,7 @@ fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |>
   ggplot2::ggplot(ggplot2::aes(x = rho, y = value_scaled, color = metric, group = metric)) +
   ggplot2::geom_line(lwd = 1.5) +
   ggplot2::geom_point(size = 2.5) +
-  ggplot2::scale_x_continuous(name = "Spatial Autocorrelation Level (rho)",
+  ggplot2::scale_x_continuous(name = "Spatial Autocorrelation Level",
                               breaks = seq(0, 0.9, by = 0.1),
                               limits = c(0, 0.9)) +
   ggplot2::scale_y_continuous(
