@@ -54,7 +54,7 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
       ~ (. - 20.8) / 0.00012, 
       name = "Boltzmann Configurational Entropy",
       # Set breaks corresponding to the scaled positions of -162k, -140k, -119k
-      breaks = c(1.36, 4.0, 6.52),
+      breaks = c(-162000, -140000, -119000),
       labels = c("-162,000", "-140,000", "-119,000")
     )
   ) +
