@@ -1,65 +1,8 @@
-ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |> 
-  terra::rast()
-ntl[is.na(ntl)] = 0
-terra::global(ntl, "range", na.rm = TRUE)
 
-sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
-terra::plot(ntl[[1]], col = viridis::inferno(200), axes = FALSE)
-terra::plot(sh, add = TRUE, border = "white", lwd = 2)
 
-map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
-  tmap::tm_raster(          
-    col.scale = tmap::tm_scale_continuous(values = viridis::inferno(500),
-                                          trans = "log1p"),
-    col.legend = tmap::tm_legend(show = FALSE),
-    col.free = FALSE       
-  ) +
-  tmap::tm_facets(ncol = 2) +
-  tmap::tm_shape(sh) + 
-  tmap::tm_borders(lwd = 1.5, col = "white") +
-  tmap::tm_layout(
-    frame = FALSE,
-    panel.labels = c("2005", "2010", "2015", "2020"),
-    panel.label.size = 1.2,
-    panel.label.fontfamily = "serif",
-    panel.label.fontface = "bold",
-    panel.label.bg.color = "white",
-    panel.label.bg.alpha = 0.8
-  )
-tmap::tmap_save(map_ntl, "./cases/ntl/ntl_map.png",
-                width = 5.5, height = 5.5, dpi = 300)
-
-source("./utils/symbolize.r")
-source("./utils/infotheo.r")
-source("./utils/naturedetector.r")
-
-pat = infosp_symbolize(ntl, names(ntl), E = 10)
-
-sym_p = seq_len(terra::nlyr(ntl)) |> 
-  purrr::map(\(.l) {
-    ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
-    m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
-    return(terra::focal(ntl[[.l]], w = matrix(1, 3, 3), 
-                     fun = \(x) {
-                        if (is.na(x[5]) || all(is.na(x))) return(NA)
-                        sum((x[!is.na(x)] >= m) == (x[5] >= m), na.rm = TRUE) 
-                      }, fillvalue = 0))
-  }) |> 
-  terra::rast() |>
-  terra::values(dataframe = TRUE)
-
-disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
-                    \(.i) sdsfun::discretize_vector(
-                            terra::values(ntl[[.i]], mat = TRUE)[,1,drop = TRUE],
-                            n = 10, method = "natural"
-                          )) |> 
-  do.call(cbind, args = _)
-
-set.seed(2026)
-# boltzmann_ent = bespatial::bes_g_cushman(ntl,100,independent = TRUE)
-ntl_grad = ntl
-terra::values(ntl_grad) = disc_p
-boltzmann_ent = bespatial::bes_g_cushman(ntl_grad,100,independent = TRUE)
+# ntl_grad = ntl
+# terra::values(ntl_grad) = disc_p
+# boltzmann_ent = bespatial::bes_g_cushman(ntl_grad,1000,independent = TRUE)
 
 ntl_complexity = tibble::tibble(year = 2000:2024,
                                 spe = apply(pat, 2, infosp_entropy),
