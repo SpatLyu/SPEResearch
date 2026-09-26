@@ -79,3 +79,74 @@ readr::read_rds("./benchmark/uni_entropy.rds") |>
 
 readr::read_rds("./benchmark/uni_entropy.rds") |> 
   apply(2, range)
+
+fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |> 
+  tidyr::pivot_longer(
+    cols = c(spe, syme, disce, be),
+    names_to = "metric",
+    values_to = "value"
+  ) |> 
+  dplyr::mutate(
+    metric = factor(metric, 
+                    levels = c("spe", "disce", "syme", "be"),
+                    labels = c("Spatial Pattern Entropy",
+                               "Discrete Entropy",
+                               "Symbolic Entropy", 
+                               "Boltzmann Configurational Entropy"))
+  ) |> 
+  dplyr::mutate(
+    value_scaled = dplyr::if_else(
+      metric == "Boltzmann Configurational Entropy",
+      0.025 * value + 16.028,
+      value
+    )
+  ) |>
+  ggplot2::ggplot(ggplot2::aes(x = rho, y = value_scaled, color = metric, group = metric)) +
+  ggplot2::geom_line(lwd = 1.5) +
+  ggplot2::geom_point(size = 2.5) +
+  ggplot2::scale_x_continuous(name = "Autocorrelation Coefficient (rho)",
+                              breaks = seq(0, 0.9, by = 0.1),
+                              limits = c(0, 0.9)) +
+  ggplot2::scale_y_continuous(
+    name = "Entropy",
+    breaks = seq(2, 6, by = 1),
+    limits = c(1.5, 6.5),
+    sec.axis = ggplot2::sec_axis(
+      ~ (. - 16.028) / 0.025, 
+      name = "Boltzmann Configurational Entropy",
+      breaks = c(-580, -500, -400),
+      labels = c("-580", "-500", "-400")
+    )
+  ) +
+  ggplot2::scale_color_manual(
+      name = "",
+      values = c("Spatial Pattern Entropy" = "#450a67",
+                 "Discrete Entropy" = "#df5937",
+                 "Symbolic Entropy" = "#a79b7a",
+                 "Boltzmann Configurational Entropy" = "#0077b6")
+  ) +
+  ggplot2::guides(color = ggplot2::guide_legend(nrow = 2, byrow = TRUE)) +
+  ggplot2::theme_bw(base_family = "serif") +
+  ggplot2::theme(
+    legend.position = "bottom",
+    legend.direction = "horizontal",   
+    legend.text = ggplot2::element_text(size = 14),    
+    legend.background = ggplot2::element_blank(),
+    legend.key.height = ggplot2::unit(0.7, "cm"),
+    legend.key.width = ggplot2::unit(1.2, "cm"),
+    legend.spacing.x = ggplot2::unit(0.3, "cm"),
+    legend.spacing.y = ggplot2::unit(0.1, "cm"),
+    legend.margin = ggplot2::margin(t = 5, r = 0, b = 0, l = 0),
+    axis.text.x = ggplot2::element_text(size = 17.5),
+    axis.text.y = ggplot2::element_text(size = 17.5),
+    axis.title.x = ggplot2::element_text(size = 17.5),
+    axis.title.y = ggplot2::element_text(size = 17.5),
+    axis.text.y.left = ggplot2::element_text(size = 17.5, angle = 90, hjust = 0.5),
+    axis.title.y.right = ggplot2::element_text(size = 17.5, angle = 90),
+    axis.text.y.right = ggplot2::element_text(size = 17.5, angle = 90, hjust = 0.5),
+    panel.grid.minor = ggplot2::element_blank()
+  )
+
+fig_uni_ent + ggview::canvas(5.95,5.5)
+ggview::save_ggplot(fig_uni_ent + ggview::canvas(5.95,5.5,dpi = 300),
+                    "./benchmark/uni_entropy.jpeg")
