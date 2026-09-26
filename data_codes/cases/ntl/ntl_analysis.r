@@ -1,61 +1,59 @@
-set.seed(2026)
-nx = 20; ny = 20
-grid_sf = sf::st_as_sf(tidyr::expand_grid(x = seq(1,nx), 
-                                          y = seq(1,ny)),
-                       coords = c("x", "y"))
+ntl = fs::dir_ls("./cases/ntl/", regexp = ".tif$") |> 
+  terra::rast()
+ntl[is.na(ntl)] = 0
+terra::global(ntl, "range", na.rm = TRUE)
 
-x1 = gstat::gstat(formula = z ~ 1, dummy = TRUE, beta = 0,
-                  model = gstat::vgm(psill = 1, model = "Gau", range = 5), 
-                  nmax = 50) |>  
-  stats::predict(newdata = grid_sf, nsim = 1) |> 
-  tibble::as_tibble() |> 
-  dplyr::pull(sim1)
+sh = terra::vect("https://geo.datav.aliyun.com/areas_v3/bound/310000.json")
+terra::plot(ntl[[1]], col = viridis::inferno(200), axes = FALSE)
+terra::plot(sh, add = TRUE, border = "white", lwd = 2)
 
-nb = sdsfun::spdep_nb(sf::st_geometry(grid_sf))
-listw = spdep::nb2listw(nb)
-
-sim = seq(0, 0.9, by = 0.1) |> 
-  purrr::map_dfc(\(.rho) spdgp::sim_sar(rep(0, length(x1)), x1, listw, .rho)) |> 
-  purrr::set_names(paste0("rho", 0:9)) |> 
-  sf::st_set_geometry(sf::st_geometry(grid_sf))
-
-spEDM::fnn(sim, "rho0", eps = stats::sd(sim$rho0), nb = nb)
-spEDM::fnn(sim, "rho1", eps = stats::sd(sim$rho1), nb = nb)
-spEDM::fnn(sim, "rho2", eps = stats::sd(sim$rho2), nb = nb)
-spEDM::fnn(sim, "rho3", eps = stats::sd(sim$rho3), nb = nb)
-spEDM::fnn(sim, "rho4", eps = stats::sd(sim$rho4), nb = nb)
-spEDM::fnn(sim, "rho5", eps = stats::sd(sim$rho5), nb = nb)
-spEDM::fnn(sim, "rho6", eps = stats::sd(sim$rho6), nb = nb)
-spEDM::fnn(sim, "rho7", eps = stats::sd(sim$rho7), nb = nb)
-spEDM::fnn(sim, "rho8", eps = stats::sd(sim$rho8), nb = nb)
-spEDM::fnn(sim, "rho9", eps = stats::sd(sim$rho9), nb = nb)
+map_ntl = tmap::tm_shape(ntl[[seq(5,20,by = 5)+1]]) +
+  tmap::tm_raster(          
+    col.scale = tmap::tm_scale_continuous(values = viridis::inferno(500),
+                                          trans = "log1p"),
+    col.legend = tmap::tm_legend(show = FALSE),
+    col.free = FALSE       
+  ) +
+  tmap::tm_facets(ncol = 2) +
+  tmap::tm_shape(sh) + 
+  tmap::tm_borders(lwd = 1.5, col = "white") +
+  tmap::tm_layout(
+    frame = FALSE,
+    panel.labels = c("2005", "2010", "2015", "2020"),
+    panel.label.size = 1.2,
+    panel.label.fontfamily = "serif",
+    panel.label.fontface = "bold",
+    panel.label.bg.color = "white",
+    panel.label.bg.alpha = 0.8
+  )
+tmap::tmap_save(map_ntl, "./cases/ntl/ntl_map.png",
+                width = 5.5, height = 5.5, dpi = 300)
 
 source("./utils/symbolize.r")
 source("./utils/infotheo.r")
+source("./utils/naturedetector.r")
 
-pat = infosp_symbolize(sim, paste0("rho", 0:9), E = 8, nb = nb)
-pat[1:5,]
+pat = infosp_symbolize(ntl, names(ntl), E = 10)
 
-median_symbolize_vector = \(vec, nb){
-  m = median(vec, na.rm = TRUE)
-  sym_vecs = rep(NA, length(vec))
-  for (i in seq_along(vec)) {
-    if (is.na(vec[i])) next
-    neighbor_vals = vec[unique(nb[[i]])]
-    sym_vecs[i] = sum(
-      (neighbor_vals[!is.na(neighbor_vals)] >= m) == (vec[i] >= m), 
-      na.rm = TRUE)
-  }
-  return(sym_vecs)
-}
+sym_p = seq_len(terra::nlyr(ntl)) |> 
+  purrr::map(\(.l) {
+    ntl_vals = terra::values(ntl[[.l]], na.rm = TRUE)[,1,drop = TRUE]
+    m = stats::median(ntl_vals[ntl_vals > 0], na.rm = TRUE)
+    return(terra::focal(ntl[[.l]], w = matrix(1, 3, 3), 
+                     fun = \(x) {
+                        if (is.na(x[5]) || all(is.na(x))) return(NA)
+                        sum((x[!is.na(x)] >= m) == (x[5] >= m), na.rm = TRUE) 
+                      }, fillvalue = 0))
+  }) |> 
+  terra::rast() |>
+  terra::values(dataframe = TRUE)
 
-sym_p = sim |> 
-  sf::st_drop_geometry() |> 
-  apply(2, \(.x) median_symbolize_vector(.x, nb = nb))
-
-disc_p = sim |> 
-  sf::st_drop_geometry() |> 
-  apply(2, \(.x) sdsfun::discretize_vector(.x, n = 10, method = "natural"))
+disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
+                    \(.i) sdsfun::discretize_vector(
+                            terra::values(ntl[[.i]], mat = TRUE)[,1,drop = TRUE],
+                            n = 10, method = "natural"
+                          )) |> 
+  do.call(cbind, args = _)
 
 # ntl_grad = ntl
 # terra::values(ntl_grad) = disc_p
