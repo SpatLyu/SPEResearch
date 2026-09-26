@@ -21,11 +21,11 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
   ) |> 
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("spe", "disce", "syme", "be"),
-                    labels = c("Spatial Pattern Entropy",
+                    levels = c("be", "disce", "syme", "spe"),
+                    labels = c("Boltzmann Configurational Entropy",
                                "Discrete Entropy",
                                "Symbolic Entropy", 
-                               "Boltzmann Configurational Entropy"))
+                               "Spatial Pattern Entropy"))
   ) |> 
   dplyr::mutate(
     value_scaled = dplyr::if_else(
@@ -80,6 +80,6 @@ fig_ntl_comp = readr::read_rds("./cases/ntl/ntl_complexity.rds") |>
     panel.grid.minor = ggplot2::element_blank()
   )
 
-fig_ntl_comp + ggview::canvas(6.05,5.5)
+fig_ntl_comp + ggview::canvas(5.95,5.5)
 ggview::save_ggplot(fig_ntl_comp + ggview::canvas(5.75,5.5,dpi = 300),
                     "./cases/ntl/ntl_complexity.png")
