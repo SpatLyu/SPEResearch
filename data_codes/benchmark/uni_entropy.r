@@ -88,11 +88,11 @@ fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |>
   ) |> 
   dplyr::mutate(
     metric = factor(metric, 
-                    levels = c("spe", "disce", "syme", "be"),
-                    labels = c("Spatial Pattern Entropy",
+                    levels = c("be", "disce", "syme", "spe"),
+                    labels = c("Boltzmann Configurational Entropy",
                                "Discrete Entropy",
                                "Symbolic Entropy", 
-                               "Boltzmann Configurational Entropy"))
+                               "Spatial Pattern Entropy"))
   ) |> 
   dplyr::mutate(
     value_scaled = dplyr::if_else(
@@ -109,8 +109,8 @@ fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |>
                               limits = c(0, 0.9)) +
   ggplot2::scale_y_continuous(
     name = "Entropy",
-    breaks = seq(2, 6, by = 1),
-    limits = c(1.5, 6.5),
+    breaks = seq(2, 7, by = 1),
+    limits = c(1.95, 7.05),
     sec.axis = ggplot2::sec_axis(
       ~ (. - 16.028) / 0.025, 
       name = "Boltzmann Configurational Entropy",
