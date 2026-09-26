@@ -55,6 +55,8 @@ disc_p = purrr::map(seq_len(terra::nlyr(ntl)),
                           )) |> 
   do.call(cbind, args = _)
 
+set.seed(2026)
+boltzmann_ent = bespatial::bes_g_cushman(ntl,1000,independent = TRUE)
 # ntl_grad = ntl
 # terra::values(ntl_grad) = disc_p
 # boltzmann_ent = bespatial::bes_g_cushman(ntl_grad,1000,independent = TRUE)
