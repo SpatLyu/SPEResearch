@@ -97,7 +97,7 @@ fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |>
   dplyr::mutate(
     value_scaled = dplyr::if_else(
       metric == "Boltzmann Configurational Entropy",
-      0.025 * value + 16.028,
+      (1/38) * value + 17.2632,
       value
     )
   ) |>
@@ -112,10 +112,10 @@ fig_uni_ent = readr::read_rds("./benchmark/uni_entropy.rds") |>
     breaks = seq(2, 7, by = 1),
     limits = c(1.95, 7.05),
     sec.axis = ggplot2::sec_axis(
-      ~ (. - 16.028) / 0.025, 
+      ~ (. - 17.2632) * 38, 
       name = "Boltzmann Configurational Entropy",
-      breaks = c(-580, -500, -400),
-      labels = c("-580", "-500", "-400")
+      breaks = seq(-580, -390, length.out = 6),
+      labels = c("-580", "-542", "-504", "-466", "-428", "-390")
     )
   ) +
   ggplot2::scale_color_manual(
