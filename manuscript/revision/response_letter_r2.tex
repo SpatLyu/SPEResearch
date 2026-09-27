@@ -108,11 +108,8 @@
 \newcommand{\skipreviewer}{\stepcounter{reviewer}}
 
 % Define Reviewer section title: Centered, Red (#C00000), "Reply to Reviewer #X" 
-% Also resets figureR and figureS counters so numbering restarts per reviewer
 \newcommand{\reviewersection}{%
     \stepcounter{reviewer}%
-    \setcounter{figureR}{0}%
-    \setcounter{figureS}{0}%
     \bigskip 
     {\centering \color{reviewerred} \Large \bfseries Reply to Reviewer \#\thereviewer \par}%
     \bigskip
