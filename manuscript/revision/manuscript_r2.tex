@@ -142,14 +142,14 @@ The remainder of this paper is structured as follows: Section~\ref{sec2} outline
 
 \subsection{Spatial pattern entropy}
 
-The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{lyu2026gcmc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2, lyu2026tEDM}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
-
 \begin{figure}[htb!]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure1.jpeg}
 \caption{Workflow for computing spatial pattern entropy.}
 \label{fig_workflow}
 \end{figure}
+
+The overall computational procedure of spatial pattern entropy is illustrated in Figure~\ref{fig_workflow}. The workflow is organized into three sequential components: phase space reconstruction, symbolic dynamics, and information theoretic quantification. Starting from continuous spatial data, the method first performs spatial phase space reconstruction to embed each location within its ordered neighborhood context \citep{lyu2026gcmc}, thereby transforming isolated observations into local structural state vectors \citep{sauer1991generalized_embedding_theorem1, wells2017generalized_embedding_theorem2, lyu2026tEDM}. Subsequently, symbolic dynamics are introduced through differential operations applied along the reconstructed embedding \citep{stavroglou2019pattern_causality1}. Successive differences are computed to characterize local dynamical transitions within the reconstructed state space, and each differential component is encoded as ascending, descending, or stationary according to its sign \citep{stavroglou2020pattern_causality2}. This procedure generates a symbolic pattern vector that represents the local structural configuration of each spatial unit. Finally, information theoretic quantities are derived from the empirical distribution of these symbolic patterns to quantify spatial structural complexity and intervariable association \citep{varley2025infotheo}.
 
 Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding, mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
 
@@ -170,7 +170,7 @@ Z(\mathbf{s}_j),
 
 The embedding dimension $m$ can be determined by the false nearest neighbors method (FNN), which provides a lower bound for an appropriate embedding dimension \citep{kennel1992fnn}. For instance, in the synthetic dataset constructed to illustrate the computation of spatial pattern entropy (Figure~\ref{fig_demo}a), the false nearest neighbors ratios computed for variables $x$ and $y$ are presented in Figure~\ref{fig_demo}b.  As the embedding dimension increases, the false nearest neighbors ratio decreases to zero at $m = 3$, indicating that a three-dimensional embedding is sufficient to unfold the underlying structural dynamics without projection-induced overlap. However, in the construction of spatial pattern entropy, the symbolic encoding procedure reduces the effective dimension by one relative to the original embedding, as shown in Eqs.~\ref{eq_diff}--\ref{eq_patvec}, because the symbolic sequence is generated from successive differences of adjacent embedding components. Consequently, an embedding dimension of $m$ produces symbolic patterns of length $m-1$. To retain a three-dimensional symbolic pattern representation that adequately captures structural transitions while remaining consistent with the minimum embedding requirement identified by FNN, the embedding dimension in the illustrative example is therefore set to $m = 4$.
 
-\begin{figure}[htbp]
+\begin{figure}[htb!]
 \centering
 \includegraphics[width=1\textwidth]{./figure/figure2.jpeg}
 \caption{An example illustrating the computation of spatial pattern entropy.
