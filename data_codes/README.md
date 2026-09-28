@@ -116,15 +116,15 @@ source("./schematics/demo.r")
 
 ------------------------------------------------------------------------
 
-### Synthetic Benchmarks (Figure 3 and Table 1)
+### Synthetic Benchmarks (Figure 3 and Figure 4)
 
 **Workflow**:
 
 1.  Generate synthetic data.
 2.  Apply comparative models and our spe model.
 3.  Save model outputs.
-4.  Generate the results reported in Table 1
-5.  Plot and combine the visualizations into Figure 3.
+4.  Generate Figure 3.
+5.  Plot and combine the visualizations into Figure 4.
 
 **Reproduce with**:
 
