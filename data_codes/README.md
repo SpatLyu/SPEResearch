@@ -135,14 +135,14 @@ source("./benchmark/bi_association.r")
 
 ------------------------------------------------------------------------
 
-### Shanghai's Luminous Morphology, 2000–2024 (Figure 4)
+### Shanghai's Luminous Morphology, 2000–2024 (Figure 5)
 
 **Workflow**:
 
 1.  Load raster data (`ntl20**.tif (** from 00 to 24)`).
 2.  Apply comparative models and our spe model.
 3.  Save outputs.
-4.  Plot and combine results into Figure 4.
+4.  Plot and combine results into Figure 5.
 
 **Reproduce with**:
 
