@@ -33,20 +33,20 @@ The folder is organized by case studies and corresponding figures:
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── benchmark
-|   ├── uni_entropy.r              # Related to Table 1
-│   ├── bi_association.r           # Related to Figure 3
+|   ├── uni_entropy.r              # Related to Figure 3
+│   ├── bi_association.r           # Related to Figure 4
 |   └── *.rds, *.rmd, *.docx, *.png, *.pdf, etc.
 |
 ├── cases
 │   ├── ntl
 │   |   ├── download_ntl.r
 │   |   ├── ntl20**.tif (** from 00 to 24)
-│   |   ├── ntl_analysis.r         # Related to Figure 4
+│   |   ├── ntl_analysis.r         # Related to Figure 5
 |   |   └── *.rds, *.png, *.pdf, etc.
 |   |
 │   └── hoval
-│       ├── hoval_analysis.r       # Related to Figure 5, Table 2
-│       ├── table_data.csv         # Numerical data for Table 2
+│       ├── hoval_analysis.r       # Related to Figure 6, Table 1
+│       ├── table_data.csv         # Numerical data for Table 1
 |       └── *.rds, *.png, *.pdf, etc.
 |
 ├── utils
