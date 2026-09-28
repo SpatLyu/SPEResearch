@@ -257,7 +257,7 @@ This is an important point raised by the reviewer. In this revision, we have add
 \label{fig_case_ntl}
 \end{figure}
 
-In both experiments, the Boltzmann configurational entropy showed relatively large fluctuations and produced negative entropy values. This is also consistent with the results reported by Cushman, where most values in Figure~7 are negative. Consequently, Boltzmann configurational entropy is primarily suitable for relative comparisons within a given dataset and does not provide directly comparable entropy values across different datasets. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
+Both experiments reveal that Boltzmann configurational entropy exhibits substantial fluctuations and frequently yields negative values (as observed in Figure~7 of Cushman's original paper \citet{cushman2021generalized_be}, where the majority of values are also negative). Consequently, this metric is restricted to relative comparisons and is inherently incapable of cross-dataset comparison. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
 
 Beyond single-variable entropy, spatial pattern entropy can also be extended to multivariable information-theoretic quantities. This is demonstrated by the benchmark of nonlinear statistical relationships and by the analysis of the Columbus, OH spatial dataset, where SPE provides effective estimates of the associations between spatial variables. The proposed method provides a broader information-theoretic capability than spatial Boltzmann entropy while retaining applicability to continuous spatial data.
 \end{reply}
@@ -267,7 +267,16 @@ Table 1 would be better represented as a line chart, as the changing values rela
 \end{point}
 
 \begin{reply}
+Thank you for your advice. This table has now been replaced by the following figure~\ref{fig_uni_entropy_copy}:
 
+\setcounter{figure}{2}
+
+\begin{figure}[htb!]
+\centering
+\includegraphics[width=0.4\textwidth]{./figure/figure3.jpeg}
+\caption{Entropy measures computed from simulated data under varying levels of spatial autocorrelation ($\rho$).}
+\label{fig_uni_entropy_copy}
+\end{figure}
 \end{reply}
 
 \begin{point}
