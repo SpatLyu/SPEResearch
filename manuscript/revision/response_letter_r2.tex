@@ -257,7 +257,7 @@ This is an important point raised by the reviewer. In this revision, we have add
 \label{fig_case_ntl}
 \end{figure}
 
-Both experiments reveal that Boltzmann configurational entropy exhibits substantial fluctuations and frequently yields negative values (as observed in Figure~7 of Cushman's original paper \citet{cushman2021generalized_be}, where the majority of values are also negative). Consequently, this metric is restricted to relative comparisons. Furthermore, its estimation is highly unstable, rendering it inadequate for processing continuous spatial data rich in numerical information, and it is inherently incapable of cross-dataset comparison. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
+Both experiments reveal that Boltzmann configurational entropy exhibits substantial fluctuations and frequently yields negative values (as observed in Figure~7 of Cushman's original paper, where the majority of values are also negative). Consequently, this metric is restricted to relative comparisons. Furthermore, its estimation is highly unstable, rendering it inadequate for processing continuous spatial data rich in numerical information, and it is inherently incapable of cross-dataset comparison. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
 
 Beyond single-variable entropy, spatial pattern entropy can also be extended to multivariable information-theoretic quantities. This is demonstrated by the benchmark of nonlinear statistical relationships and by the analysis of the Columbus, OH spatial dataset, where SPE provides effective estimates of the associations between spatial variables. The proposed method provides a broader information-theoretic capability than spatial Boltzmann entropy while retaining applicability to continuous spatial data.
 \end{reply}
@@ -275,7 +275,11 @@ Finally - there is no consideration of any limitations of your method - this sho
 \end{point}
 
 \begin{reply}
+We thank the reviewer for pointing out the need to discuss the limitations of the proposed method. We have added a dedicated discussion of the limitations of spatial pattern entropy in the Discussion section. Specifically, although spatial pattern entropy is model-free and does not require parametric assumptions about the underlying spatial process, its current embedding construction relies primarily on spatial lag-based neighborhood ordering. This may not fully capture anisotropic spatial dependencies, directional heterogeneity, or complex multi-scale spatial interactions. We therefore discuss the potential of incorporating anisotropy-aware neighborhood constructions and more adaptive, data-driven embedding strategies in future work.
 
+We also clarify that spatial pattern entropy may be less informative for spatial data that are completely random and contain no meaningful spatial structure. Since the method relies on spatial state-space reconstruction and symbolic dynamics, the reconstructed states provide limited information for extracting distinct spatial patterns when spatial dependence or other forms of spatial organization is absent. These limitations and the corresponding directions for future development have now been explicitly discussed in the revised manuscript as follows:
+
+\textit{[xxx]}
 \end{reply}
 
 \newpage
