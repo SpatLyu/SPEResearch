@@ -235,7 +235,11 @@ Now we have established that there are alternative approaches to calculating spa
 \end{point}
 
 \begin{reply}
-This is an important issue raised by the reviewer. 
+This is an important point raised by the reviewer. In this revision, we have added the Boltzmann configurational entropy method proposed by Cushman as an additional comparator. Because spatial Boltzmann entropy cannot be directly used to quantify multivariable information-theoretic quantities such as mutual information, we additionally compared its performance in two experiments: the benchmark with different levels of spatial autocorrelation and the entropy analysis of annual nighttime-light imagery in Shanghai. The results are presented in Figure~\ref{fig_uni_entropy} and Figure~\ref{fig_bi_association}, respectively.
+
+In both experiments, the Boltzmann configurational entropy showed relatively large fluctuations and produced negative entropy values. This is also consistent with the results reported by Cushman, where most values in Figure~7 are negative. Consequently, Boltzmann configurational entropy is primarily suitable for relative comparisons within a given dataset and does not provide directly comparable entropy values across different datasets. In contrast, the spatial pattern entropy proposed in this study follows the expected theoretical trends, provides stable and discriminative estimates, and produces values that are comparable across datasets. These results demonstrate the advantages of spatial pattern entropy for quantifying the entropy of individual continuous spatial variables.
+
+Beyond single-variable entropy, spatial pattern entropy can also be extended to multivariable information-theoretic quantities. This is demonstrated by the benchmark of nonlinear statistical relationships and by the analysis of the Columbus, OH spatial dataset, where SPE provides effective estimates of the associations between spatial variables. Thus, the proposed framework provides a broader information-theoretic capability than spatial Boltzmann entropy while retaining applicability to continuous spatial data.
 \end{reply}
 
 \begin{point}
