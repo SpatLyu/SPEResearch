@@ -152,14 +152,14 @@ source("./cases/ntl/ntl_analysis.r")
 
 ------------------------------------------------------------------------
 
-### Spatial associations between housing value and explanatory variables in Columbus (Figure 5 and Table 2)
+### Spatial associations between housing value and explanatory variables in Columbus (Figure 6 and Table 1)
 
 **Workflow**:
 
 1.  Load spatial data (`columbus.gpkg`).
 2.  Apply comparative models and our spe model.
 3.  Save model outputs (stored in `.rds`).
-4.  Generate visualizations for Figure 5 and export statistical summaries for Table 2.
+4.  Generate visualizations for Figure 6 and export statistical summaries for Table 1.
 
 **Reproduce with**:
 
@@ -167,4 +167,4 @@ source("./cases/ntl/ntl_analysis.r")
 source("./cases/hoval/hoval_analysis.r")
 ```
 
-> Note on Table 2: Table 2 shares the same data source and analysis workflow as Figure 5. Running the script above will generate the figure outputs and save the numerical results required for Table 2 (stored as *table_data.csv* in the `cases/hoval/` directory).
+> Note on Table 1: Table 2 shares the same data source and analysis workflow as Figure 5. Running the script above will generate the figure outputs and save the numerical results required for Table 2 (stored as *table_data.csv* in the `cases/hoval/` directory).
