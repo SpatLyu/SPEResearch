@@ -64,53 +64,53 @@
 
 \title{Spatial Pattern Entropy: A Symbolic Measure for Continuous Spatial Data}
 
-% \author[a]{Yangyang Lei\fnref{cofirst}}
-% % \ead{yangyang.lei@stu.hit.edu.cn}
+\author[a]{Yangyang Lei\fnref{cofirst}}
+% \ead{yangyang.lei@stu.hit.edu.cn}
 
-% \author[b,c]{Wenbo Lyu\fnref{cofirst}}
-% % \ead{wenbolyu@hkust-gz.edu.cn}
+\author[b,c]{Wenbo Lyu\fnref{cofirst}}
+% \ead{wenbolyu@hkust-gz.edu.cn}
 
-% \author[d]{Pengcheng Zhang}
-% % \ead{pengcheng.zhang@connect.polyu.hk}
+\author[d]{Pengcheng Zhang}
+% \ead{pengcheng.zhang@connect.polyu.hk}
 
-% \author[a]{Daming Xu\corref{cor}}
-% % \ead{xudaming@hit.edu.cn}
+\author[a]{Daming Xu\corref{cor}}
+% \ead{xudaming@hit.edu.cn}
 
-% \author[e]{Zehua Zhang}
-% % \ead{zehua.zhang2@unsw.edu.au}
+\author[e]{Zehua Zhang}
+% \ead{zehua.zhang2@unsw.edu.au}
 
-% \author[c,f,g]{Xiao Li}
-% % \ead{xiao-shaw.li@polyu.edu.hk}
+\author[c,f,g]{Xiao Li}
+% \ead{xiao-shaw.li@polyu.edu.hk}
 
-% \author[h]{Yongze Song}
-% % \ead{yongze.song@curtin.edu.au}
+\author[h]{Yongze Song}
+% \ead{yongze.song@curtin.edu.au}
 
-% \author[i]{Yiming Qin}
-% % \ead{ymqin@eitech.edu.cn}
+\author[i]{Yiming Qin}
+% \ead{ymqin@eitech.edu.cn}
 
-% \author[j]{Tianyu Yuan}
-% % \ead{tyyuan@eitech.edu.cn}
+\author[j]{Tianyu Yuan}
+% \ead{tyyuan@eitech.edu.cn}
 
-% \author[b]{Wufan Zhao\corref{cor}}
-% % \ead{wufanzhao@hkust-gz.edu.cn}
+\author[b]{Wufan Zhao\corref{cor}}
+% \ead{wufanzhao@hkust-gz.edu.cn}
 
-% \address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
-% \address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
-% \address[c]{Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University, Hong Kong SAR, China}
-% \address[d]{Department of Construction Management and Intelligence, The Hong Kong Polytechnic University, Hong Kong SAR, China}
-% \address[e]{City Futures Research Centre, University of New South Wales, Sydney, Australia}
-% \address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
-% \address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong SAR, China}
-% \address[h]{School of Design and the Built Environment, Curtin University, Perth, Australia}
-% \address[i]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
-% \address[j]{School of Mathematical Sciences, Eastern Institute of Technology, Ningbo, China}
+\address[a]{School of Architecture and Design, Harbin Institute of Technology, Harbin, China}
+\address[b]{Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China}
+\address[c]{Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University, Hong Kong SAR, China}
+\address[d]{Department of Construction Management and Intelligence, The Hong Kong Polytechnic University, Hong Kong SAR, China}
+\address[e]{City Futures Research Centre, University of New South Wales, Sydney, Australia}
+\address[f]{Transport Studies Unit, University of Oxford, Oxford, UK}
+\address[g]{Smart Cities Research Institute, The Hong Kong Polytechnic University, Hong Kong SAR, China}
+\address[h]{School of Design and the Built Environment, Curtin University, Perth, Australia}
+\address[i]{School of the Environment and Sustainable Engineering, Eastern Institute of Technology, Ningbo, China}
+\address[j]{School of Mathematical Sciences, Eastern Institute of Technology, Ningbo, China}
 
-% \fntext[cofirst]{These authors contributed equally to this work.}
+\fntext[cofirst]{These authors contributed equally to this work.}
 
-% \cortext[cor]{Corresponding authors: Daming Xu, xudaming@hit.edu.cn; Wufan Zhao, wufanzhao@hkust-gz.edu.cn}
+\cortext[cor]{Corresponding authors: Daming Xu, xudaming@hit.edu.cn; Wufan Zhao, wufanzhao@hkust-gz.edu.cn}
 
 \begin{abstract}
-Quantifying structural information in spatial data remains a fundamental challenge, particularly for continuous variables whose complexity is not adequately captured by discretization-based entropy measures. Existing spatial entropy formulations mainly target categorical data or rely on ad hoc binning, which may obscure fine-scale organization and weaken structural signals. This study introduces spatial pattern entropy (SPE), an information-theoretic measure designed for continuous spatial data. SPE reconstructs the phase space of a continuous spatial variable and encodes local structural variations through differential operations, classifying successive changes into ascending, descending, or stationary patterns. Information-theoretic quantities are subsequently derived from the distribution of these symbolic patterns. The resulting entropy is theoretically bounded by the finite number of admissible symbolic patterns, ensuring numerical stability and enabling direct comparison of spatial complexity across datasets. By transforming continuous magnitudes into symbolic patterns, SPE avoids arbitrary class boundaries while retaining essential configurational information. Experiments on synthetic and real-world data show that SPE captures spatial complexity with greater discriminability than conventional entropy measures and effectively detects nonlinear associations, supporting its use as a scalable method for analyzing continuous spatial data.
+Quantifying structural information in spatial data remains a fundamental challenge, particularly for continuous variables whose complexity is not adequately captured by discretization-based entropy measures. Existing spatial entropy formulations mainly target categorical data or rely on ad hoc binning, which may obscure fine-scale organization and weaken structural signals. This study introduces spatial pattern entropy (SPE), an information-theoretic measure designed for continuous spatial data. SPE reconstructs the phase space of a continuous spatial variable and encodes local structural variations through differential operations, classifying successive changes into ascending, descending, or stationary patterns. Information-theoretic quantities are subsequently derived from the distribution of these symbolic patterns. The resulting entropy is theoretically bounded by the finite number of admissible symbolic patterns, ensuring numerical stability and enabling direct comparison of complexity across datasets. By transforming continuous magnitudes into symbolic patterns, SPE avoids arbitrary class boundaries while retaining essential configurational information. Experiments on synthetic and real-world data show that SPE captures complexity with greater discriminability than conventional entropy measures and effectively detects nonlinear associations, supporting its use as a scalable method for analyzing continuous spatial data.
 \end{abstract}
 
 \begin{keyword}
@@ -131,11 +131,11 @@ A comparable need for structural characterization arises in spatial analysis. En
 
 Entropy-based approaches have also been extended to continuous spatial variables. Notably, entropy maximization frameworks have been formulated in continuous space to model interaction patterns \citep{o2010entropy}, and spatial filtering techniques have been employed to derive empirical entropy measures by controlling for spatial autocorrelation \citep{griffith2022moran}. However, these existing approaches exhibit notable limitations when characterizing complex spatial patterns. Specifically, differential entropy relies heavily on accurate probability density function (PDF) estimation, which is inherently difficult for spatially dependent data and often fails to explicitly capture the topological structure of local configurations \citep{batty2010space, altieri2021spatentropy}. Meanwhile, spatial filtering-based empirical entropies are typically constrained by linear dependence assumptions, making them less effective at characterizing the nonlinear interactions and multi-scale structural complexities inherent in continuous fields \citep{griffith2014spatial, griffith2022moran}. More fundamentally, these approaches primarily quantify the uncertainty of individual variables and provide limited support for information-theoretic quantities involving multiple variables, such as joint entropy, mutual information, and conditional mutual information. Such quantities are essential for characterizing shared, conditional, and interactive information among multiple processes, but their estimation for continuous spatial data remains challenging within existing entropy frameworks.
 
-Spatial Boltzmann entropy has also been extended to continuous data through approaches based on resampling or aggregation \citep{gao2019aggregation_be}, as well as methods that calculate the mean slope of continuous surfaces and estimate entropy through permutation procedures \citep{cushman2021generalized_be}. However, these implementations are currently restricted largely to raster data. The aggregation-based approach imposes strong requirements on the shape of the raster data, as the input needs to be organized in a form suitable for repeated aggregation, such as a square grid. Although spatial vector data can be rasterized before calculating spatial Boltzmann entropy, rasterization may substantially alter or discard structural information when the original vector geometries contain complex boundaries or when the number of observations is small. This loss is particularly problematic for irregularly shaped spatial units, where the raster representation may introduce artificial boundaries, empty cells, or fragmented patterns that are not present in the original spatial configuration. The dependence on raster representations restricts the applicability of spatial Boltzmann entropy to general spatial data, particularly spatial vector data with irregular geometries.
+Spatial Boltzmann entropy has also been extended to continuous data through approaches based on resampling or aggregation \citep{gao2019aggregation_be}, as well as methods that calculate the mean slope of continuous surfaces and estimate entropy through permutation procedures \citep{cushman2021generalized_be}. However, these implementations are currently restricted largely to raster data. The aggregation-based approach imposes strong requirements on the shape of the raster data, as the input needs to be organized in a form suitable for aggregation, such as a square grid. Although spatial vector data can be rasterized before calculating spatial Boltzmann entropy, rasterization may substantially alter or discard structural information when the original vector geometries contain complex boundaries or when the number of observations is small. This loss is particularly problematic for irregularly shaped spatial units, where the raster representation may introduce artificial boundaries, empty cells, or fragmented patterns that are not present in the original spatial configuration. The dependence on raster representations restricts the applicability of spatial Boltzmann entropy to general spatial data, particularly spatial vector data with irregular geometries.
 
 These limitations underscore three requirements for a more general entropy-based method for spatial data. First, the method should operate directly on continuous spatial data and be applicable to both vector and raster data without requiring conversion between data representations. Second, it should characterize spatial information without necessitating the binning of continuous observations into discrete classes prior to entropy calculation. Third, beyond quantifying the uncertainty of individual variables, it should support a broader range of information-theoretic quantities for multiple variables, including joint entropy, mutual information, and conditional mutual information. In the absence of such a comprehensive method, many applications in practice still resort to discretizing continuous variables into categorical classes prior to entropy estimation. This procedure introduces subjectivity through the selection of binning thresholds and inevitably entails severe information loss regarding continuous spatial observations \citep{cang2018spade, lyu2025gdverse}.
 
-To fill this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial information without explicit binning. Beyond quantifying the complexity of individual variables, SPE also provides a framework for assessing multivariate associations. The capability of SPE to quantify spatial complexity is first evaluated using synthetic data generated under varying levels of spatial autocorrelation. It is then further examined using nighttime light (NTL) imagery of Shanghai, where SPE is applied to characterize complexity in a real-world continuous dataset and benchmarked against existing entropy-based measures. Finally, its ability to quantify multivariate spatial associations is assessed using simulated nonlinear relationships and further validated using the Columbus, OH spatial analysis dataset.
+To fill this gap, this study proposes a spatial pattern entropy (SPE) method that extends the entropy paradigm to continuous spatial data by integrating phase space reconstruction with symbolic dynamics, enabling the characterization of spatial information without explicit binning. Beyond quantifying the complexity of individual variables, SPE also provides a framework for assessing multivariate associations. The capability of SPE to quantify complexity is first evaluated using synthetic data generated under varying levels of spatial autocorrelation. It is then further examined using nighttime light (NTL) imagery of Shanghai, where SPE is applied to characterize complexity in a real-world continuous dataset and benchmarked against existing entropy-based measures. Finally, its ability to quantify multivariate spatial associations is assessed using simulated nonlinear relationships and further validated using the Columbus, OH spatial analysis dataset.
 
 The remainder of this paper is structured as follows: Section~\ref{sec2} outlines the theoretical foundations and methodology of the proposed SPE method, including its workflow and validation design. Section~\ref{sec3} reports the experimental results from synthetic and real-world datasets. Section~\ref{sec4} discusses key findings and promising directions for future research, while Section~\ref{sec5} concludes this study.
 
@@ -154,7 +154,7 @@ The overall computational procedure of spatial pattern entropy is illustrated in
 
 \subsubsection{Symbolic dynamics for spatial patterns}
 
-Let $Z(\mathbf{s})$ denote a continuous spatial variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding, mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
+Let $Z(\mathbf{s})$ denote a continuous variable defined over spatial locations $\mathbf{s} \in \mathcal{S}$. For each location $\mathbf{s}_i$, a spatial phase space reconstruction is performed to recover the latent dynamical state governing the underlying dynamics \citep{takens1981embedding, mane1981embedding}. Given an embedding dimension $m$, the reconstructed state vector is defined as
 
 \begin{equation}\label{eq_embed}
 \mathbf{X}_i = \big[ \bar{Z}^{(1)}(\mathbf{s}_i), \bar{Z}^{(2)}(\mathbf{s}_i), \dots, \bar{Z}^{(m)}(\mathbf{s}_i) \big],
@@ -375,9 +375,9 @@ Figure~\ref{fig_bi_association} presents the quantitative comparison of spatial 
 \label{fig_case_ntl}
 \end{figure}
 
-Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of spatial complexity derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. The proposed spatial pattern entropy closely tracks the observed evolution of Shanghai's urban spatial structure over 2000--2024. During the initial expansion phase (approximately 2000--2013), spatial pattern entropy increased rapidly, consistent with extensive outward growth and the proliferation of fragmented urban patches at the periphery \citep{gao2023fifty,xiao2024urban}. It then entered a period of relative stabilization from approximately 2013 to 2022, corresponding to the deceleration of boundary expansion under policy-driven land-use constraints \citep{tian2016urban,zheng2023spatial}. From 2022 to 2024, entropy increased again but at a more moderate rate, consistent with a shift toward infill development and functional intensification within existing urban boundaries rather than extensive greenfield expansion \citep{gao2023fifty}.
+Representative night-time light distributions for selected years (Figure~\ref{fig_case_ntl}a) reveal outward expansion, densification of the urban core, and progressive integration of peripheral areas, while the temporal trajectories of complexity measures derived from different entropy formulations are summarized in Figure~\ref{fig_case_ntl}b. The proposed spatial pattern entropy closely tracks the observed evolution of Shanghai's urban spatial structure over 2000--2024. During the initial expansion phase (approximately 2000--2013), spatial pattern entropy increased rapidly, consistent with extensive outward growth and the proliferation of fragmented urban patches at the periphery \citep{gao2023fifty,xiao2024urban}. It then entered a period of relative stabilization from approximately 2013 to 2022, corresponding to the deceleration of boundary expansion under policy-driven land-use constraints \citep{tian2016urban,zheng2023spatial}. From 2022 to 2024, entropy increased again but at a more moderate rate, consistent with a shift toward infill development and functional intensification within existing urban boundaries rather than extensive greenfield expansion \citep{gao2023fifty,li2026ntu_grs}.
 
-The comparative results in Figure~\ref{fig_case_ntl}b further reveal distinct differences among the evaluated entropy formulations. Spatial pattern entropy exhibits a relatively wide dynamic range ($5.2873$--$7.1397$) and a smooth temporal trajectory, providing clear discrimination of changes in spatial configuration. In contrast, symbolic entropy derived from median-based symbolization remains within a comparatively narrow interval ($0.3564$--$1.0707$). Although it demonstrates temporal stability, its limited variability reduces its sensitivity to subtle structural transformations in urban morphology. Discrete entropy shows a somewhat wider range ($0.9999$--$2.2595$); however, as its classification thresholds are determined independently for each year, interannual comparability is compromised, resulting in noticeable temporal fluctuations. Boltzmann configurational entropy differs substantially from these measures, with absolute values exceeding $10^4$ and exhibiting pronounced year-to-year fluctuations. Its large numerical magnitude and strong temporal variability make direct comparison with the other entropy formulations difficult and obscure its temporal trajectory. By comparison, spatial pattern entropy combines a sufficiently wide dynamic range with a smooth and stable temporal trajectory, enabling the effective capture of changes in spatial complexity without the instability associated with year-specific discretization or the pronounced fluctuations observed in Boltzmann configurational entropy.
+The comparative results in Figure~\ref{fig_case_ntl}b further reveal distinct differences among the evaluated entropy formulations. Spatial pattern entropy exhibits a relatively wide dynamic range ($5.2873$--$7.1397$) and a smooth temporal trajectory, providing clear discrimination of changes in spatial configuration. In contrast, symbolic entropy derived from median-based symbolization remains within a comparatively narrow interval ($0.3564$--$1.0707$). Although it demonstrates temporal stability, its limited variability reduces its sensitivity to subtle structural transformations in urban morphology. Discrete entropy shows a somewhat wider range ($0.9999$--$2.2595$); however, as its classification thresholds are determined independently for each year, interannual comparability is compromised, resulting in noticeable temporal fluctuations. Boltzmann configurational entropy differs substantially from these measures, with absolute values exceeding $10^4$ and exhibiting pronounced year-to-year fluctuations. Its large numerical magnitude and strong temporal variability make direct comparison with the other entropy formulations difficult and obscure its temporal trajectory. By comparison, spatial pattern entropy combines a sufficiently wide dynamic range with a smooth and stable temporal trajectory, enabling the effective capture of changes in spatial structure without the instability associated with year-specific discretization or the pronounced fluctuations observed in Boltzmann configurational entropy.
 
 \subsection{Spatial associations between housing value and explanatory variables in Columbus}\label{case_hoval}
 
@@ -423,7 +423,7 @@ Turning to the detailed results of the pattern association, among all variables,
 
 Entropy provides a rigorous quantitative language for describing complexity and uncertainty in complex systems \citep{varley2025infotheo}. Within the information theoretic framework, it measures the degree to which system states are diversified and unpredictably arranged, offering insights that are not captured by moment-based statistics \citep{kinney2014equitability}. When applied to spatial data, however, the interpretation of entropy becomes more nuanced, as spatial data are not merely collections of independent values but structured configurations shaped by neighborhood interactions and spatial dependence. Capturing such configuration-driven complexity requires entropy measures that explicitly account for spatial structure rather than relying only on value distributions.
 
-Most established spatial entropy measures require categorical inputs, thereby imposing a quantization step that may obscure intrinsic continuous variations \citep{altieri2021spatentropy}. Such preprocessing may introduce classification bias and reduce comparability across space and time \citep{altman2006categorizing}. Moreover, certain spatial entropy formulations applicable to continuous spatial data, such as Boltzmann configurational entropy, exhibit significant measurement fluctuations. As evidenced by the benchmark entropy measures at varying levels of spatial autocorrelation and the entropy measurements of Shanghai's nighttime light imagery in this study, this metric proves unstable when applied to continuous spatial data rich in numerical information. Furthermore, it is inherently restricted to univariate complexity measurement and cannot accommodate multivariate assessments. To address these limitations, this study proposes spatial pattern entropy, specifically designed for continuous spatial data. By integrating phase space reconstruction with symbolic dynamics, the proposed method captures configurational structure directly from continuous spatial data without explicit binning. A key theoretical advantage of this formulation lies in the finite symbolic state space induced by differential encoding. Because the number of admissible patterns is explicitly bounded by the embedding dimension, the resulting entropy measure possesses well-defined numerical limits. This boundedness enhances interpretability and allows comparison across datasets with different scales and sample sizes. In contrast to discretization-based approaches, the symbolic phase space construction preserves relative structural transitions while avoiding classification-induced distortions. Its effectiveness in quantifying spatial complexity is demonstrated through the measurement of simulated data complexity under varying degrees of spatial autocorrelation, followed by an empirical analysis of annual nighttime light intensity in Shanghai from 2000 to 2024, where spatial pattern entropy provides a stable yet discriminative characterization of urban structural evolution.
+Most established spatial entropy measures require categorical inputs, thereby imposing a quantization step that may obscure intrinsic continuous variations \citep{altieri2021spatentropy}. Such preprocessing may introduce classification bias and reduce comparability across space and time \citep{altman2006categorizing}. Moreover, certain spatial entropy formulations applicable to continuous spatial data, such as Boltzmann configurational entropy, exhibit significant measurement fluctuations. As evidenced by the benchmark entropy measures at varying levels of spatial autocorrelation and the entropy measurements of Shanghai's nighttime light imagery in this study, this metric proves unstable when applied to continuous spatial data rich in numerical information. Furthermore, it is inherently restricted to univariate complexity measurement and cannot accommodate multivariate assessments. To address these limitations, this study proposes spatial pattern entropy, specifically designed for continuous spatial data. By integrating phase space reconstruction with symbolic dynamics, the proposed method captures configurational structure directly from continuous spatial data without explicit binning. A key theoretical advantage of this formulation lies in the finite symbolic state space induced by differential encoding. Because the number of admissible patterns is explicitly bounded by the embedding dimension, the resulting entropy measure possesses well-defined numerical limits. This boundedness enhances interpretability and allows comparison across datasets with different scales and sample sizes. In contrast to discretization-based approaches, the symbolic phase space construction preserves relative structural transitions while avoiding classification-induced distortions. Its effectiveness in quantifying complexity is demonstrated through the measurement of simulated data complexity under varying degrees of spatial autocorrelation, followed by an empirical analysis of annual nighttime light intensity in Shanghai from 2000 to 2024, where spatial pattern entropy provides a stable yet discriminative characterization of urban structural evolution.
 
 Spatial pattern entropy is not limited to measuring the complexity of a single variable, but can be used to quantify spatial associations between variables. Specifically, a normalized mutual information-based measure is constructed on the same pattern representation used in entropy estimation, ensuring consistency between univariate and multivariate analyses. In addition, the symbolic patterns generated during entropy computation are used to distinguish different types of spatial association. The proposed pattern association measure is evaluated using both synthetic data and the Columbus, OH spatial analysis dataset. The results are consistent with previous studies showing that mutual information-based approaches are effective in detecting general statistical dependence beyond linear relationships \citep{reshef2011mic, kinney2014equitability}. By combining mutual information with spatial pattern representations derived from phase space reconstruction, the method captures statistical dependence while incorporating spatial structural information.
 
@@ -435,7 +435,7 @@ Finally, the information-theoretic foundation of spatial pattern entropy offers 
 
 \section{Conclusion}\label{sec5}
 
-This study develops spatial pattern entropy (SPE) as an information theoretic measure for quantifying structural information in continuous spatial data. By reconstructing the spatial phase space and encoding local variations through differential symbolic patterns, the proposed method transforms continuous magnitudes into symbolic patterns and derives information theoretic quantities from their distribution. This design enables entropy based analysis without arbitrary discretization while preserving intrinsic configurational information. Importantly, the finite symbolic space induced by the differential encoding ensures explicit theoretical bounds for the entropy measure, thereby guaranteeing numerical stability and facilitating cross-dataset comparability. The symbolic representation further enhances interpretability, as spatial complexity is characterized through structural transition patterns rather than magnitude distributions alone. 
+This study develops spatial pattern entropy (SPE) as an information theoretic measure for quantifying structural information in continuous spatial data. By reconstructing the phase space and encoding local variations through differential symbolic patterns, the proposed method transforms continuous magnitudes into symbolic patterns and derives information theoretic quantities from their distribution. This design enables entropy based analysis without arbitrary discretization while preserving intrinsic configurational information. Importantly, the finite symbolic space induced by the differential encoding ensures explicit theoretical bounds for the entropy measure, thereby guaranteeing numerical stability and facilitating cross-dataset comparability. The symbolic representation further enhances interpretability, as spatial information is characterized through structural transition patterns rather than magnitude distributions alone. 
 
 These properties distinguish SPE from conventional discretization-based approaches and provide a principled foundation for analyzing heterogeneous spatial datasets. Evaluation across synthetic and empirical datasets demonstrates the analytical capability of SPE in two principal aspects. First, SPE provides a discriminative and robust characterization of spatial structural complexity, outperforming conventional entropy based measures that depend on categorical representations. Second, the pattern association derived from SPE exhibits strong capacity for identifying nonlinear relationships between spatial variables, highlighting its potential for multivariate spatial association analysis. 
 
@@ -451,41 +451,39 @@ No potential conflict of interest was reported by the author(s).
 
 \section*{Data and code availability statement}
 
-All data and codes supporting the findings of this study are publicly available at \\ \url{https://figshare.com/s/250c379a89b0c906a080}. 
-
-% All data and codes supporting the findings of this study are publicly available at \\ \url{https://github.com/layeyo/spe_ijgis}.
+All data and codes supporting the findings of this study are publicly available at \\ \url{https://github.com/layeyo/spe_ijgis}.
 
 \section*{AI Disclosure statement}
 
 The authors used ChatGPT (GPT-5.5) solely for the purpose of language editing and polishing the manuscript.
 
-% \section*{Additional information}
+\section*{Additional information}
 
-% \subsection*{Funding}
+\subsection*{Funding}
 
-% This work was supported by the National Natural Science Foundation of China (42401567, 42405095), Guangdong Provincial Project (2024QN11G095), Tertiary Education Scientific research project of Guangzhou Municipal Education Bureau (2024312159), Guangzhou Municipal Science and Technology Bureau Program (2025A03J3640) and Key Project of Undergraduate Graduation Design, Harbin Institute of Technology (26232F).
+This work was supported by the National Natural Science Foundation of China (42401567, 42405095), Guangdong Provincial Project (2024QN11G095), Tertiary Education Scientific research project of Guangzhou Municipal Education Bureau (2024312159), Guangzhou Municipal Science and Technology Bureau Program (2025A03J3640) and Key Project of Undergraduate Graduation Design, Harbin Institute of Technology (26232F).
 
-% \subsection*{Notes on contributors}
+\subsection*{Notes on contributors}
 
-% Yangyang Lei is currently an Undergraduate Student majoring in urban planning at Harbin Institute of Technology. Her research interests include urban geography, spatio-temporal analysis and computational social science.
+Yangyang Lei is currently an Undergraduate Student majoring in urban planning at Harbin Institute of Technology. Her research interests include urban geography, spatio-temporal analysis and computational social science.
 
-% Wenbo Lyu is currently a Research Assistant at The Hong Kong University of Science and Technology (Guangzhou) and The Hong Kong Polytechnic University. His research interests focus on spatial statistics, particularly spatial causal inference, and high-performance statistical computing, with developed R package including gdverse, spEDM, tEDM, infoxtr, pc, coupling, among others.
+Wenbo Lyu is currently a Research Assistant at The Hong Kong University of Science and Technology (Guangzhou) and The Hong Kong Polytechnic University. His research interests focus on spatial statistics, particularly spatial causal inference, and high-performance statistical computing, with developed R package including gdverse, spEDM, tEDM, infoxtr, pc, coupling, among others.
 
-% Pengcheng Zhang received the B.S. and M.S. degrees from the School of Remote Sensing and Information Engineering, Wuhan University, China, in 2019 and 2022, respectively. He is currently pursuing the Ph.D. degree with The Hong Kong Polytechnic University. His research interests include spatial analysis, construction management, and intelligent transportation systems.
+Pengcheng Zhang received the B.S. and M.S. degrees from the School of Remote Sensing and Information Engineering, Wuhan University, China, in 2019 and 2022, respectively. He is currently pursuing the Ph.D. degree with The Hong Kong Polytechnic University. His research interests include spatial analysis, construction management, and intelligent transportation systems.
 
-% Daming Xu is an Associate Professor at Harbin Institute of Technology. His research interests include big data applications in urban and rural planning, GIS and spatial analysis, urban and regional economics and industrial development, and innovation spaces and innovative urban development.
+Daming Xu is an Associate Professor at Harbin Institute of Technology. His research interests include big data applications in urban and rural planning, GIS and spatial analysis, urban and regional economics and industrial development, and innovation spaces and innovative urban development.
 
-% Zehua Zhang is a GIS data analyst at City Futures Research Centre, University of New South Wales (UNSW), specializing in spatial data science, transport geography, and urban planning. His research focuses on active travel, cycling infrastructure, spatial accessibility, and inequalities in urban mobility. He applies advanced spatial analysis and quantitative methods to support more sustainable, accessible, and equitable urban and transport systems.
+Zehua Zhang is a GIS data analyst at City Futures Research Centre, University of New South Wales (UNSW), specializing in spatial data science, transport geography, and urban planning. His research focuses on active travel, cycling infrastructure, spatial accessibility, and inequalities in urban mobility. He applies advanced spatial analysis and quantitative methods to support more sustainable, accessible, and equitable urban and transport systems.
 
-% Xiao Li is an Assistant Professor at The Hong Kong Polytechnic University. His research lies at the intersection of geographic information science, spatial data science, and transport geography, a niche where he explores questions about road safety, the consequences of new technologies and policies for transport systems, and social inequalities in everyday mobility.
+Xiao Li is an Assistant Professor at The Hong Kong Polytechnic University. His research lies at the intersection of geographic information science, spatial data science, and transport geography, a niche where he explores questions about road safety, the consequences of new technologies and policies for transport systems, and social inequalities in everyday mobility.
 
-% Yongze Song is an Associate Professor at Curtin University. His research interests include spatial statistics, geospatial analysis methods and sustainable infrastructure.
+Yongze Song is an Associate Professor at Curtin University. His research interests include spatial statistics, geospatial analysis methods and sustainable infrastructure.
 
-% Yiming Qin is an Associate Professor in the School of the Environment and Sustainable Engineering at the Eastern Institute of Technology, Ningbo. Her research focuses on multidimensional environmental observations and data-driven methods for interpreting complex environmental processes.
+Yiming Qin is an Associate Professor in the School of the Environment and Sustainable Engineering at the Eastern Institute of Technology, Ningbo. Her research focuses on multidimensional environmental observations and data-driven methods for interpreting complex environmental processes.
 
-% Tianyu Yuan is an Assistant Professor at Eastern Institute of Technology, Ningbo. His research focuses on AI4Math and topological data analysis.
+Tianyu Yuan is an Assistant Professor at Eastern Institute of Technology, Ningbo. His research focuses on AI4Math and topological data analysis.
 
-% Wufan Zhao is an Assistant Professor at the Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou). His research focuses on AI-based remote sensing image understanding, 3D city modelling, multi-modal spatiotemporal data fusion, and their methodological and applied studies.
+Wufan Zhao is an Assistant Professor at the Urban Governance and Design Thrust, The Hong Kong University of Science and Technology (Guangzhou). His research focuses on AI-based remote sensing image understanding, 3D city modelling, multi-modal spatiotemporal data fusion, and their methodological and applied studies.
 
 %\section*{References}
 \baselineskip12pt
