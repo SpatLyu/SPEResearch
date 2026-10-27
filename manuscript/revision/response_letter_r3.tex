@@ -137,19 +137,13 @@ The discussion and conclusion are clear and does a nice job of linking the resea
 \end{point}
 
 \begin{reply}
-We thank the reviewer for the careful consideration of the research gap addressed by this study and for pointing us to the relevant literature on spatial Boltzmann entropy. We agree that existing developments of spatial Boltzmann entropy have extended the method to continuous spatial data. We have therefore refined our framing of the research gap to more precisely distinguish our approach from these methods.
+We thank the reviewer for the insightful suggestions and for prompting us to clarify the advantages of our method in the Columbus dataset context, as well as for the important correction regarding statistical terminology. 
 
-Existing spatial Boltzmann entropy methods can indeed be applied to continuous data. However, the existing approaches remain primarily designed for raster data. For example, the hierarchical resampling approach of \citet{gao2019aggregation_be} requires raster data with a shape suitable for spatial aggregation. The more general framework proposed by \citet{cushman2021generalized_be} can accommodate a broader range of spatial configurations, but its implementation still relies on raster representations. As the reviewer points out, vector data can in principle be rasterized before applying these methods. However, rasterization can result in substantial information loss for vector data with complex geometries or small sample sizes, particularly when the spatial structure cannot be adequately represented by a regular raster grid. Furthermore, existing spatial Boltzmann entropy is rooted in a thermodynamic formulation and primarily quantifies the uncertainty or complexity of an individual spatial variable, rendering it incapable of accommodating multivariate information-theoretic measures such as joint entropy and mutual information. 
+First, we completely agree that using the term ``strong'' to describe a association of approximately 0.2 is an overstatement. We have carefully revised the manuscript to replace ``strong'' with ``notable'' throughout this section to more accurately reflect the statistical effect sizes.
 
-Building upon this, we want to clarify that the gap addressed by our study is not simply the extension of spatial entropy from discrete to continuous data. Our aim is to develop a spatial information measure that can operate directly on continuous spatial observations while also providing a general framework for information-theoretic analysis of multiple spatial variables. The research gap we seek to address is as follows:
+Second, to address the comparison with Lee's L-statistic, we have expanded the statement to explicitly articulate what the pattern association is superior in this specific real-world context. While both methods yield similar overall association magnitudes, the crucial distinction lies in the ranking of variable importance. As detailed in the revised text, the L-statistic ranks the distance to the CBD (\textit{discbd}) as having a higher association than income (\textit{inc}) and crime (\textit{crime}). In contrast, the pattern association provides a more theoretically sound ranking, correctly identifying income and crime as the primary and secondary drivers of housing values, respectively. This demonstrates that beyond the advantages shown in the previous synthetic examples, the pattern association offers a more realistic and domain-consistent characterization of the relative importance of spatial factors.
 
-\begin{enumerate}
-    \item The method should operate directly on continuous spatial data and be applicable to both vector and raster data without requiring conversion between data representations.
-    \item It should characterize spatial information without necessitating the binning of continuous observations into discrete classes prior to entropy calculation.
-    \item Beyond quantifying the uncertainty of individual spatial variables, it should support a broader range of information-theoretic quantities for multiple spatial variables, such as mutual information, which can be employed to estimate the statistical dependence between two variables.
-\end{enumerate}
-
-We have revised the description on recent developments in entropy measures for continuous spatial data and explicitly stated this refined research gap in the Introduction as follows:
+We have incorporated these clarifications and terminology adjustments into the revised manuscript. The updated text is presented below:
 
 \color{RoyalBlue}\itshape
 xxx
