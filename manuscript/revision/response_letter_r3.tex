@@ -59,6 +59,7 @@
 \definecolor{revisionmoved}{HTML}{B4D9FF}   
 \definecolor{revisionchanged}{HTML}{8EDDF9}
 \definecolor{reviewerred}{HTML}{C00000} % Dark red for Reviewer titles
+\definecolor{editorcolor}{HTML}{000080}
 
 % ===== Custom Counters =====
 \newcounter{reviewer}
@@ -115,7 +116,21 @@
     \bigskip
 }
 
+\newcommand{\editorsection}{%
+    \bigskip 
+    {\centering \color{editorcolor} \Large \bfseries Reply to Editor \par}%
+    \bigskip
+}
+
 \begin{document}
+
+\editorsection
+
+\begin{generalcomment}
+Please address the points raised by the reviewer. 
+
+I have also read the MS and provide some minor edits to the text (hyphenation, subdivide conclusions para, soften language given the experiment is not "comprehensive").  These are attached as a git diff file so can be applied directly using patch or a similar utility. 
+\end{generalcomment}
 
 % \skipreviewer
 \reviewersection
